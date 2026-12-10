@@ -88,10 +88,10 @@ def main():
         run("xcrun", "swiftc", "-O", "-swift-version", "5", "-target", arch + "-apple-macos13.0",
             ROOT / "src/desktop/Launcher.swift", "-framework", "Cocoa", "-framework", "WebKit", "-o", executable)
         (contents / "Info.plist").write_bytes(plistlib.dumps({
-            "CFBundleName": "FZZC-PaperFormat", "CFBundleDisplayName": "至诚论文格式",
+            "CFBundleName": "FZZC-PaperFormat", "CFBundleDisplayName": "至诚论文格式助手",
             "CFBundleIdentifier": "com.zhuchenzhong.fzzc-paperformat", "CFBundlePackageType": "APPL",
-            "CFBundleExecutable": "FZZC-PaperFormat", "CFBundleShortVersionString": "0.1.0",
-            "CFBundleVersion": "1", "LSMinimumSystemVersion": "13.0", "NSHighResolutionCapable": True,
+            "CFBundleExecutable": "FZZC-PaperFormat", "CFBundleShortVersionString": "0.1.1",
+            "CFBundleVersion": "2", "LSMinimumSystemVersion": "13.0", "NSHighResolutionCapable": True,
             "NSAppTransportSecurity": {"NSAllowsLocalNetworking": True},
         }))
         run("codesign", "--force", "--deep", "--sign", "-", "--timestamp=none", app)

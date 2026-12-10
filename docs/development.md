@@ -9,7 +9,7 @@
 ```sh
 uv venv --python 3.11
 uv pip install --require-hashes -r requirements.txt
-uv pip install --no-deps /path/to/fzzc_paperformat_engine-0.1.0-cp311-cp311-PLATFORM.whl
+uv pip install --no-deps /path/to/fzzc_paperformat_engine-0.1.1-cp311-cp311-PLATFORM.whl
 npm --prefix src/web ci
 npm --prefix src/web run build
 uv run --no-project --python .venv python main.py --open-browser

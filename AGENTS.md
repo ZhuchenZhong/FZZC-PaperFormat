@@ -1,6 +1,6 @@
-# 至诚论文格式：Agent 入口
+# 至诚论文格式助手：Agent 入口
 
-至诚论文格式面向福州大学至诚学院论文及配套材料。
+至诚论文格式助手面向福州大学至诚学院论文及配套材料。
 
 1. 读取 [CLI 文档](docs/cli.md) 与 [JSON 接口](docs/interface.md)。
 2. 运行 `FZZC-PaperFormat.exe capabilities` 和 `schema`，读取能力与 JSON Schema；macOS 使用 `.app/Contents/MacOS/FZZC-PaperFormat`。

@@ -18,7 +18,7 @@ export function App() {
       : route.startsWith("/records")
         ? "检测记录"
         : "上传文档";
-    document.title = `${page} · 至诚论文格式`;
+    document.title = `${page} · 至诚论文格式助手`;
   }, [route]);
   useEffect(() => {
     const controller = new AbortController();
@@ -54,14 +54,14 @@ export function App() {
         跳到正文
       </a>
       <header className="site-header">
-        <a className="brand" href="#/" aria-label="至诚论文格式首页">
+        <a className="brand" href="#/" aria-label="至诚论文格式助手首页">
           <img
             src="/app-mark.svg"
             alt=""
             width="42"
             height="42"
           />
-          <span>至诚论文格式</span>
+          <span>至诚论文格式助手</span>
         </a>
         <nav aria-label="主导航">
           <a href="#/" aria-current={!records ? "page" : undefined}>

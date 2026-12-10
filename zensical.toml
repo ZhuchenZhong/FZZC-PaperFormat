@@ -1,7 +1,7 @@
 [project]
-site_name = "至诚论文格式"
+site_name = "至诚论文格式助手"
 site_url = "https://zhuchenzhong.github.io/FZZC-PaperFormat/"
-site_description = "福州大学至诚学院论文格式工具：使用、CLI 与核心组件接口"
+site_description = "检查格式，修复排版，对照修改。"
 docs_dir = "docs"
 site_dir = "build/docs-site"
 repo_url = "https://github.com/ZhuchenZhong/FZZC-PaperFormat"

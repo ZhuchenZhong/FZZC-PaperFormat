@@ -1,11 +1,11 @@
 <a id="readme-top"></a>
 <div align="center">
 
-<img src="src/web/public/app-mark.svg" alt="至诚论文格式" width="80" height="80" />
+<img src="src/web/public/app-mark.svg" alt="至诚论文格式助手" width="80" height="80" />
 
-# 至诚论文格式
+# 至诚论文格式助手
 
-**福州大学至诚学院毕业论文与配套材料的格式检查、修复和对照工具。**
+**检查格式，修复排版，对照修改。**
 
 [下载](#安装) · [使用文档](https://zhuchenzhong.github.io/FZZC-PaperFormat/) · [反馈](#联系与反馈)
 
