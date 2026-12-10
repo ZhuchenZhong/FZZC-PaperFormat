@@ -1,13 +1,13 @@
 {
   ".gitattributes": "6fdea34245ad82e75f21c3817e8d35f9e4beb54bb39ce4b4104062ebdf68cb87",
-  ".github/workflows/docs.yml": "7e6477a44fb64cb809272f59d098f37821c416a5b908a0c9a7eeb57a867dafb1",
+  ".github/workflows/docs.yml": "7582ee048db35438c8af081f3d6cf3bbbf23611af08d841e18f2613a09cf74ad",
   ".gitignore": "2c447b2c436d1fdac974c20a7a3e053caf4f901b892a5236ec60508d7221090d",
   "AGENTS.md": "6abfa43a0f81366fc9c830611504792515a0c8db7f5d43ed916bbe1346bc3672",
-  "CHANGELOG": "516d8e88dd64e0dacdb4962a66e0dac11e06cbbf6588d0478229fe4eeca30012",
+  "CHANGELOG": "8d9b4af47d135f88e7d4a73f386d43f8a4b6c9a7939cefdc12b6dcd8edbe6856",
   "docs/automation.md": "5c178199d0fe26e528cfdd8e41761c2d5835d54e2e351a7175f05a9da6c973bf",
   "docs/cli.md": "27535ccb5c51b3c0e5148b34949e2f22da1b1d75bb81193b30b16a9a35167e97",
   "docs/coverage.md": "42efc301b0ccf6dfe352190e6a15f13d65df5f45b01d6fa3a47949890084e3f6",
-  "docs/development.md": "c2c1c196b74722a23d1c9f5d7d1e09b5c8bd9879884b7787e53bb6537b9130cc",
+  "docs/development.md": "b1fb54c70aa672f8ae677c6b079b7e7e8b1c914d7804a289a5d893301a4b2645",
   "docs/examples/capabilities.json": "794651b7def88dbab8cb91d3547558c100c8b163fdb0b4c2b6e2344b857304b5",
   "docs/examples/check.json": "0776548501a999a33ccc4c37c6d13c30e87c0ae93cc0248c081e2b86ac7be07e",
   "docs/examples/fix.json": "0fcd9e6dc9bf4c3c359532b3d393fd7c2c53fd52b4e1124b4cedc40f5ab8cf69",
@@ -23,7 +23,7 @@
   "licenses/affectUI-LICENSE.txt": "3b02a57acfb985557a9a8244a0e84d8765c10ad4892ab6345c66fd688d998a14",
   "licenses/Nuitka-LICENSE.txt": "656abbe26f13de955b4458c206eef8abfe06c96d75ac2aad601ff5bd9e2b43cf",
   "main.py": "596d50f00a174a9e447cd8f7ee2d5a8c4bdeb3ebc24c738cc17373b3d85cd161",
-  "README.md": "296d754ccb5e1825a12101573f22eb18b89162628cbb435c0229f9db4f37edd7",
+  "README.md": "96acc9d85d2e255b601e8a9d245b1ca70aeaca7e8c2b4d8adfee90ae07297ddd",
   "requirements.txt": "85312a3d78d98c33d083fe14c824c33c619f573a6ec70923bb0b732879872fc0",
   "scripts/build_docs.py": "aa7eb7ccc390a70c829bbfb9c4d986faae84e2faafdf50b2d8311339f39c5107",
   "scripts/build_macos.py": "0ad695bba92f22bb2eff754684172b59faa0b442ff3d4df2e567265127b85d9c",
@@ -81,5 +81,5 @@
   "src/web/vite.config.js": "6ead66b1a4dd13d1b36f1673ad55ad3a80a40a6fedad3350491d28c4e1bf7763",
   "tests/distribution.py": "beb268a81f3d000345a86649048353bea22ab70553696a6846944d003b132f56",
   "THIRD-PARTY-NOTICES.md": "1acebe753568e90cf1171d61c6c192ed28f4a86f330201d4c5d878395ec51729",
-  "zensical.toml": "fe144584424272b9f0512ae7e085e40ea37dd06049b97822a203185615c91245"
+  "zensical.toml": "94b23546865fec9d47241a961a9187c1c11319415c53119633e398bf68dae0c5"
 }
