@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:fzzc-paperformat:cli-response:1",
-  "title": "至诚论文格式 CLI 与 Python 返回结构 v1",
+  "title": "至诚论文格式助手 CLI 与 Python 返回结构 v1",
   "description": "capabilities、inspect、check、fix 的成功响应和CLI错误响应。schema命令本身输出此Schema；--help输出纯文本。",
   "oneOf": [
     {

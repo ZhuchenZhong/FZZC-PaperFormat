@@ -17,7 +17,7 @@ using Microsoft.Web.WebView2.WinForms;
 
 internal static class Launcher
 {
-    internal const string Title = "至诚论文格式";
+    internal const string Title = "至诚论文格式助手";
     private const string PayloadPrefix = "FZZC-PaperFormat.Payload.";
     private const uint DllLoadDirectoryAndSystemPaths = 0x100 | 0x1000;
 

@@ -125,7 +125,7 @@ export function SettingsDialog({
     >
       <header className="settings-heading">
         <div>
-          <span className="muted">至诚论文格式</span>
+          <span className="muted">至诚论文格式助手</span>
           <h2 id="settings-title">复核设置</h2>
         </div>
         <button

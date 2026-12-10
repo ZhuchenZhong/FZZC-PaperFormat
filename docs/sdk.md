@@ -16,7 +16,7 @@ Windows 的 `.pyd` 是 Python 原生扩展 DLL。C#、Node.js、Go 等程序通�
 
 ```sh
 uv venv --python 3.11
-uv pip install /path/to/fzzc_paperformat_engine-0.1.0-cp311-cp311-PLATFORM.whl
+uv pip install /path/to/fzzc_paperformat_engine-0.1.1-cp311-cp311-PLATFORM.whl
 ```
 
 ## 调用接口
