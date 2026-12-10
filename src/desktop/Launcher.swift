@@ -190,7 +190,7 @@ final class DesktopApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNav
 
     private func checkRendering() {
         guard !stopping else { return }
-        browser.evaluateJavaScript("document.getElementById('root')?.textContent.length ?? 0") { value, error in
+        browser.evaluateJavaScript("document.getElementById('app')?.textContent.length ?? 0") { value, error in
             if let error = error { self.fail("页面检查失败：" + error.localizedDescription); return }
             if let count = value as? Int, count > 0 {
                 print("Desktop WebKit loaded the React application.")
