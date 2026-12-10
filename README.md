@@ -7,7 +7,7 @@
 
 **福州大学至诚学院毕业论文与配套材料的格式检查、修复和对照工具。**
 
-[下载](#安装) · [使用文档](docs/index.md) · [反馈](#联系与反馈)
+[下载](#安装) · [使用文档](https://zhuchenzhong.github.io/FZZC-PaperFormat/) · [反馈](#联系与反馈)
 
 </div>
 
@@ -41,7 +41,7 @@
 - **问题定位**：按段落查看格式问题、修改内容和规范依据。
 - **Agent 接入**：同一可执行文件提供 CLI，输出 JSON；Python 项目可调用独立编译组件。
 
-[适配范围](docs/coverage.md)
+[适配范围](https://zhuchenzhong.github.io/FZZC-PaperFormat/coverage/)
 
 ### 技术栈
 
@@ -71,7 +71,7 @@ DOCX 可直接处理。旧式 DOC 在 Windows 上由 Word 或 LibreOffice 转换
 | macOS 13+，Apple 芯片 | `FZZC-PaperFormat-macos-arm64.zip` | 打开 `FZZC-PaperFormat.app` |
 | macOS 13+，Intel 芯片 | `FZZC-PaperFormat-macos-x64.zip` | 打开 `FZZC-PaperFormat.app` |
 
-源码运行与开发见 [开发与构建](docs/development.md)。
+源码运行与开发见 [开发与构建](https://zhuchenzhong.github.io/FZZC-PaperFormat/development/)。
 
 ## 使用
 
@@ -82,7 +82,7 @@ DOCX 可直接处理。旧式 DOC 在 Windows 上由 Word 或 LibreOffice 转换
 3. 下载修改稿继续编辑，或下载含批注稿逐项处理。
 4. 在检测记录中查看同一材料的历史版本。
 
-文档、API 设置和记录保存在程序旁的 **`.zcformat`**；macOS 位于 `.app` 旁。更新时保留这个目录，迁移时连同程序一起复制。文献查证与模型复核可在设置中启用，见 [数据与设置](docs/storage.md)。
+文档、API 设置和记录保存在程序旁的 **`.zcformat`**；macOS 位于 `.app` 旁。更新时保留这个目录，迁移时连同程序一起复制。文献查证与模型复核可在设置中启用，见 [数据与设置](https://zhuchenzhong.github.io/FZZC-PaperFormat/storage/)。
 
 ### 命令行与 AI agent
 
@@ -98,7 +98,7 @@ DOCX 可直接处理。旧式 DOC 在 Windows 上由 Word 或 LibreOffice 转换
 
 命令输出 UTF-8 JSON，可用于脚本和 Agent 自动化。
 
-[CLI 文档](docs/cli.md) · [JSON 接口](docs/interface.md) · [Agent 自动化](docs/automation.md)
+[CLI 文档](https://zhuchenzhong.github.io/FZZC-PaperFormat/cli/) · [JSON 接口](https://zhuchenzhong.github.io/FZZC-PaperFormat/interface/) · [Agent 自动化](https://zhuchenzhong.github.io/FZZC-PaperFormat/automation/)
 
 ### Python 接口
 
@@ -118,7 +118,7 @@ report = process_file(
 )
 ```
 
-[Python 接口文档](docs/sdk.md)
+[Python 接口文档](https://zhuchenzhong.github.io/FZZC-PaperFormat/sdk/)
 
 ## 路线图
 
@@ -129,7 +129,7 @@ report = process_file(
 
 ## 参与贡献
 
-欢迎改进界面、文档预览、记录管理和自动化接入。开始前阅读 [开发与构建](docs/development.md)；Agent 可从 [AGENTS.md](AGENTS.md) 进入。
+欢迎改进界面、文档预览、记录管理和自动化接入。开始前阅读 [开发与构建](https://zhuchenzhong.github.io/FZZC-PaperFormat/development/)；Agent 可从 [AGENTS.md](AGENTS.md) 进入。
 
 提交问题时附系统、软件版本、复现步骤及最小文档样例。涉及论文的样例请先去除姓名、学号和签名。提交代码时说明改动与验证结果，涉及界面时附对应效果。
 

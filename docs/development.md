@@ -30,7 +30,7 @@ uv run --no-project --python .venv python scripts/build_docs.py
 
 静态站点生成到 `build/docs-site/`，包含页面、导航、搜索和 JSON Schema。构建同时校验 `docs/examples/` 中的响应示例。
 
-GitHub Actions 执行同一命令，站点可从 `documentation` 构建产物下载。
+[在线文档](https://zhuchenzhong.github.io/FZZC-PaperFormat/) 部署在 GitHub Pages。公开仓库 `main` 分支的文档、配置或 Schema 更新会自动构建并发布；Pull Request 执行构建检查。也可在 Actions 中手动运行 `Documentation` 工作流。
 
 Schema 源位于 `src/api/src/fzzc_paperformat_api/schemas/response-v1.json`，CLI 的 `schema` 命令与文档下载使用这一份文件。修改接口时同步更新字段说明和 `docs/examples/`，运行对应 CLI 回归。
 

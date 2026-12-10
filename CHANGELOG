@@ -7,6 +7,10 @@
 '''
 
 :history
+    Unreleased
+        :brief 在线文档
+        - docs: Zensical文档自动部署到GitHub Pages，README直接链接在线使用与接口文档
+
     0.1.0 - 2026/12/10
         :brief 论文格式检查、修复与自动化接入
         - feat: 提供至诚2027届材料识别、格式检查与自动修复，查看原稿及修改稿，保存本地检测记录
