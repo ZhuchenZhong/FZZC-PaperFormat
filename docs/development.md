@@ -34,6 +34,14 @@ uv run --no-project --python .venv python scripts/build_docs.py
 
 静态站点生成到 `build/docs-site/`，包含页面、导航、搜索和 JSON Schema。构建同时校验 `docs/examples/` 中的响应示例。
 
+本地预览：
+
+```sh
+uv run --no-project --python .venv python -m http.server 8001 --bind 127.0.0.1 --directory build/docs-site
+```
+
+打开 `http://127.0.0.1:8001`。修改文档后重新构建并刷新页面。
+
 ### 文档发布
 
 [在线文档](https://zhuchenzhong.github.io/FZZC-PaperFormat/) 由 GitHub Pages 托管。更新合入公开仓库的 `main` 后，[Documentation](https://github.com/ZhuchenZhong/FZZC-PaperFormat/actions/workflows/docs.yml) 工作流自动构建并发布；Pull Request 只运行构建检查。
