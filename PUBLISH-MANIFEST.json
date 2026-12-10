@@ -45,8 +45,8 @@
   "src/api/src/fzzc_paperformat_api/services/review_settings.py": "d5383958890e5a91663394a2fedc8facd7f04f6a6daa1c850262e17213b94e62",
   "src/api/src/fzzc_paperformat_api/services/workbench.py": "3ea207b0cc0821d447e4b71232e43839dd04d8d2439be96574f53456be5bf1b4",
   "src/api/src/fzzc_paperformat_api/uploads.py": "baccf4da7ad1aa3cabb0ca8c9e4114a0d8bdef2684021b186d86fe004f9d6446",
-  "src/desktop/backend.py": "0763f14b0f5aaf61711802a169b13919a0fc37907aaa135c4e29936f2d4a67f2",
-  "src/desktop/Launcher.cs": "4587efc7ba89f4a384e9a9c9e0c9a9098bd096a50c421e3172e39c7159b3ebce",
+  "src/desktop/backend.py": "377a1264c47b2ca87180a34bf4504bf36bcc5e2ebb1ebdf94e9aa621f21a1f81",
+  "src/desktop/Launcher.cs": "e92491ffa21280f6611809871dfb261492131be349758c51ee45ca342cdd91f4",
   "src/desktop/Launcher.swift": "11cbd1518a20301ce9f195f5445e74919ee9c41ba3141c8e05019c2cb2eecf50",
   "src/desktop/ProcessJob.cs": "ae6e389e782cfb30b43cab6a2fc40b7d016e24934c937052f7e83a00ddb711d3",
   "src/desktop/storage.py": "dfeed8c4d356f9cfad4f5e6964466d2ab4a14e19b12c4c4567ce376182843455",
@@ -79,7 +79,7 @@
   "src/web/src/types.ts": "274e04dff7bf1fe9da79c017fb423b08924138f78e517d1a7e0f0f9c7fc95d8a",
   "src/web/tsconfig.json": "b34df47d89a054205a8e620ef0f3927dca145881f0466e457122a0a1e582f804",
   "src/web/vite.config.js": "6ead66b1a4dd13d1b36f1673ad55ad3a80a40a6fedad3350491d28c4e1bf7763",
-  "tests/distribution.py": "652fe27951693fd891cf50141791709497fdb25edbd1914d797066fd4967e66f",
+  "tests/distribution.py": "ff5b39113b6314dfe00321b752650b1354f565eea4c0986720cd9a651ae6e239",
   "THIRD-PARTY-NOTICES.md": "1acebe753568e90cf1171d61c6c192ed28f4a86f330201d4c5d878395ec51729",
   "zensical.toml": "6e0bce9307d92801e5dd3f3f91f3b3d5e173d631d09d5f56dd5905b955d6a387"
 }

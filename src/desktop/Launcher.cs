@@ -98,7 +98,7 @@ internal static class Launcher
         if (outputHandle == IntPtr.Zero || outputHandle == new IntPtr(-1)) AttachConsole(0xffffffff);
         string storage = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ".zcformat");
         Directory.CreateDirectory(Path.Combine(storage, "cache"));
-        string runtime = Unpack(storage);
+        string runtime = ExtendedPath(Unpack(storage));
         string[] forwarded = args[0] == "--cli" ? args.Skip(1).ToArray() : args;
         var start = new ProcessStartInfo
         {
@@ -162,7 +162,7 @@ internal static class Launcher
         MessageBox.Show(error.Message, Title, MessageBoxButtons.OK, MessageBoxIcon.Error);
     }
 
-    private static string ExtendedPath(string path)
+    internal static string ExtendedPath(string path)
     {
         if (path.StartsWith(@"\\?\"))
             return path;
@@ -353,6 +353,7 @@ internal sealed class Backend : IDisposable
 
     internal Backend(string runtime, string data, string storage, string legacy)
     {
+        runtime = Launcher.ExtendedPath(runtime);
         var start = new ProcessStartInfo
         {
             FileName = Path.Combine(runtime, "python", "python.exe"),

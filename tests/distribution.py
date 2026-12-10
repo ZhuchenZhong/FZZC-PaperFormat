@@ -151,7 +151,7 @@ def check_cli(executable):
     with tempfile.TemporaryDirectory(prefix="cli-", dir=validation) as temporary:
         folder = Path(temporary)
         if sys.platform == "win32":
-            portable = folder / "便携目录 with spaces" / ("nested-" * 8)
+            portable = folder / "便携目录 with spaces" / ("nested-" * 12)
             portable.mkdir(parents=True)
             copied = portable / executable.name
             shutil.copy2(executable, copied)
