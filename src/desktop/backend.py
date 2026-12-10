@@ -10,6 +10,11 @@ from threading import Thread
 
 
 def main():
+    if os.name == "nt":
+        # Keep the prefix when Python resolves native modules in a deep portable folder.
+        for index, path in enumerate(sys.path):
+            if os.path.isabs(path) and not path.startswith("\\\\?\\"):
+                sys.path[index] = "\\\\?\\UNC\\" + path[2:] if path.startswith("\\\\") else "\\\\?\\" + path
     if len(sys.argv) > 1 and sys.argv[1] == "--cli":
         from fzzc_paperformat_api.cli import main as cli_main
         raise SystemExit(cli_main(sys.argv[2:]))
