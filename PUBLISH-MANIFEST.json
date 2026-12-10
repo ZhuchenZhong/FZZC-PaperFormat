@@ -1,6 +1,6 @@
 {
   ".gitattributes": "6fdea34245ad82e75f21c3817e8d35f9e4beb54bb39ce4b4104062ebdf68cb87",
-  ".github/workflows/docs.yml": "56aab26fc65f52650535c4a89284f8cff996d0a46c0df98ab02844d976032af2",
+  ".github/workflows/docs.yml": "271c487c49cb5d2c180ed7323751026a57a60bf9701dc56a75ee3de5472de88e",
   ".gitignore": "2c447b2c436d1fdac974c20a7a3e053caf4f901b892a5236ec60508d7221090d",
   "AGENTS.md": "7b68cd63178c7d604fadb00e499ed0fb24f1f5117113cf0eabbff2b7ba2edacb",
   "CHANGELOG": "578d8f07edf33f77eec6fafcf642da0738c1bce054573ef0333c663d28012474",

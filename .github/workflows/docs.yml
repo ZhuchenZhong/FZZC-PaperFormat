@@ -1,12 +1,16 @@
 name: Documentation
-on:
+"on":
   push:
-    branches: [main]
+    branches:
+      - main
   pull_request:
     paths: ['README.md', 'docs/**', 'src/api/src/fzzc_paperformat_api/schemas/**', 'zensical.toml', 'scripts/build_docs.py', '.github/workflows/docs.yml']
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: documentation-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build:
     if: github.event.repository.private == false
