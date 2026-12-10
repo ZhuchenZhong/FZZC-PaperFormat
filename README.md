@@ -68,8 +68,8 @@ DOCX 可直接处理。旧式 DOC 在 Windows 上由 Word 或 LibreOffice 转换
 | 系统 | 分发包 | 启动入口 |
 | --- | --- | --- |
 | Windows 10 / 11，x64 | `FZZC-PaperFormat-windows-x64.zip` | 解压后打开 `FZZC-PaperFormat.exe` |
-| macOS，Apple 芯片 | `FZZC-PaperFormat-macos-arm64.zip` | 打开 `FZZC-PaperFormat.app` |
-| macOS，Intel 芯片 | `FZZC-PaperFormat-macos-x64.zip` | 打开 `FZZC-PaperFormat.app` |
+| macOS 13+，Apple 芯片 | `FZZC-PaperFormat-macos-arm64.zip` | 打开 `FZZC-PaperFormat.app` |
+| macOS 13+，Intel 芯片 | `FZZC-PaperFormat-macos-x64.zip` | 打开 `FZZC-PaperFormat.app` |
 
 源码运行与开发见 [开发与构建](docs/development.md)。
 

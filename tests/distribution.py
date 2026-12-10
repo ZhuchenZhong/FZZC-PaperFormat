@@ -35,11 +35,12 @@ def check_engine(inside=False):
         raise SystemExit(pytest.main([str(ROOT / "tests"), "-q", "--basetemp=" + str(ROOT / "build/native-test-data")]))
     wheel = next((ROOT / "dist/engine").glob("*.whl"))
     environment = ROOT / "build/native-tests"
-    subprocess.run(["uv", "venv", "--python", "3.11", str(environment)], check=True)
+    build_env = os.environ.copy()
+    build_env.pop("VIRTUAL_ENV", None)
+    build_env["UV_PROJECT_ENVIRONMENT"] = str(environment)
+    subprocess.run(["uv", "sync", "--locked", "--no-install-workspace", "--python", "3.11"],
+                   env=build_env, cwd=ROOT, check=True)
     python = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-    requirements = ROOT / "build/native-test-requirements.txt"
-    subprocess.run(["uv", "export", "--locked", "--no-emit-workspace", "--output-file", str(requirements)], check=True, cwd=ROOT)
-    subprocess.run(["uv", "pip", "install", "--python", str(python), "--require-hashes", "--no-deps", "-r", str(requirements)], check=True)
     subprocess.run(["uv", "pip", "install", "--python", str(python), "--no-deps", str(wheel)], check=True)
     env = os.environ.copy()
     env["FZZC_PAPERFORMAT_ROOT"] = str(ROOT)

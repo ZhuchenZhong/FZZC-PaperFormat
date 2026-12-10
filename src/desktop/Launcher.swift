@@ -184,12 +184,20 @@ final class DesktopApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNav
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        guard smoke else { return }
-        webView.evaluateJavaScript("document.getElementById('root').textContent.length") { value, error in
-            if error == nil, let count = value as? Int, count > 0 {
+        guard smoke, let url = webView.url, isLocal(url) else { return }
+        checkRendering()
+    }
+
+    private func checkRendering() {
+        guard !stopping else { return }
+        browser.evaluateJavaScript("document.getElementById('root')?.textContent.length ?? 0") { value, error in
+            if let error = error { self.fail("页面检查失败：" + error.localizedDescription); return }
+            if let count = value as? Int, count > 0 {
                 print("Desktop WebKit loaded the React application.")
                 NSApp.terminate(nil)
-            } else { self.fail("页面未完成渲染。") }
+            } else {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { self.checkRendering() }
+            }
         }
     }
 
