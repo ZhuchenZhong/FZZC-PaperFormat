@@ -37,9 +37,9 @@
 
 - **格式检查与修复**：页面、标题、段落、摘要、关键词、目录标题、页眉页码，以及常见表格、注释和引用格式。
 - **材料识别**：论文、开题报告、任务书、中期检查、文献综述、声明、封面和评审表等 17 类材料。
-- **修改对照**：原稿与修改稿并排显示，按问题定位，保留原稿与历次检测记录。
-- **问题定位**：按段落查看格式问题、修改内容和规范依据。
-- **Agent 接入**：同一可执行文件提供 CLI，输出 JSON；Python 项目可调用独立编译组件。
+- **修改对照**：并排查看原稿与修改稿，定位问题、修改内容和规范依据。
+- **检测记录**：保留上传原稿，按学生、材料和版本查看历史结果。
+- **自动化接入**：通过 CLI 或 Python 接口处理文档，返回 JSON 报告。
 
 [适配范围](https://zhuchenzhong.github.io/FZZC-PaperFormat/coverage/)
 
@@ -57,9 +57,9 @@
 
 ### 环境要求
 
-桌面分发包自带 Python 和运行依赖。Windows 使用系统中的 WebView2 Runtime；macOS 应用放在有写权限的固定目录中。
+应用自带 Python 运行环境。Windows 需要 WebView2 Runtime；应用所在目录须可写。
 
-DOCX 可直接处理。旧式 DOC 在 Windows 上由 Word 或 LibreOffice 转换，macOS 使用 LibreOffice。真实分页与自动目录更新目前使用 Windows 上的 Word。
+DOCX 可直接处理；DOC 转换需要 Word 或 LibreOffice。各平台的安装与排版要求见 [开始使用](https://zhuchenzhong.github.io/FZZC-PaperFormat/)。
 
 ### 安装
 
@@ -102,9 +102,7 @@ DOCX 可直接处理。旧式 DOC 在 Windows 上由 Word 或 LibreOffice 转换
 
 ### Python 接口
 
-Windows 提供单文件 `.pyd`，macOS 提供 `.so`，并附便于安装的 wheel。组件对应 CPython 3.11、目标系统及架构。
-
-安装匹配的 wheel 后：
+安装组件后，通过 `fzzc_paperformat_engine.api` 调用：
 
 ```python
 from fzzc_paperformat_engine.api import capabilities, process_file

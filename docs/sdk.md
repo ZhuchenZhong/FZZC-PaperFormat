@@ -2,22 +2,24 @@
 
 通过 `fzzc_paperformat_engine.api` 在 Python 中识别、检查和修复 Word 文档。
 
-| 平台 | 组件 | Python |
+| 平台 | 单文件组件 | Python |
 | --- | --- | --- |
 | Windows x64 | `.pyd` | CPython 3.11 x64 |
 | macOS arm64 | `.so` | CPython 3.11 arm64 |
 | macOS x64 | `.so` | CPython 3.11 x64 |
 
-Windows 的 `.pyd` 是 Python 原生扩展 DLL。C#、Node.js、Go 等程序通过 [CLI](cli.md) 调用；Python 程序通过下面的接口调用。
+组件使用 CPython 扩展接口。Python 进程内调用使用本页接口；C#、Node.js、Go 等程序可通过 [CLI](cli.md) 获取 JSON 结果。
 
 ## 使用 wheel 安装
 
-下载与平台匹配的 wheel 后安装：
+从 [Releases](https://github.com/ZhuchenZhong/FZZC-PaperFormat/releases) 下载匹配 Python 3.11、系统和架构的 wheel。以 Windows x64 为例：
 
 ```sh
 uv venv --python 3.11
-uv pip install /path/to/fzzc_paperformat_engine-0.1.1-cp311-cp311-PLATFORM.whl
+uv pip install ./fzzc_paperformat_engine-0.1.1-cp311-cp311-win_amd64.whl
 ```
+
+macOS 将文件名的平台部分替换为 `macosx_11_0_arm64` 或 `macosx_11_0_x86_64`。安装 wheel 会同时安装所需的 `lxml` 与 `python-docx`。
 
 ## 调用接口
 
@@ -43,24 +45,64 @@ result = process_file(
 print(result["output_sha256"])
 ```
 
-`process_file` 参数：
+## 函数参考
+
+### capabilities
+
+```python
+capabilities() -> dict
+```
+
+返回规则版本、支持的材料、论文类别和平台能力。无参数；字段与 CLI `capabilities` 相同，见[能力声明](interface.md#capabilities)。
+
+### process_file
+
+```python
+process_file(
+    source, *, operation="check", output=None, material_type=None,
+    paper_type=None, title=None, render=False, work_dir=None,
+) -> dict
+```
+
+`source` 可作为位置参数，其余为仅限关键字参数。
 
 | 参数 | 默认值 | 作用 |
 | --- | --- | --- |
-| `source` | 必填 | DOC / DOCX 路径 |
+| `source` | 必填 | DOC / DOCX 路径，接受字符串或 `Path` |
 | `operation` | `check` | `inspect`、`check` 或 `fix` |
-| `output` | `None` | `fix` 必填，须为新 DOCX |
+| `output` | `None` | `fix` 必填，接受字符串或 `Path`，须为新 DOCX |
 | `material_type` | `None` | 自动识别或指定材料类型 |
 | `paper_type` | `None` | 依据专业识别或指定类别 |
-| `title` | `None` | 报告题名 |
-| `render` | `False` | 是否使用本机 Word 进行排版核验 |
-| `work_dir` | 当前工作目录下 `.zcformat/cache/cli` | 转换与检查工作目录；可通过上例环境变量指定数据位置 |
+| `title` | `None` | 报告题名；省略时使用识别题目，其次为文件名 |
+| `render` | `False` | 对 `thesis` 调用 Windows Word 核验分页与更新目录 |
+| `work_dir` | `None` | 任务目录，接受字符串或 `Path`；解析规则见下文 |
 
-返回值见 [JSON 接口](interface.md)。参数或路径错误抛出 `ValueError`、`FileNotFoundError`、`FileExistsError`；其他处理错误按 Python 异常返回。
+`material_type`、`paper_type`、`title`、`render` 用于 `check` 和 `fix`，不改变 `inspect` 的识别结果。可用类型见 [材料类型](coverage.md#materials)及 `capabilities()`。
+
+返回 `dict`，结构见 [JSON 接口](interface.md)。`fix` 返回修复后的报告和输出文件 SHA-256；剩余格式问题写入报告，不抛出异常。输入文件保持不变。
+
+`work_dir` 未指定时，使用 `FZZC_PAPERFORMAT_STORAGE_DIR/cache/cli`。该变量未设置时，从 `FZZC_PAPERFORMAT_DATA_DIR` 推导：目录名为 `data` 时使用其父目录，否则使用该目录；二者均未设置时使用当前工作目录的 `.zcformat/cache/cli`。任务在该目录下创建独立工作副本，结束后清理。
+
+### 异常
+
+| 异常 | 原因 |
+| --- | --- |
+| `ValueError` | 操作、材料或论文类别无效，文件格式不符，或 DOC 转换未完成 |
+| `FileNotFoundError` | 输入文件不存在 |
+| `FileExistsError` | 输出文件已存在，或输出与输入相同 |
+| 其他异常 | 读取、写入、解析或处理失败；保留异常信息供调用方处理 |
+
+SDK 通过异常报告失败，不使用 CLI 退出码或 `error` 包装。人工项与未完成检查仍包含在正常报告中。
 
 ## 直接加载单文件
 
-独立二进制的命名包含 Python 与平台标记，例如 `FZZC-engine-cp311-cp311-win_amd64.pyd`。安装 `lxml`、`python-docx` 后，可用标准模块名加载：
+也可直接加载 Releases 中的 `.pyd` / `.so`。在 CPython 3.11 环境中先安装依赖：
+
+```sh
+uv pip install "lxml>=5.4.0" "python-docx>=1.2.0"
+```
+
+以下示例加载 Windows x64 组件；macOS 将 `path` 改为对应 `.so` 文件路径：
 
 ```python
 import importlib.util
@@ -76,8 +118,8 @@ spec.loader.exec_module(module)
 from fzzc_paperformat_engine.api import process_file
 ```
 
-直接加载时需要对应版本的 CPython、`lxml` 和 `python-docx`。Word 适配脚本使用 `.zcformat/cache/office`。
+加载名称须为 `fzzc_paperformat_engine`，之后使用相同的 `api` 接口。Word 适配脚本使用运行缓存根目录下的 `cache/office`。
 
 ## 分发与版本
 
-应用、wheel 和单文件扩展按版本及平台配套发布，可通过 `SHA256SUMS` 校验。
+应用、wheel 和单文件扩展按版本及平台配套发布。接口兼容以 `schema_version` 为准，规则版本由 `rule_version` 表示；下载校验见 [开发与构建](development.md#checksums)。
