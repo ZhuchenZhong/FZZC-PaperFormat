@@ -29,8 +29,8 @@ internal static class Launcher
             try { return RunCli(args); }
             catch (Exception error)
             {
-                Console.OutputEncoding = new UTF8Encoding(false);
-                Console.WriteLine("{\"schema_version\":1,\"error\":{\"code\":\"launcher_failed\",\"message\":" + JsonString(error.Message) + "}}");
+                byte[] message = Encoding.UTF8.GetBytes("{\"schema_version\":1,\"error\":{\"code\":\"launcher_failed\",\"message\":" + JsonString(error.Message) + "}}\n");
+                using (Stream output = Console.OpenStandardOutput()) output.Write(message, 0, message.Length);
                 return 3;
             }
         }
@@ -94,7 +94,6 @@ internal static class Launcher
     {
         IntPtr outputHandle = GetStdHandle(-11);
         if (outputHandle == IntPtr.Zero || outputHandle == new IntPtr(-1)) AttachConsole(0xffffffff);
-        Console.OutputEncoding = new UTF8Encoding(false);
         string storage = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ".zcformat");
         Directory.CreateDirectory(Path.Combine(storage, "cache"));
         string runtime = Unpack(storage);

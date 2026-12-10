@@ -1,5 +1,5 @@
 {
-  ".gitattributes": "304f2756068d96477906b2d8bf8b348bd76298e43039e95a621c365311b0ec7c",
+  ".gitattributes": "6fdea34245ad82e75f21c3817e8d35f9e4beb54bb39ce4b4104062ebdf68cb87",
   ".github/workflows/docs.yml": "7e6477a44fb64cb809272f59d098f37821c416a5b908a0c9a7eeb57a867dafb1",
   ".gitignore": "2c447b2c436d1fdac974c20a7a3e053caf4f901b892a5236ec60508d7221090d",
   "AGENTS.md": "6abfa43a0f81366fc9c830611504792515a0c8db7f5d43ed916bbe1346bc3672",
@@ -16,7 +16,7 @@
   "docs/index.md": "cc87de8c44a2cc55f4b63f443479bc2043657b07193768408cb6d6c4da6089b9",
   "docs/interface.md": "a7b786485361d0cf6e69774ad4e896978539ec6ef30d675fc59eb500d57d1b07",
   "docs/requirements.txt": "cc1044589d8da479e2425387825085a9ad8ed0b36cd7514b32c7317829092a5c",
-  "docs/sdk.md": "c03916d8d2945e45da948bd9776ade2ebfcfe9da66fb940655c847b17d93d8d6",
+  "docs/sdk.md": "a031c8850b3f2b19bd47b415918dd4c4129c685c88a70724dbddf718d0c35669",
   "docs/storage.md": "b37b28d2907473af85583b0a4f0e64ebea5414300442c30f0c4202ea4b5ef5bb",
   "ENGINE-LICENSE": "2f6ea2bff8f70ed2061f19e59bf1b0e7e1830f1724a7317c58bfab952a8f8cf6",
   "LICENSE": "48f0c16a41b0f7e988b5467cad8a549f03cb6056b6ef8fbbd00f3874cd0799b2",
@@ -46,7 +46,7 @@
   "src/api/src/fzzc_paperformat_api/services/workbench.py": "3ea207b0cc0821d447e4b71232e43839dd04d8d2439be96574f53456be5bf1b4",
   "src/api/src/fzzc_paperformat_api/uploads.py": "baccf4da7ad1aa3cabb0ca8c9e4114a0d8bdef2684021b186d86fe004f9d6446",
   "src/desktop/backend.py": "0763f14b0f5aaf61711802a169b13919a0fc37907aaa135c4e29936f2d4a67f2",
-  "src/desktop/Launcher.cs": "b67d91ad32ea411846e302d87d570164260f841efdcfb2e8b3a80dd0378d0bdd",
+  "src/desktop/Launcher.cs": "ee3ff475c411a0748055d03d2f0748f1a137b9fd6128f958b252aaf698bfda4c",
   "src/desktop/Launcher.swift": "3fe2a9c35ba11b7a838ff7a864cd22cf1115fb48fabe0bd5b80c584f13276a24",
   "src/desktop/ProcessJob.cs": "ae6e389e782cfb30b43cab6a2fc40b7d016e24934c937052f7e83a00ddb711d3",
   "src/desktop/storage.py": "dfeed8c4d356f9cfad4f5e6964466d2ab4a14e19b12c4c4567ce376182843455",
@@ -79,7 +79,7 @@
   "src/web/src/types.ts": "274e04dff7bf1fe9da79c017fb423b08924138f78e517d1a7e0f0f9c7fc95d8a",
   "src/web/tsconfig.json": "b34df47d89a054205a8e620ef0f3927dca145881f0466e457122a0a1e582f804",
   "src/web/vite.config.js": "6ead66b1a4dd13d1b36f1673ad55ad3a80a40a6fedad3350491d28c4e1bf7763",
-  "tests/distribution.py": "21d3004755c56e63b4ae26cc46e00cd8fd33ec2a1e3a1b64c4125e5ccbb9622e",
+  "tests/distribution.py": "beb268a81f3d000345a86649048353bea22ab70553696a6846944d003b132f56",
   "THIRD-PARTY-NOTICES.md": "1acebe753568e90cf1171d61c6c192ed28f4a86f330201d4c5d878395ec51729",
   "zensical.toml": "fe144584424272b9f0512ae7e085e40ea37dd06049b97822a203185615c91245"
 }

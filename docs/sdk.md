@@ -81,4 +81,3 @@ from fzzc_paperformat_engine.api import process_file
 ## 分发与版本
 
 应用、wheel 和单文件扩展按版本及平台配套发布，可通过 `SHA256SUMS` 校验。
-
