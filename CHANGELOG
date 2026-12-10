@@ -9,6 +9,7 @@
 :history
     0.1.1 - 2026/12/10
         :brief 中文显示名与在线文档
+        - fix: 修复Windows版在较深目录中解包运行环境时的路径长度限制
         - fix: 中文显示名统一为至诚论文格式助手，同步应用窗口、界面、README和文档站
         - docs: Zensical文档自动部署到GitHub Pages，README直接链接在线使用与接口文档
 
