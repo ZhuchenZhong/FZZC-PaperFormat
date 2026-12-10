@@ -8,6 +8,7 @@ import io
 import json
 import os
 import queue
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -149,6 +150,12 @@ def check_cli(executable):
     validation.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="cli-", dir=validation) as temporary:
         folder = Path(temporary)
+        if sys.platform == "win32":
+            portable = folder / "便携目录 with spaces" / ("nested-" * 8)
+            portable.mkdir(parents=True)
+            copied = portable / executable.name
+            shutil.copy2(executable, copied)
+            executable = copied
         source, output, report = [folder / n for n in ("原稿 with spaces.docx", "修改后.docx", "report.json")]
         doc = Document()
         doc.add_paragraph("福州大学至诚学院毕业设计（论文）")

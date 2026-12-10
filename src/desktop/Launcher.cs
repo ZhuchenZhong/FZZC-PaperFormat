@@ -24,6 +24,8 @@ internal static class Launcher
     [STAThread]
     private static int Main(string[] args)
     {
+        AppContext.SetSwitch("Switch.System.IO.UseLegacyPathHandling", false);
+        AppContext.SetSwitch("Switch.System.IO.BlockLongPaths", false);
         if (args.Length > 0)
         {
             try { return RunCli(args); }
@@ -160,26 +162,52 @@ internal static class Launcher
         MessageBox.Show(error.Message, Title, MessageBoxButtons.OK, MessageBoxIcon.Error);
     }
 
+    private static string ExtendedPath(string path)
+    {
+        if (path.StartsWith(@"\\?\"))
+            return path;
+        return path.StartsWith(@"\\") ? @"\\?\UNC\" + path.Substring(2) : @"\\?\" + path;
+    }
+
     private static string Unpack(string appData)
     {
         var assembly = Assembly.GetExecutingAssembly();
         string resource = assembly.GetManifestResourceNames().Single(name => name.StartsWith(PayloadPrefix));
         string target = Path.Combine(appData, "runtime", resource.Substring(PayloadPrefix.Length));
-        if (Directory.Exists(target))
+        string extendedTarget = ExtendedPath(target);
+        if (Directory.Exists(extendedTarget))
             return target;
 
-        string staging = target + "-" + Guid.NewGuid().ToString("N");
+        string stagingRoot = target + "-" + Guid.NewGuid().ToString("N");
+        string staging = ExtendedPath(stagingRoot);
         Directory.CreateDirectory(staging);
         try
         {
             using (var stream = assembly.GetManifestResourceStream(resource))
             using (var zip = new ZipArchive(stream, ZipArchiveMode.Read))
-                zip.ExtractToDirectory(staging);
+            {
+                string prefix = Path.GetFullPath(stagingRoot) + Path.DirectorySeparatorChar;
+                foreach (var entry in zip.Entries)
+                {
+                    // Extended Windows paths require backslashes in ZIP member names.
+                    string member = entry.FullName.Replace('/', Path.DirectorySeparatorChar);
+                    string destination = Path.GetFullPath(Path.Combine(stagingRoot, member));
+                    if (!destination.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidDataException("运行环境文件路径无效。");
+                    if (String.IsNullOrEmpty(entry.Name))
+                        Directory.CreateDirectory(ExtendedPath(destination));
+                    else
+                    {
+                        Directory.CreateDirectory(ExtendedPath(Path.GetDirectoryName(destination)));
+                        entry.ExtractToFile(ExtendedPath(destination), false);
+                    }
+                }
+            }
 
-            try { Directory.Move(staging, target); }
+            try { Directory.Move(staging, extendedTarget); }
             catch (IOException)
             {
-                if (!Directory.Exists(target))
+                if (!Directory.Exists(extendedTarget))
                     throw;
             }
             return target;
