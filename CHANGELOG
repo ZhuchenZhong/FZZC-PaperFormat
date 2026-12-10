@@ -2,16 +2,16 @@
 :project FZZC-PaperFormat
 :author k1d
 :desc 至诚论文格式的公开发行变更
-:version Unreleased
+:version 0.1.0
 :last_update 2026/12/10
 '''
 
 :history
-    Unreleased
+    0.1.0 - 2026/12/10
         :brief 论文格式检查、修复与自动化接入
         - feat: 提供至诚2027届材料识别、格式检查与自动修复，查看原稿及修改稿，保存本地检测记录
         - feat: 补充页眉页码、普通三线表、注释和引用格式，区分自动检查、人工判断与检查未完成
         - feat: 增加capabilities、schema、inspect、check、fix命令与JSON接口，提供Python核心组件接口
-        - build: 配置Windows及macOS云端构建，提供桌面分发包与Python编译组件
+        - build: 提供Windows x64、macOS arm64及x64桌面分发包、Python编译组件和SHA-256校验文件
         - docs: 完整README与Zensical文档，涵盖使用、CLI、JSON、组件、数据目录和适配范围
         - refactor: 合并源码启动入口和分发检查，移除闲置配置；构建与测试缓存集中到build
