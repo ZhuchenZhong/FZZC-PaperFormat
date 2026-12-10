@@ -1,6 +1,7 @@
 """Stage the minimal portable Python and WebView2 SDK files used by the launcher."""
 
 import argparse
+import os
 import shutil
 import tarfile
 from pathlib import Path, PurePosixPath
@@ -16,6 +17,36 @@ WEBVIEW_FILES = (
     "lib/net462/Microsoft.Web.WebView2.WinForms.dll",
     "runtimes/win-x64/native/WebView2Loader.dll",
 )
+
+
+def prune(payload):
+    build = (Path(__file__).resolve().parents[1] / "build").resolve()
+    python = (payload / "python").resolve(strict=True)
+    if not python.is_relative_to(build) or python == build:
+        raise ValueError("Runtime cleanup requires a staged Python under build/.")
+    removed = 0
+    for directory, folders, files in os.walk(python):
+        for name in list(folders):
+            if name not in {"test", "tests", "__pycache__"}:
+                continue
+            target = Path(directory) / name
+            if not target.resolve().is_relative_to(python):
+                raise ValueError(f"Runtime cleanup escaped the Python directory: {target}")
+            if target.is_symlink():
+                target.unlink()
+            else:
+                shutil.rmtree(target)
+            folders.remove(name)
+            removed += 1
+        for name in files:
+            if not name.endswith((".pyc", ".pyo")):
+                continue
+            target = Path(directory) / name
+            if not target.resolve().is_relative_to(python):
+                raise ValueError(f"Runtime cleanup escaped the Python directory: {target}")
+            target.unlink()
+            removed += 1
+    print(f"Pruned {removed} test and cache entries from the staged Python.")
 
 
 def wanted(path):
@@ -75,8 +106,11 @@ if __name__ == "__main__":
     parser.add_argument("--runtime", type=Path)
     parser.add_argument("--webview", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--prune", action="store_true")
     args = parser.parse_args()
-    if args.output:
+    if args.prune:
+        prune(args.payload)
+    elif args.output:
         compress(args.payload, args.output)
     else:
         prepare(args.payload, args.runtime, args.webview)

@@ -81,6 +81,7 @@ def main():
                         ignore=shutil.ignore_patterns("zhicheng-logo.png"))
         for name in ("backend.py", "storage.py"):
             shutil.copy2(ROOT / "src/desktop" / name, runtime / name)
+        run(sys.executable, ROOT / "scripts/bundle.py", runtime, "--prune")
         run(sys.executable, ROOT / "scripts/stage_licenses.py", runtime)
         run(sys.executable, ROOT / "scripts/verify_bundle.py", runtime)
         run(python, "-I", "-B", ROOT / "tests/distribution.py", "runtime", runtime)
@@ -95,7 +96,12 @@ def main():
         }))
         run("codesign", "--force", "--deep", "--sign", "-", "--timestamp=none", app)
         run("codesign", "--verify", "--deep", "--strict", app)
-        run(executable, "--smoke-test", timeout=65)
+        try:
+            run(executable, "--smoke-test", timeout=65)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            for log in sorted((work / ".zcformat/logs").glob("*.log")):
+                print(f"{log.name}:\n{log.read_text(encoding='utf-8', errors='replace')[-4000:]}", flush=True)
+            raise
         run(sys.executable, ROOT / "tests/distribution.py", "cli", executable)
         release = ROOT / "dist/release"
         release.mkdir(parents=True, exist_ok=True)

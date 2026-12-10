@@ -66,6 +66,7 @@ try {
     Copy-Item -Recurse -LiteralPath 'src/web/dist' -Destination $web
     $oldLogo = Join-Path $web 'dist/zhicheng-logo.png'
     if (Test-Path -LiteralPath $oldLogo) { Remove-Item -LiteralPath $oldLogo }
+    Invoke-Checked uv run --no-project --python 3.11 python scripts/bundle.py $payload --prune
     Invoke-Checked uv run --no-project --python 3.11 python scripts/stage_licenses.py $payload
     Invoke-Checked uv run --no-project --python 3.11 python scripts/verify_bundle.py $payload
     Invoke-Checked (Join-Path $payload 'python/python.exe') -I -B tests/distribution.py runtime $payload

@@ -102,11 +102,13 @@ final class DesktopApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNav
         DispatchQueue.global().async { [weak self] in
             guard let self = self else { return }
             var bytes = Data()
-            while let chunk = try? self.output.fileHandleForReading.read(upToCount: 64), !chunk.isEmpty {
+            // Read through the newline while the service keeps stdout open.
+            while bytes.count < 6, let chunk = try? self.output.fileHandleForReading.read(upToCount: 1), !chunk.isEmpty {
                 bytes.append(chunk)
                 if bytes.contains(10) { break }
             }
-            guard let line = String(data: bytes, encoding: .utf8)?.split(separator: "\n").first,
+            guard bytes.last == 10,
+                  let line = String(data: bytes, encoding: .utf8)?.split(separator: "\n").first,
                   let port = Int(line), (1...65535).contains(port),
                   let url = URL(string: "http://127.0.0.1:\(port)/") else { return }
             self.waitForHealth(url: url, remaining: 60)
