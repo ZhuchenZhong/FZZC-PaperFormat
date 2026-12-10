@@ -1,14 +1,15 @@
 '''
 :project FZZC-PaperFormat
 :author k1d
-:desc 至诚论文格式的公开发行变更
-:version 0.1.0
+:desc 至诚论文格式助手的公开发行变更
+:version 0.1.1
 :last_update 2026/12/10
 '''
 
 :history
-    Unreleased
-        :brief 在线文档
+    0.1.1 - 2026/12/10
+        :brief 中文显示名与在线文档
+        - fix: 中文显示名统一为至诚论文格式助手，同步应用窗口、界面、README和文档站
         - docs: Zensical文档自动部署到GitHub Pages，README直接链接在线使用与接口文档
 
     0.1.0 - 2026/12/10

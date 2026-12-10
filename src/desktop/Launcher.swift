@@ -35,7 +35,7 @@ final class DesktopApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNav
             browser.navigationDelegate = self
             browser.uiDelegate = self
             window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1280, height: 880), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-            window.title = "至诚论文格式"
+            window.title = "至诚论文格式助手"
             window.minSize = NSSize(width: 620, height: 460)
             window.contentView = browser
             window.delegate = self
@@ -57,7 +57,7 @@ final class DesktopApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNav
         let appItem = NSMenuItem()
         menu.addItem(appItem)
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "退出至诚论文格式", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "退出至诚论文格式助手", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
         let editItem = NSMenuItem()
         menu.addItem(editItem)
@@ -214,7 +214,7 @@ final class DesktopApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNav
 
     private func showAlert(_ message: String) {
         let alert = NSAlert()
-        alert.messageText = "至诚论文格式"
+        alert.messageText = "至诚论文格式助手"
         alert.informativeText = message
         alert.runModal()
     }

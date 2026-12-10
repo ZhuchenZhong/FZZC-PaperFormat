@@ -44,7 +44,7 @@ def open_when_ready() -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="至诚论文格式")
+    parser = argparse.ArgumentParser(description="至诚论文格式助手")
     parser.add_argument(
         "--open-browser", action="store_true", help="服务就绪后打开浏览器"
     )
