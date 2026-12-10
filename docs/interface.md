@@ -12,7 +12,7 @@ CLI 与 Python 接口共用返回结构，当前 `schema_version=1`。
 
 `schema` 输出 JSON Schema 2020-12，可交给校验器，也可[下载 Schema 文件](../src/api/src/fzzc_paperformat_api/schemas/response-v1.json)。
 
-除 `--help` 外，CLI 的 stdout 是一个 UTF-8 JSON 对象，以换行结束；进度或诊断不进入 stdout。`--report` 将同一对象以缩进格式写入文件，两者解析后的内容相同。`schema` 返回 Schema 本身，其余响应适用下面的结构。
+除帮助信息外，CLI 的 stdout 是一个 UTF-8 JSON 对象，以换行结束；诊断信息使用 stderr。`--report` 将正常响应以缩进格式写入新文件，与 stdout 解析后的对象相同；错误响应只输出到 stdout。`schema` 返回 Schema 本身，其余响应适用下面的结构。
 
 ## 完整响应示例
 
@@ -71,7 +71,7 @@ CLI 与 Python 接口共用返回结构，当前 `schema_version=1`。
 | `paper_type` | string | 建议的论文类别，`unclassified` 表示尚未确定 |
 | `parser_version` | string | 解析器版本 |
 
-当 `material.type` 不在 `capabilities.materials` 中时，通过 `--material` 指定材料类型。`paper_type` 按论文的任务类别填写。
+当 `material.type` 不在 `capabilities.materials` 中时，先核对候选，再通过 `--material` 指定材料类型。`paper_type` 按论文的任务类别填写。
 
 ### 检查 `check` 与修复 `fix`
 
@@ -90,9 +90,9 @@ CLI 与 Python 接口共用返回结构，当前 `schema_version=1`。
 | `parser_version` | string | 解析器版本 |
 | `coverage` | string | 当前材料的检查范围 |
 | `layout` | object，可选 | 请求排版后的运行结果，详见下文 |
-| `correction_skipped` | boolean | 文档包含未处理修订；`fix` 因此保留原内容 |
+| `correction_skipped` | boolean | 文档包含未接受的修订，自动格式修复跳过 |
 
-`fix` 的 `counts` 和 `findings` 表示修改后的检查结果，`fixes` 记录本次修改。
+`fix` 的 `counts` 和 `findings` 表示修改后的检查结果，`fixes` 记录本次修改。`correction_skipped=true` 时，先在 Word 中处理修订，再重新检查与修复。
 
 ## 检查项 `findings[]`
 
@@ -103,10 +103,10 @@ CLI 与 Python 接口共用返回结构，当前 `schema_version=1`。
 | `label` | string | 显示名称 |
 | `status` | string | `pass`、`issue` 或 `pending` |
 | `category` | string | `automatic`、`manual` 或 `unavailable` |
-| `severity` | string | 显示严重程度；以 `status` 判断是否存在问题 |
-| `can_fix` | boolean | 当前检查项是否具备已声明的自动修复条件 |
+| `severity` | string | 显示严重程度；程序判断使用 `status` |
+| `can_fix` | boolean | 当前检查项是否支持自动修复 |
 | `actual` / `expected` | string | 当前值与期望值，供展示 |
-| `advice` | string | 处理建议 |
+| `advice` | string | 处理建议，供展示 |
 | `source` / `source_url` | string | 规则出处及链接 |
 | `locations` | object[] | 每项包含段落 `id`、位置描述 `location` 和原文 `text` |
 
@@ -152,7 +152,7 @@ CLI 与 Python 接口共用返回结构，当前 `schema_version=1`。
 | `before` / `after` | string | 修改前后值 |
 | `source` | string | 该修改的规则依据 |
 
-`fixes` 记录已经执行的修改；`can_fix` 是检查时的能力信息，两者用途不同。
+`fixes` 记录已执行修改；`can_fix` 表示修复能力，不代表修改已经发生。
 
 ## 排版结果 `result.layout`
 
@@ -192,4 +192,10 @@ Python 组件返回相同的正常对象，错误以 Python 异常抛出，没�
 
 ## 兼容约定
 
-`schema_version` 标识结构版本，`rule_version` 标识所用规则，`parser_version` 标识解析器。同一结构版本可能新增字段，调用方保留或忽略未知字段。规范更新可能增加检查项和修改项，按类别与状态处理，不固定依赖检查项总数。
+| 字段 | 版本含义 |
+| --- | --- |
+| `schema_version` | 响应结构版本，当前为整数 `1` |
+| `rule_version` | 检查规则版本 |
+| `parser_version` | 文档解析器版本 |
+
+同一结构版本可新增字段，调用方保留或忽略未知字段。检查项随规则更新而变化，按 `status`、`category` 和 `rule_id` 处理，不依赖固定总数或中文提示。
