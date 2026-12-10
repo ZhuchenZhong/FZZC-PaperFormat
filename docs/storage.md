@@ -2,6 +2,10 @@
 
 桌面版使用程序旁的 `.zcformat`：Windows 位于 EXE 旁，macOS 位于 `.app` 旁。
 
+## 文件位置
+
+以下路径均相对于 `.zcformat`：
+
 | 路径 | 内容 |
 | --- | --- |
 | `data/workbench/originals/` | 上传原稿 |
@@ -13,10 +17,53 @@
 | `cache/` | 转换、CLI 和 Word 排版工作文件 |
 | `logs/` | 运行日志 |
 
-更新时替换应用并保留 `.zcformat`。迁移或备份时，先退出应用，再复制应用与整个 `.zcformat`。文件管理器可能需要开启“显示隐藏文件”。
+## 复核设置
 
-应用目录须可写。`FZZC_PAPERFORMAT_DATA_DIR` 可指定自定义数据目录；旧版 `AIBASE_DATA_DIR` 继续兼容。Windows 首次迁移旧版数据时保留旧目录。
+基础检查与修复在本机完成。文献查证和模型复核分别配置，在文档页面手动启动。
 
-CLI 在当前任务的缓存目录建立工作副本，完成后清理。只有 `--output` 和 `--report` 指定的结果长期保留，CLI 不创建桌面归档记录。
+| 功能 | 设置 | 使用的数据 |
+| --- | --- | --- |
+| 文献查证 | 在「复核设置」中启用 Crossref 查证，无需密钥 | 文献题名、作者、DOI 等出版信息 |
+| 模型复核 | 启用模型复核，填写接口地址、模型名称和 API Key | 待复核问题及对应正文节选 |
 
-基础检查和修复在本机完成。可选的文献查证与模型复核在手动启动后使用已配置服务，发送对应文献或正文节选。备份 `review-settings.json` 时会一并备份其中的 API 密钥。
+模型服务须兼容 OpenAI Chat Completions。接口地址填写基址，如 `https://api.example.com/v1`；本机服务可使用 `http://127.0.0.1:端口/v1` 并留空密钥。
+
+填写后可「测试连接」，再「保存设置」。测试连接读取模型列表，保存后立即生效。修改设置时，密钥留空表示保留；更换接口地址后须重新填写，或选择「清除已保存密钥」。
+
+界面保存的 API 密钥位于 `data/workbench/review-settings.json`，备份该文件会同时备份密钥。
+
+## 更新、备份与迁移
+
+1. 退出应用。
+2. 更新时替换 EXE 或 `.app`，保留旁边的 `.zcformat`。
+3. 备份或迁移时，复制应用与整个 `.zcformat`。
+
+文件管理器可能需要开启“显示隐藏文件”。Windows 首次迁移旧版数据时复制记录并保留旧目录。
+
+<a id="custom-directory"></a>
+
+## 自定义目录
+
+`FZZC_PAPERFORMAT_DATA_DIR` 指定文档、记录和设置的位置；运行组件、界面缓存与日志仍位于应用旁，因此应用目录须可写。桌面版兼容旧变量 `AIBASE_DATA_DIR`，新变量优先。
+
+Windows PowerShell：
+
+```powershell
+$env:FZZC_PAPERFORMAT_DATA_DIR = "D:\论文资料\zcformat-data"
+& .\FZZC-PaperFormat.exe
+```
+
+macOS：
+
+```sh
+FZZC_PAPERFORMAT_DATA_DIR="$HOME/Documents/zcformat-data" \
+  ./FZZC-PaperFormat.app/Contents/MacOS/FZZC-PaperFormat
+```
+
+使用现有数据时，将原 `.zcformat/data` 下的内容复制到指定目录后启动。
+
+## CLI 与 Python
+
+CLI 在任务目录中建立工作副本，结束后清理；通过 `--output`、`--report` 保存结果，不创建桌面检测记录。`--data-dir` 的具体路径规则见 [命令行参考](cli.md#data-directory)。
+
+Python 接口通过 `work_dir` 指定任务目录；`FZZC_PAPERFORMAT_STORAGE_DIR` 设置运行缓存根目录。完整示例见 [Python 接口](sdk.md)。

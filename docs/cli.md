@@ -1,73 +1,209 @@
-# 命令行与 AI agent
+# 命令行参考
 
-同一程序无参数打开界面，带命令时处理文件并输出 UTF-8 JSON。
+桌面程序同时提供 CLI，用于材料识别、格式检查和自动修复。无参数时打开界面，带命令时输出 UTF-8 JSON。
 
-## 命令入口
+## 调用方式
 
 Windows PowerShell：
 
 ```powershell
-& .\FZZC-PaperFormat.exe capabilities
-& .\FZZC-PaperFormat.exe schema
+& .\FZZC-PaperFormat.exe --help
 & .\FZZC-PaperFormat.exe inspect ".\论文.docx"
-& .\FZZC-PaperFormat.exe check ".\论文.docx" --material thesis --paper-type software --report ".\检查.json"
-& .\FZZC-PaperFormat.exe fix ".\论文.docx" --material thesis --paper-type software --output ".\论文-修改.docx" --report ".\修改.json" --render
+& .\FZZC-PaperFormat.exe check ".\论文.docx" --material thesis --report ".\检查.json"
 ```
 
 macOS 终端：
 
 ```sh
 APP="./FZZC-PaperFormat.app/Contents/MacOS/FZZC-PaperFormat"
-"$APP" capabilities
+"$APP" --help
 "$APP" inspect "./论文.docx"
-"$APP" fix "./论文.docx" --material thesis --output "./论文-修改.docx"
+"$APP" check "./论文.docx" --material thesis --report "./检查.json"
 ```
 
-源码环境使用 `python main.py <命令>`，安装步骤见 [开发与构建](development.md)。
+源码环境使用 `python main.py <命令>`；CLI 总帮助使用 `python main.py --cli --help`。环境安装见 [开发与构建](development.md)。
 
-## 命令与参数
+下文以 `PROGRAM` 表示可执行文件路径，`[]` 表示可选参数，`|` 表示可选值。实际调用时去掉这些语法标记。
 
-| 命令 | 作用 |
+## 命令索引
+
+| 命令 | 用途 | 返回内容 |
+| --- | --- | --- |
+| [`capabilities`](#capabilities) | 查询能力 | 规则版本、材料和论文类别、平台能力 |
+| [`schema`](#schema) | 获取响应契约 | JSON Schema 2020-12 |
+| [`inspect`](#inspect) | 识别文档 | 身份字段、材料候选、识别依据 |
+| [`check`](#check) | 检查格式 | 检查项、统计和段落位置 |
+| [`fix`](#fix) | 修复并重新检查 | 修改稿路径、修改记录、修复后报告 |
+
+所有命令支持 `-h` / `--help`，例如 `PROGRAM fix --help`。
+
+## capabilities
+
+```text
+PROGRAM capabilities
+```
+
+返回当前程序的接口版本、规则版本、输入格式、17 类材料、论文类别和平台排版能力。无输入文件或其他选项，成功退出码为 `0`。
+
+```powershell
+$capabilities = & .\FZZC-PaperFormat.exe capabilities | ConvertFrom-Json
+$capabilities.materials
+$capabilities.paper_types
+```
+
+`materials` 和 `paper_types` 的键可分别传入 `--material`、`--paper-type`。完整输出见[能力声明示例](examples/capabilities.json)，字段见 [JSON 接口](interface.md#capabilities)。
+
+## schema
+
+```text
+PROGRAM schema
+```
+
+输出 JSON Schema 2020-12，用于验证 `capabilities`、`inspect`、`check`、`fix` 和错误响应。成功退出码为 `0`；本命令返回 Schema 本身，不包装为检查报告。
+
+macOS 保存 Schema：
+
+```sh
+"$APP" schema > response-v1.json
+```
+
+也可从 [JSON 接口](interface.md#schema)下载同一份文件。`schema` 不接受 `--report`。
+
+## inspect
+
+```text
+PROGRAM inspect FILE [--report NEW.json] [--data-dir DIR]
+```
+
+识别材料类型、姓名、学号、专业和题目，返回候选值、证据与解析器版本。成功退出码为 `0`；未能确定材料类型时仍返回识别结果，`material.type` 可为 `null` 或 `unsupported`。
+
+```powershell
+& .\FZZC-PaperFormat.exe inspect ".\开题报告.docx" --report ".\识别.json"
+```
+
+识别存在冲突时，核对 `material.warnings` 和 `material.evidence`，在后续 `check` 或 `fix` 中指定材料类型。`inspect` 不接受 `--material`，也不执行格式检查。完整输出见[识别示例](examples/inspect.json)。
+
+## check
+
+```text
+PROGRAM check FILE [--material TYPE] [--paper-type TYPE] [--title TEXT]
+                   [--render] [--fail-on issue|incomplete|never]
+                   [--report NEW.json] [--data-dir DIR]
+```
+
+检查输入文档，返回 `result.findings`、分类统计和段落位置。省略材料与论文类别时自动识别。输入文件保持不变。
+
+```powershell
+& .\FZZC-PaperFormat.exe check ".\论文.docx" --material thesis --paper-type software --report ".\检查.json"
+```
+
+默认存在 `issue` 时返回 `1`，否则返回 `0`。该退出码表示检查结果；`1` 仍有完整 JSON 报告。完整输出见[检查示例](examples/check.json)。
+
+## fix
+
+```text
+PROGRAM fix FILE --output NEW.docx
+                 [--material TYPE] [--paper-type TYPE] [--title TEXT]
+                 [--render] [--fail-on issue|incomplete|never]
+                 [--report NEW.json] [--data-dir DIR]
+```
+
+生成新 DOCX，重新检查后返回报告。`output` 和 `output_sha256` 指向修改稿；`result.fixes` 记录本次修改，`result.findings` 表示修复后的结果。
+
+```powershell
+& .\FZZC-PaperFormat.exe fix ".\论文.docx" --material thesis --output ".\论文-修改.docx" --report ".\修改.json"
+```
+
+成功完成处理后，按 `--fail-on` 策略返回 `0`、`1` 或 `4`，三种情况均已生成修改稿。输出文件须使用新路径，不能覆盖原稿或已有文件。
+
+文档存在未接受的修订时，`result.correction_skipped=true`，自动格式修复跳过；先在 Word 中处理修订，再重新运行。完整输出见[修复示例](examples/fix.json)。
+
+## 参数参考
+
+### 输入与文件输出
+
+| 参数 | 适用命令 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `FILE` | `inspect`、`check`、`fix` | 必填 | 一个 DOC / DOCX 文件路径 |
+| `--output NEW.docx` | `fix` | 必填 | 新修改稿路径，扩展名为 `.docx` |
+| `--report NEW.json` | `inspect`、`check`、`fix` | 不另存 | 将正常响应另存为 UTF-8 JSON；错误响应仅输出到 stdout |
+| `--data-dir DIR` | `inspect`、`check`、`fix` | 程序旁 `.zcformat` | 指定处理缓存位置，详见[数据目录](#data-directory) |
+
+相对路径以调用进程的当前工作目录为基准；路径含空格时加引号。每次调用处理一个文件，目录和标准输入不作为文档输入。DOC 的转换依赖见 [开始使用](index.md#word)。
+
+输出文件与报告须使用不同的新路径，父目录会自动创建。`--report` 的 JSON 与 stdout 解析后的对象相同；它不保存启动或参数错误。
+
+### 检查与修复选项
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `--material TYPE` | 自动识别 | [材料类型 ID](coverage.md#materials)，如 `thesis`、`proposal`、`task_book`；也可查询 `capabilities.materials` |
+| `--paper-type TYPE` | 根据专业识别 | 论文类别 ID，见下表；无法识别时为 `unclassified` |
+| `--title TEXT` | 识别题目，其次为文件名 | 报告使用的题名，不改写正文题目 |
+| `--render` | 关闭 | 调用 Windows Microsoft Word 检查实际分页并更新自动目录 |
+| `--fail-on MODE` | `issue` | 根据结果设置退出码，见[退出码](#exit-codes) |
+
+以上选项仅适用于 `check`、`fix`。
+
+| 论文类别 ID | 含义 |
 | --- | --- |
-| `capabilities` | 列出接口版本、规范版本、材料类型、论文类别及平台能力 |
-| `schema` | 输出用于验证命令响应的 JSON Schema |
-| `inspect FILE` | 提取身份字段、材料候选和识别依据 |
-| `check FILE` | 检查文件，保留输入文件 |
-| `fix FILE --output NEW.docx` | 生成修复稿并重新检查 |
+| `unclassified` | 类型待确认 |
+| `software` | 计算机软件类 |
+| `engineering` | 工程设计类 |
+| `experimental` | 试验研究类 |
+| `theoretical` | 理论探讨类 |
+| `humanities` | 经济、管理及文科类 |
+| `foreign` | 外语专业 |
+| `music` | 音乐专业 |
 
-`inspect`、`check`、`fix` 的公共参数：
+`--render` 仅对 `thesis` 生效。`check` 在工作副本上排版，原稿目录过期时报告 `toc.stale`；`fix` 将通过内容校验的目录更新保存到修改稿。Word 不可用或排版未完成时，原因写入 `result.layout.reason`，相应检查归入 `unavailable`。
 
-| 参数 | 含义 |
+## 标准输出与退出码
+
+除帮助信息外，每次调用向 stdout 写入一个 UTF-8 JSON 对象，以换行结束。字段与错误结构见 [JSON 接口](interface.md)。诊断信息使用 stderr；脚本应分别捕获两个流。
+
+<a id="exit-codes"></a>
+
+| 退出码 | 含义 | 输出 |
+| --- | --- | --- |
+| `0` | 处理完成，满足所选策略 | 正常 JSON |
+| `1` | 存在需修改项 | 正常报告 |
+| `2` | 参数、文件格式或路径有误 | `invalid_input` 错误 |
+| `3` | 处理或启动失败 | `processing_failed` 或 `launcher_failed` 错误 |
+| `4` | 没有需修改项，但有未完成检查 | 正常报告；仅 `--fail-on incomplete` 使用 |
+
+`check`、`fix` 的退出策略：
+
+| `--fail-on` | 有 `issue` | 无 `issue`，有 `unavailable` | 其余正常结果 |
+| --- | --- | --- | --- |
+| `issue` | `1` | `0` | `0` |
+| `incomplete` | `1` | `4` | `0` |
+| `never` | `0` | `0` | `0` |
+
+人工判断项不单独触发非零退出码。`never` 只改变正常报告的退出策略，参数错误和处理失败仍返回 `2` 或 `3`。
+
+<a id="data-directory"></a>
+
+## 数据目录
+
+分发版默认在程序旁的 `.zcformat/cache/cli` 建立任务目录，结束后清理。CLI 不创建桌面检测记录；需要保存的结果通过 `--output`、`--report` 指定。
+
+`--data-dir DIR` 指定本次处理目录：通常使用 `DIR/cache/cli`；当目录名为 `data` 时使用同级 `cache/cli`。例如：
+
+```powershell
+& .\FZZC-PaperFormat.exe check ".\论文.docx" --data-dir ".\任务数据" --report ".\检查.json"
+```
+
+该选项改变处理缓存位置，程序运行组件仍位于应用旁。源码 CLI 默认使用当前工作目录的 `.zcformat`，可通过 `FZZC_PAPERFORMAT_STORAGE_DIR` 指定；命令行 `--data-dir` 优先。
+
+## 常见错误
+
+| 情况 | 处理 |
 | --- | --- |
-| `--data-dir DIR` | 指定此次运行的数据位置，处理缓存放在该目录下；目录名为 `data` 时缓存位于同级 `cache` |
-| `--report NEW.json` | 将 stdout 中的完整 JSON 另存到新文件 |
+| 材料类型无法确定 | 运行 `inspect`，核对候选后传入 `--material` |
+| 输出文件已存在 | 为 `--output` 或 `--report` 指定新文件名 |
+| DOC 无法转换 | 检查文件能否在 Word 中打开，并安装对应转换程序 |
+| `--render` 未完成 | 读取 `result.layout.reason`，检查本机 Word 或使用结构检查结果 |
+| `launcher_failed` | 核对应用目录写权限和分发包完整性；重新解压后运行 |
 
-`check` 和 `fix` 还支持：
-
-| 参数 | 含义 |
-| --- | --- |
-| `--material TYPE` | 材料类型，如 `thesis`、`proposal`、`task_book`；完整列表由 `capabilities` 返回 |
-| `--paper-type TYPE` | `software`、`engineering`、`experimental`、`theoretical`、`humanities`、`foreign`、`music` 或 `unclassified` |
-| `--title TEXT` | 报告中的论文题目 |
-| `--render` | 调用本机 Word 核验分页及目录。`fix` 会保存经过内容校验的目录更新；`check` 只在工作副本上排版 |
-| `--fail-on issue` | 默认值；发现需修改项时返回退出码 1 |
-| `--fail-on incomplete` | 需修改项返回 1；没有需修改项但存在未完成的自动检查时返回 4 |
-| `--fail-on never` | 正常完成处理就返回 0，结果仍包含所有问题 |
-
-输出 DOCX 和 JSON 路径需要是新文件。CLI 的工作副本在处理结束后清理，不写入桌面检测记录。
-
-## 退出码
-
-| 代码 | 含义 |
-| --- | --- |
-| `0` | 操作完成，满足所选 `--fail-on` 策略 |
-| `1` | 有需修改项，JSON 报告已经生成 |
-| `2` | 参数、输入格式、文件路径或输出路径有误 |
-| `3` | 处理或启动失败 |
-| `4` | `--fail-on incomplete` 检测到未完成的自动检查 |
-
-`--help` 输出命令帮助。其余命令的 stdout 是一个 JSON 对象，详见 [JSON 接口](interface.md)。
-
-## Agent 调用
-
-[Agent 自动化](automation.md) 提供材料识别、检查修复、Schema 校验和结果处理的 Python 示例。
+脚本调用、Schema 校验、批处理和结果分类见 [Agent 自动化](automation.md)。

@@ -2,6 +2,8 @@
 
 开发使用 React 界面、本地 API 和匹配版本的核心组件。
 
+<a id="local-development"></a>
+
 ## 本地开发
 
 使用 CPython 3.11、uv、Node.js 22.12+，并下载与系统和架构匹配的核心 wheel。
@@ -9,15 +11,17 @@
 ```sh
 uv venv --python 3.11
 uv pip install --require-hashes -r requirements.txt
-uv pip install --no-deps /path/to/fzzc_paperformat_engine-0.1.1-cp311-cp311-PLATFORM.whl
+uv pip install --no-deps ./fzzc_paperformat_engine-0.1.1-cp311-cp311-win_amd64.whl
 npm --prefix src/web ci
 npm --prefix src/web run build
 uv run --no-project --python .venv python main.py --open-browser
 ```
 
+以上使用 Windows x64 wheel；macOS 文件的平台标记见 [Python 接口](sdk.md#wheel)。
+
 前端开发服务使用 `npm --prefix src/web run dev`，地址为 `http://127.0.0.1:5173`；API 为 `http://127.0.0.1:8000`。API 的交互文档位于 `/docs`。
 
-源码运行使用项目的 `data/`；桌面应用使用程序旁的 `.zcformat`。数据位置可通过环境变量设置。
+源码运行使用项目的 `data/`；桌面应用使用程序旁的 `.zcformat`。目录配置见 [数据与设置](storage.md#custom-directory)。
 
 ## 文档
 
@@ -30,7 +34,7 @@ uv run --no-project --python .venv python scripts/build_docs.py
 
 静态站点生成到 `build/docs-site/`，包含页面、导航、搜索和 JSON Schema。构建同时校验 `docs/examples/` 中的响应示例。
 
-[在线文档](https://zhuchenzhong.github.io/FZZC-PaperFormat/) 部署在 GitHub Pages。公开仓库 `main` 分支的文档、配置或 Schema 更新会自动构建并发布；Pull Request 执行构建检查。手动发布时，在 Actions 中打开 `Documentation`，选择 `main` 分支后运行工作流。
+[在线文档](https://zhuchenzhong.github.io/FZZC-PaperFormat/) 使用 GitHub Pages，`Documentation` 工作流配置为 `main` 推送时部署、Pull Request 时构建检查。手动部署在 Actions 中选择 `Documentation` → `Run workflow` → `main`。
 
 Schema 源位于 `src/api/src/fzzc_paperformat_api/schemas/response-v1.json`，CLI 的 `schema` 命令与文档下载使用这一份文件。修改接口时同步更新字段说明和 `docs/examples/`，运行对应 CLI 回归。
 
@@ -51,6 +55,32 @@ python scripts/build_macos.py --engine-wheel /path/to/engine.whl
 构建在目标系统与架构上执行。Windows 使用 .NET Framework 4.8 编译器，macOS 使用 Xcode Command Line Tools。
 
 每个平台产物包括桌面包、Python wheel 和单文件 `.pyd` / `.so`。组件用法见 [Python 接口](sdk.md)。
+
+<a id="checksums"></a>
+
+## 下载校验
+
+从同一个 Release 下载分发包和对应的 `SHA256SUMS-平台.txt`，在下载目录核对 SHA-256。
+
+Windows PowerShell：
+
+```powershell
+$asset = "FZZC-PaperFormat-windows-x64.zip"
+$line = Get-Content .\SHA256SUMS-windows-x64.txt |
+    Where-Object { $_.EndsWith("  $asset") }
+$expected = ($line -split "  ", 2)[0]
+$actual = (Get-FileHash -LiteralPath $asset -Algorithm SHA256).Hash
+if ($actual -ine $expected) { throw "SHA-256 不匹配" }
+"SHA-256 校验通过"
+```
+
+macOS 将同平台的 ZIP、wheel、`.so` 和清单放在同一目录，执行：
+
+```sh
+shasum -a 256 -c SHA256SUMS-macos-arm64.txt
+```
+
+Intel 版本使用 `SHA256SUMS-macos-x64.txt`。仅核对某个文件时运行 `shasum -a 256 文件名`，与清单中对应值比较。
 
 ## 接口维护
 
