@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "product": "FZZC-PaperFormat",
+  "institution": "福州大学至诚学院",
+  "rule_version": "zhicheng-2027.8",
+  "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+  "formats": [
+    "docx",
+    "doc"
+  ],
+  "materials": {
+    "thesis": "毕业论文（设计说明书）",
+    "proposal": "开题报告",
+    "literature_review": "文献综述",
+    "midterm": "中期检查表",
+    "task_book": "任务书",
+    "declaration": "独创性及 AI 工具使用声明",
+    "thesis_cover": "论文封面",
+    "materials_cover": "资料封面",
+    "materials_catalog": "资料目录",
+    "literature_cover": "文献综述封面",
+    "materials_bundle": "毕业设计（论文）资料册",
+    "topic_change": "更改题目审批表",
+    "award_application": "院级优秀毕业设计申报表",
+    "advisor_review": "指导教师成绩评审表",
+    "reader_review": "评阅教师成绩评审表",
+    "defense_decision": "答辩委员会决议书",
+    "award_review": "优秀毕业设计评审表"
+  },
+  "paper_types": {
+    "unclassified": "类型待确认",
+    "software": "计算机软件类",
+    "engineering": "工程设计类",
+    "experimental": "试验研究类",
+    "theoretical": "理论探讨类",
+    "humanities": "经济、管理及文科类",
+    "foreign": "外语专业",
+    "music": "音乐专业"
+  },
+  "commands": [
+    "capabilities",
+    "schema",
+    "inspect",
+    "check",
+    "fix"
+  ],
+  "categories": {
+    "automatic": "自动检查",
+    "manual": "人工判断",
+    "unavailable": "检查未完成"
+  },
+  "layout": {
+    "windows": "Microsoft Word",
+    "macos": "结构检查；实际分页适配器尚未提供"
+  }
+}

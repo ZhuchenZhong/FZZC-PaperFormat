@@ -1,0 +1,448 @@
+:root {
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --motion-quick: 150ms;
+  --motion-panel: 380ms;
+  --motion-exit: 180ms;
+}
+
+/* These fades remain when the system requests reduced movement. */
+.page-enter {
+  animation: soft-appear 150ms ease-out both;
+}
+.processing-caption,
+.detail-pane,
+.record-grid {
+  animation: soft-appear 130ms ease-out both;
+}
+:where(button, .button-link, .record-open, .site-header nav a):not(
+  [data-motion="static"]
+) {
+  transition:
+    background-color var(--motion-quick) ease-out,
+    color var(--motion-quick) ease-out,
+    border-color var(--motion-quick) ease-out,
+    box-shadow var(--motion-quick) ease-out,
+    scale var(--motion-quick) ease-out;
+}
+:where(
+    .button-link,
+    .site-settings,
+    .panel-close,
+    .diff-navigation button,
+    .issue-panel-toggle,
+    .text-button
+  ):not(:disabled):not([aria-disabled="true"]):not(
+    [data-motion="static"]
+  ):active {
+  scale: 0.96;
+}
+.record-card,
+.download-card,
+.metric,
+.dropzone {
+  transition:
+    background-color var(--motion-quick) ease-out,
+    border-color var(--motion-quick) ease-out,
+    box-shadow var(--motion-quick) ease-out;
+}
+
+/* Keep dialogs mounted through their native display/overlay exit. */
+.animated-dialog {
+  opacity: 0;
+  pointer-events: none;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 120ms;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+.animated-dialog[open]:not([data-closing]) {
+  opacity: 1;
+  pointer-events: auto;
+}
+.animated-dialog::backdrop {
+  background-color: transparent;
+  transition-property: background-color, display, overlay;
+  transition-duration: 120ms;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+.settings-dialog[open]:not([data-closing])::backdrop {
+  background-color: #172e4d55;
+}
+.issue-drawer[open]:not([data-closing])::backdrop {
+  background-color: #192d4840;
+}
+@starting-style {
+  .animated-dialog[open]:not([data-closing]) {
+    opacity: 0;
+  }
+  .animated-dialog[open]:not([data-closing])::backdrop {
+    background-color: transparent;
+  }
+}
+
+/* The document layout changes once; its large iframe contents never resize each frame. */
+.diff-workspace {
+  position: relative;
+}
+.diff-workspace.with-inspector {
+  grid-template-columns: minmax(0, 1fr) 330px;
+}
+.issue-inspector {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inline-size: 330px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 120ms ease-out,
+    visibility 120ms;
+}
+.with-inspector .issue-inspector {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* A shared indicator moves; the controls and labels stay put. */
+.motion-tabs {
+  --tab-count: 2;
+  --active-tab: 0;
+  --tab-padding: 3px;
+  --tab-gap: 3px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(var(--tab-count), minmax(0, 1fr));
+  gap: var(--tab-gap);
+  padding: var(--tab-padding);
+}
+.motion-tabs[data-active="1"] {
+  --active-tab: 1;
+}
+.motion-tabs[data-active="2"] {
+  --active-tab: 2;
+}
+.motion-tabs::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: var(--tab-padding);
+  inset-inline-start: var(--tab-padding);
+  inline-size: calc(
+    (100% - 2 * var(--tab-padding) - (var(--tab-count) - 1) * var(--tab-gap)) /
+      var(--tab-count)
+  );
+  background: white;
+  border-radius: 7px;
+  box-shadow: 0 1px 4px #25344916;
+  transform: translateX(calc(var(--active-tab) * (100% + var(--tab-gap))));
+}
+.inspector-tabs.motion-tabs {
+  --tab-count: 3;
+  --tab-padding: 8px;
+}
+.inspector-tabs.motion-tabs::before {
+  background: var(--accent-soft);
+  box-shadow: none;
+}
+.motion-tabs button {
+  position: relative;
+  min-inline-size: 0;
+}
+.motion-tabs button[aria-pressed="true"] {
+  background: transparent;
+  box-shadow: none;
+}
+:dir(rtl).motion-tabs::before {
+  transform: translateX(calc(var(--active-tab) * (-100% - var(--tab-gap))));
+}
+
+/* Actual phases drive the connector and checkmark transitions. */
+.process-steps li,
+.step-node {
+  transition:
+    color 180ms ease-out,
+    background-color 180ms ease-out,
+    box-shadow 180ms ease-out;
+}
+.process-steps li:not(:last-child)::before {
+  z-index: 1;
+  background: #80aa9a;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.process-steps li.done::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+.step-node {
+  position: relative;
+}
+.step-number,
+.step-check {
+  display: grid;
+  place-items: center;
+  grid-area: 1 / 1;
+  transition: opacity 130ms ease-out;
+}
+.step-check {
+  opacity: 0;
+}
+.done .step-check {
+  opacity: 1;
+}
+.done .step-number {
+  opacity: 0;
+}
+
+.finding-item > summary > svg,
+.version-history summary > svg,
+.paper-options summary svg,
+.passed-section > summary > svg,
+.passed-list summary > svg,
+.upload-options summary::after {
+  transform: rotate(0);
+}
+.finding-item[open] > summary > svg,
+.version-history[open] summary > svg,
+.paper-options[open] summary svg,
+.passed-section[open] > summary > svg,
+.passed-list details[open] > summary > svg,
+.upload-options[open] summary::after {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .page-enter {
+    animation: page-arrive 300ms var(--motion-ease) both;
+  }
+  .upload-page.page-enter {
+    animation: none;
+  }
+  .upload-page > h1,
+  .upload-page > .intro,
+  .upload-page > .dropzone,
+  .upload-page > .identity-form {
+    animation: upload-arrive 300ms ease-out both;
+  }
+  .upload-page > .intro {
+    animation-delay: 100ms;
+  }
+  .upload-page > .dropzone,
+  .upload-page > .identity-form {
+    animation-delay: 200ms;
+  }
+  .processing-document {
+    animation: document-arrive 380ms var(--motion-ease) both;
+  }
+  .scan-line {
+    animation: document-scan 1600ms linear 3;
+  }
+  .complete-label svg {
+    animation: completion-mark 380ms var(--motion-ease) both;
+  }
+  .chart-track > div {
+    animation: chart-arrive 400ms var(--motion-ease) both;
+  }
+  .dropzone > svg {
+    transition:
+      transform 240ms var(--motion-ease),
+      background-color 150ms ease-out;
+  }
+  .dropzone.dragging > svg {
+    transform: translateY(-6px) rotate(-4deg);
+  }
+  .record-open > svg,
+  .download-card > svg:last-child {
+    transition: transform 180ms var(--motion-ease);
+  }
+  .animated-dialog {
+    transition-duration: var(--motion-exit);
+    transition-timing-function: var(--motion-ease);
+  }
+  .animated-dialog[open]:not([data-closing]) {
+    transition-duration: var(--motion-panel);
+  }
+  .animated-dialog::backdrop {
+    transition-duration: var(--motion-exit);
+  }
+  .animated-dialog[open]:not([data-closing])::backdrop {
+    transition-duration: 280ms;
+  }
+  .settings-dialog.animated-dialog {
+    transform: translateY(8px) scale(0.99);
+  }
+  .settings-dialog.animated-dialog[open]:not([data-closing]) {
+    transform: translateY(0) scale(1);
+  }
+  .issue-drawer.animated-dialog {
+    transform: translateX(45%);
+  }
+  .issue-drawer.animated-dialog[open]:not([data-closing]) {
+    transform: translateX(0);
+  }
+  @starting-style {
+    .settings-dialog.animated-dialog[open]:not([data-closing]) {
+      transform: translateY(12px) scale(0.98);
+    }
+    .issue-drawer.animated-dialog[open]:not([data-closing]) {
+      transform: translateX(45%);
+    }
+  }
+  .issue-inspector {
+    transform: translateX(24px);
+    transition:
+      transform var(--motion-exit) var(--motion-ease),
+      opacity var(--motion-exit) ease-out,
+      visibility var(--motion-exit);
+  }
+  .with-inspector .issue-inspector {
+    transform: translateX(0);
+    transition-duration: var(--motion-panel);
+  }
+  .motion-tabs::before {
+    transition: transform 320ms var(--motion-ease);
+  }
+  .process-steps li::before {
+    transition:
+      transform 380ms var(--motion-ease),
+      opacity 150ms ease-out;
+  }
+  .step-number,
+  .step-check {
+    transition:
+      opacity 180ms ease-out,
+      transform 300ms var(--motion-ease),
+      filter 300ms var(--motion-ease);
+  }
+  .step-check {
+    transform: scale(0.25);
+    filter: blur(4px);
+  }
+  .done .step-check {
+    transform: scale(1);
+    filter: blur(0);
+  }
+  .done .step-number {
+    transform: scale(0.25);
+    filter: blur(4px);
+  }
+  .finding-item > summary > svg,
+  .version-history summary > svg,
+  .paper-options summary svg,
+  .passed-section > summary > svg,
+  .passed-list summary > svg,
+  .upload-options summary::after {
+    transition: transform 220ms var(--motion-ease);
+  }
+  @supports (interpolate-size: allow-keywords) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+    details::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition:
+        block-size 260ms var(--motion-ease),
+        opacity 180ms ease-out,
+        content-visibility 260ms;
+      transition-behavior: allow-discrete;
+    }
+    details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+  @media (hover: hover) {
+    .dropzone:hover > svg {
+      transform: translateY(-3px);
+    }
+    .dropzone.dragging > svg {
+      transform: translateY(-6px) rotate(-4deg);
+    }
+    .record-open:hover > svg {
+      transform: translateX(3px);
+    }
+    .download-card:hover > svg:last-child {
+      transform: translateY(2px);
+    }
+  }
+}
+
+@keyframes soft-appear {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes page-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes upload-arrive {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+@keyframes document-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes document-scan {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(36px);
+    opacity: 0.8;
+  }
+}
+@keyframes completion-mark {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes chart-arrive {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

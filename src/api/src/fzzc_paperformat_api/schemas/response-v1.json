@@ -1,0 +1,828 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fzzc-paperformat:cli-response:1",
+  "title": "至诚论文格式 CLI 与 Python 返回结构 v1",
+  "description": "capabilities、inspect、check、fix 的成功响应和CLI错误响应。schema命令本身输出此Schema；--help输出纯文本。",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/capabilities"
+    },
+    {
+      "$ref": "#/$defs/inspect"
+    },
+    {
+      "$ref": "#/$defs/check"
+    },
+    {
+      "$ref": "#/$defs/fix_response"
+    },
+    {
+      "$ref": "#/$defs/error"
+    }
+  ],
+  "$defs": {
+    "counts": {
+      "type": "object",
+      "properties": {
+        "pass": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "issue": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pending": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "pass",
+        "issue",
+        "pending"
+      ],
+      "additionalProperties": true
+    },
+    "category_counts": {
+      "type": "object",
+      "properties": {
+        "automatic": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "manual": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unavailable": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [],
+      "additionalProperties": true,
+      "description": "仅统计未通过项；省略的分类等于0。"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "location"
+      ],
+      "additionalProperties": true
+    },
+    "block": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "location",
+        "kind"
+      ],
+      "additionalProperties": true
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "student_no": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "major": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "student_no",
+            "title",
+            "major"
+          ],
+          "additionalProperties": true
+        },
+        "candidates": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "anchor": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "value",
+                  "anchor"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "student_no": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "anchor": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "value",
+                  "anchor"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "title": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "anchor": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "value",
+                  "anchor"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "major": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "anchor": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "value",
+                  "anchor"
+                ],
+                "additionalProperties": true
+              }
+            }
+          },
+          "required": [
+            "name",
+            "student_no",
+            "title",
+            "major"
+          ],
+          "additionalProperties": true
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "values",
+        "candidates",
+        "warnings"
+      ],
+      "additionalProperties": true
+    },
+    "material": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "suggested": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "unknown"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "enum": [
+                  "cover",
+                  "structure",
+                  "ooxml"
+                ]
+              },
+              "type": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "detail": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "type",
+              "detail"
+            ],
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [
+        "type",
+        "suggested",
+        "warnings"
+      ],
+      "additionalProperties": true
+    },
+    "finding": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rule_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "issue",
+            "pending"
+          ]
+        },
+        "category": {
+          "enum": [
+            "automatic",
+            "manual",
+            "unavailable"
+          ]
+        },
+        "severity": {
+          "type": "string"
+        },
+        "can_fix": {
+          "type": "boolean"
+        },
+        "actual": {
+          "type": "string"
+        },
+        "expected": {
+          "type": "string"
+        },
+        "advice": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/location"
+          }
+        }
+      },
+      "required": [
+        "key",
+        "rule_id",
+        "label",
+        "status",
+        "category",
+        "severity",
+        "can_fix",
+        "actual",
+        "expected",
+        "advice",
+        "source",
+        "source_url",
+        "locations"
+      ],
+      "additionalProperties": true
+    },
+    "fix": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "anchor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "before": {
+          "type": "string"
+        },
+        "after": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "location",
+        "before",
+        "after",
+        "source"
+      ],
+      "additionalProperties": true
+    },
+    "layout": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "available": {
+              "const": true
+            },
+            "engine": {
+              "type": "string"
+            },
+            "pages": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "paragraphs": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "physical": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "adjusted": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "physical",
+                  "adjusted"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "tables": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "first": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "last": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "first",
+                  "last"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "toc_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "toc_updated": {
+              "type": "boolean"
+            },
+            "published": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "available",
+            "engine",
+            "pages",
+            "paragraphs",
+            "tables",
+            "toc_count",
+            "toc_updated"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "available": {
+              "const": false
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "available",
+            "reason"
+          ],
+          "additionalProperties": true
+        }
+      ]
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "rule_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "material_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "paper_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        },
+        "counts": {
+          "$ref": "#/$defs/counts"
+        },
+        "category_counts": {
+          "$ref": "#/$defs/category_counts"
+        },
+        "fixes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fix"
+          }
+        },
+        "original_counts": {
+          "$ref": "#/$defs/counts"
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "parser_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coverage": {
+          "type": "string"
+        },
+        "layout": {
+          "$ref": "#/$defs/layout"
+        },
+        "correction_skipped": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rule_version",
+        "material_type",
+        "paper_type",
+        "findings",
+        "counts",
+        "category_counts",
+        "fixes",
+        "original_counts",
+        "blocks",
+        "parser_version",
+        "coverage",
+        "correction_skipped"
+      ],
+      "additionalProperties": true
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "product": {
+          "const": "FZZC-PaperFormat"
+        },
+        "institution": {
+          "type": "string"
+        },
+        "rule_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "formats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "materials": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "paper_types": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "categories": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "layout": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "product",
+        "institution",
+        "rule_version",
+        "source_url",
+        "formats",
+        "materials",
+        "paper_types",
+        "commands",
+        "categories",
+        "layout"
+      ],
+      "additionalProperties": true
+    },
+    "inspect": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "rule_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "command": {
+          "const": "inspect"
+        },
+        "identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "material": {
+          "$ref": "#/$defs/material"
+        },
+        "paper_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parser_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "rule_version",
+        "source",
+        "source_sha256",
+        "command",
+        "identity",
+        "material",
+        "paper_type",
+        "parser_version"
+      ],
+      "additionalProperties": true
+    },
+    "check": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "rule_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "command": {
+          "const": "check"
+        },
+        "result": {
+          "$ref": "#/$defs/result"
+        }
+      },
+      "required": [
+        "schema_version",
+        "rule_version",
+        "source",
+        "source_sha256",
+        "command",
+        "result"
+      ],
+      "additionalProperties": true
+    },
+    "fix_response": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "rule_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "command": {
+          "const": "fix"
+        },
+        "output": {
+          "type": "string",
+          "minLength": 1
+        },
+        "output_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "result": {
+          "$ref": "#/$defs/result"
+        }
+      },
+      "required": [
+        "schema_version",
+        "rule_version",
+        "source",
+        "source_sha256",
+        "command",
+        "output",
+        "output_sha256",
+        "result"
+      ],
+      "additionalProperties": true
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "enum": [
+                "invalid_input",
+                "processing_failed",
+                "launcher_failed"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "error"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

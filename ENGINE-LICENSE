@@ -1,0 +1,22 @@
+FZZC-PaperFormat Engine Binary License
+Copyright (c) 2026 k1d. All rights reserved.
+
+The document recognition, rule evaluation, and automatic correction engine
+is proprietary software. It is not covered by the MIT license of the public
+interface and application source code.
+
+You may use the official engine binaries with FZZC-PaperFormat, through its
+command-line and documented programming interfaces, and in applications
+integrating these interfaces. You may redistribute unmodified official
+engine binaries together with this notice. These permissions do
+not grant access to, or a license to reproduce, modify, or distribute, the
+engine's source code. No trademark rights are granted.
+
+Third-party software included in or used by the engine remains subject to
+its own licenses. Nothing in this notice limits rights granted by those
+licenses or by applicable law.
+
+THE ENGINE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+NONINFRINGEMENT. TO THE EXTENT PERMITTED BY LAW, THE AUTHORS ARE NOT LIABLE
+FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM ITS USE.

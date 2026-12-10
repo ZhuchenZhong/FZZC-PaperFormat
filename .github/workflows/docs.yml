@@ -1,0 +1,30 @@
+name: Documentation
+on:
+  push:
+    branches: [main]
+    paths: ['README.md', 'docs/**', 'src/api/src/fzzc_paperformat_api/schemas/**', 'zensical.toml', 'scripts/build_docs.py', '.github/workflows/docs.yml']
+  pull_request:
+    paths: ['README.md', 'docs/**', 'src/api/src/fzzc_paperformat_api/schemas/**', 'zensical.toml', 'scripts/build_docs.py', '.github/workflows/docs.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          python-version: '3.11.18'
+      - run: uv venv
+      - run: uv pip install --require-hashes -r docs/requirements.txt
+      - run: .venv/bin/python scripts/build_docs.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: documentation
+          path: build/docs-site/
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "command": "inspect",
+  "rule_version": "zhicheng-2027.8",
+  "source": "C:/Examples/论文.docx",
+  "source_sha256": "cfd760715bfb1919aed7b12aab0b6a3667fafdeeab8bd239c8cce33e4471fc07",
+  "identity": {
+    "values": {
+      "student_no": "00000000",
+      "name": "示例同学",
+      "title": "论文格式检查示例",
+      "major": "软件工程"
+    },
+    "candidates": {
+      "student_no": [
+        {
+          "value": "00000000",
+          "anchor": "p4"
+        }
+      ],
+      "name": [
+        {
+          "value": "示例同学",
+          "anchor": "p3"
+        }
+      ],
+      "title": [
+        {
+          "value": "论文格式检查示例",
+          "anchor": "p2"
+        }
+      ],
+      "major": [
+        {
+          "value": "软件工程",
+          "anchor": "p5"
+        }
+      ]
+    },
+    "warnings": []
+  },
+  "material": {
+    "type": "thesis",
+    "suggested": "thesis",
+    "warnings": [],
+    "confidence": "high",
+    "evidence": [
+      {
+        "source": "cover",
+        "type": "thesis",
+        "detail": "封面或材料专用栏目匹配"
+      },
+      {
+        "source": "structure",
+        "type": "thesis",
+        "detail": "识别到摘要、目录、正文和文后结构"
+      }
+    ]
+  },
+  "paper_type": "unclassified",
+  "parser_version": "ooxml-2"
+}

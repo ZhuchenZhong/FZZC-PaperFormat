@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "error": {
+    "code": "invalid_input",
+    "message": "输出文件已存在，请指定新的 DOCX 路径"
+  }
+}

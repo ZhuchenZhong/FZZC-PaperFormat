@@ -1,0 +1,13 @@
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+build/
+dist/
+data/
+.zcformat/
+.cache/
+.zensical-*.toml
+.env*
+*.log
+.DS_Store

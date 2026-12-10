@@ -1,0 +1,20 @@
+[project]
+site_name = "至诚论文格式"
+site_description = "福州大学至诚学院论文格式工具：使用、CLI 与核心组件接口"
+docs_dir = "docs"
+site_dir = "build/docs-site"
+repo_url = "https://github.com/ZhuchenZhong/FZZC-PaperFormat"
+nav = [
+  { "开始使用" = "index.md" },
+  { "命令行与 AI agent" = "cli.md" },
+  { "JSON 接口" = "interface.md" },
+  { "Agent 自动化" = "automation.md" },
+  { "Python 接口" = "sdk.md" },
+  { "适配范围" = "coverage.md" },
+  { "数据与设置" = "storage.md" },
+  { "开发与构建" = "development.md" },
+]
+
+[project.theme]
+language = "zh"
+features = ["navigation.sections", "content.code.copy"]

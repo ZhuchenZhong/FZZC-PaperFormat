@@ -1,0 +1,3160 @@
+{
+  "schema_version": 1,
+  "command": "fix",
+  "rule_version": "zhicheng-2027.8",
+  "source": "C:/Examples/论文.docx",
+  "source_sha256": "cfd760715bfb1919aed7b12aab0b6a3667fafdeeab8bd239c8cce33e4471fc07",
+  "output": "C:/Examples/论文-修改.docx",
+  "output_sha256": "6cae5a783c2246065a66f945342c3942efec4b356846e8fc6947994fa0c69ade",
+  "result": {
+    "rule_version": "zhicheng-2027.8",
+    "paper_type": "software",
+    "material_type": "thesis",
+    "findings": [
+      {
+        "key": "cover.department",
+        "rule_id": "cover.department",
+        "label": "封面系别",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "计算机工程系",
+        "expected": "填写系别全称",
+        "advice": "核对原稿封面的系别，与任务书保持一致。",
+        "source": "附件9 · 封面；附件10、11；附件17 五",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p6",
+            "location": "封面与声明 · 段落 6",
+            "text": "计算机工程系"
+          }
+        ]
+      },
+      {
+        "key": "cover.major",
+        "rule_id": "cover.major",
+        "label": "封面专业",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "软件工程",
+        "expected": "填写专业全称",
+        "advice": "核对原稿封面的专业，与任务书保持一致。",
+        "source": "附件9 · 封面；附件10、11；附件17 五",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p5",
+            "location": "封面与声明 · 段落 5",
+            "text": "软件工程"
+          }
+        ]
+      },
+      {
+        "key": "cover.advisor",
+        "rule_id": "cover.advisor",
+        "label": "封面指导教师",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "示例教师",
+        "expected": "填写指导教师姓名",
+        "advice": "核对原稿封面的指导教师，与任务书保持一致。",
+        "source": "附件9 · 封面；附件10、11；附件17 五",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p7",
+            "location": "封面与声明 · 段落 7",
+            "text": "示例教师"
+          }
+        ]
+      },
+      {
+        "key": "cover.date",
+        "rule_id": "cover.date",
+        "label": "封面日期",
+        "status": "pending",
+        "category": "manual",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "2026年12月10日",
+        "expected": "封面日期合理，与毕业设计进程一致",
+        "advice": "核对实际完成及签署日期。",
+        "source": "附件9 · 封面日期",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p8",
+            "location": "封面与声明 · 段落 8",
+            "text": "2026年12月10日"
+          }
+        ]
+      },
+      {
+        "key": "structure.abstract_zh",
+        "rule_id": "structure.abstract_zh",
+        "label": "中文摘要识别",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "摘要",
+        "expected": "具有对应内容与独立标题",
+        "advice": "检查此部分是否齐全，并将标题单独成段。",
+        "source": "附件17 · 四、论文内容及顺序",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p9",
+            "location": "摘要 · 段落 9",
+            "text": "摘要"
+          }
+        ]
+      },
+      {
+        "key": "structure.abstract_en",
+        "rule_id": "structure.abstract_en",
+        "label": "英文摘要识别",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "Abstract",
+        "expected": "具有对应内容与独立标题",
+        "advice": "检查此部分是否齐全，并将标题单独成段。",
+        "source": "附件17 · 四、论文内容及顺序",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p12",
+            "location": "Abstract · 段落 12",
+            "text": "Abstract"
+          }
+        ]
+      },
+      {
+        "key": "structure.toc",
+        "rule_id": "structure.toc",
+        "label": "目录识别",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "目    录",
+        "expected": "具有对应内容与独立标题",
+        "advice": "检查此部分是否齐全，并将标题单独成段。",
+        "source": "附件17 · 四、论文内容及顺序",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p15",
+            "location": "目    录 · 段落 15",
+            "text": "目    录"
+          }
+        ]
+      },
+      {
+        "key": "structure.chapter",
+        "rule_id": "structure.chapter",
+        "label": "正文首章识别",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "第1章 绪论",
+        "expected": "具有对应内容与独立标题",
+        "advice": "检查此部分是否齐全，并将标题单独成段。",
+        "source": "附件17 · 四、论文内容及顺序",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p17",
+            "location": "第1章 绪论 · 段落 17",
+            "text": "第1章 绪论"
+          }
+        ]
+      },
+      {
+        "key": "structure.conclusion",
+        "rule_id": "structure.conclusion",
+        "label": "结论识别",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "第2章 结论",
+        "expected": "具有对应内容与独立标题",
+        "advice": "检查此部分是否齐全，并将标题单独成段。",
+        "source": "附件17 · 四、论文内容及顺序",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p19",
+            "location": "第2章 结论 · 段落 19",
+            "text": "第2章 结论"
+          }
+        ]
+      },
+      {
+        "key": "structure.references",
+        "rule_id": "structure.references",
+        "label": "参考文献识别",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "参考文献",
+        "expected": "具有对应内容与独立标题",
+        "advice": "检查此部分是否齐全，并将标题单独成段。",
+        "source": "附件17 · 四、论文内容及顺序",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p21",
+            "location": "参考文献 · 段落 21",
+            "text": "参考文献"
+          }
+        ]
+      },
+      {
+        "key": "structure.thanks",
+        "rule_id": "structure.thanks",
+        "label": "谢辞识别",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "谢辞",
+        "expected": "具有对应内容与独立标题",
+        "advice": "检查此部分是否齐全，并将标题单独成段。",
+        "source": "附件17 · 四、论文内容及顺序",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p23",
+            "location": "谢辞 · 段落 23",
+            "text": "谢辞"
+          }
+        ]
+      },
+      {
+        "key": "declaration.originality",
+        "rule_id": "declaration.originality",
+        "label": "独创性声明标题",
+        "status": "issue",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "未找到标题",
+        "expected": "使用附件5新版声明",
+        "advice": "核对新版声明的对应部分。",
+        "source": "附件5 · 独创性及AI工具使用声明",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "declaration.ai",
+        "rule_id": "declaration.ai",
+        "label": "AI工具使用声明标题",
+        "status": "issue",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "未找到标题",
+        "expected": "使用附件5新版声明",
+        "advice": "核对新版声明的对应部分。",
+        "source": "附件5 · 独创性及AI工具使用声明",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "declaration.authorization",
+        "rule_id": "declaration.authorization",
+        "label": "关于论文使用授权的说明标题",
+        "status": "issue",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "未找到标题",
+        "expected": "使用附件5新版声明",
+        "advice": "核对新版声明的对应部分。",
+        "source": "附件5 · 独创性及AI工具使用声明",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "manual.declaration.entries",
+        "rule_id": "manual.declaration.entries",
+        "label": "AI 工具填写及签署",
+        "status": "pending",
+        "category": "manual",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "需逐项核对",
+        "expected": "填写使用部分、工具及版本；未使用时在第一格填写“无”",
+        "advice": "删除示例，按实际情况填写；核对作者、指导教师签名及日期。",
+        "source": "附件5 · AI工具使用声明、论文使用授权",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "declaration.ai_entries",
+        "rule_id": "declaration.ai_entries",
+        "label": "AI 使用记录表",
+        "status": "pending",
+        "category": "unavailable",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "未识别到工具使用记录表",
+        "expected": "包含使用部分、AI工具及版本两列",
+        "advice": "使用附件5的完整声明模板。",
+        "source": "附件5 · AI工具使用声明",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "keywords.separator",
+        "rule_id": "keywords.separator",
+        "label": "关键词分隔符",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "发现 0 处顿号或分号分隔",
+        "expected": "关键词之间用逗号分隔",
+        "advice": "核对中英文关键词的分隔符。",
+        "source": "附件17 · 六、摘要",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "heading.inner_spaces",
+        "rule_id": "heading.inner_spaces",
+        "label": "标题字间空格",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "发现 0 处字间空格",
+        "expected": "摘要、绪论、结论、参考文献、谢辞字间不留空格",
+        "advice": "移除对应标题字间的空格；目录标题另按四格要求处理。",
+        "source": "附件17 · 六、标题",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "heading.citations",
+        "rule_id": "heading.citations",
+        "label": "标题中的引用标注",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "发现 0 处标题引用",
+        "expected": "不得将引用文献编号置于各级标题上",
+        "advice": "将引用标注移至对应正文说明。",
+        "source": "附件17 · 五、参考文献",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "references.spacing",
+        "rule_id": "references.spacing",
+        "label": "文献序号间隔",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "发现 0 处编号后未空格",
+        "expected": "方括号后空一格书写内容",
+        "advice": "核对文献编号与作者之间的空格。",
+        "source": "附件17 · 五、参考文献",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "references.elements",
+        "rule_id": "references.elements",
+        "label": "参考文献类型与年份",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "类型或年份未能完整识别 0 条",
+        "expected": "按各文献类型列出作者、题名、来源和出版信息",
+        "advice": "补齐或核对条目信息；卷期、页码和出版项按附件17示例核对。",
+        "source": "附件17 · 五、参考文献",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "title.length",
+        "rule_id": "title.length",
+        "label": "题目长度",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "suggestion",
+        "actual": "8 个非空白字符",
+        "expected": "一般在 20 字以内，必要时可加副标题",
+        "advice": "检查题目是否可精简；专业术语、英文和副标题需结合指导意见判断。",
+        "source": "附件17 · 四、毕业设计(论文)题目",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "length.abstract_zh",
+        "rule_id": "length.abstract_zh",
+        "label": "中文摘要长度",
+        "status": "issue",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "suggestion",
+        "actual": "识别内容 16 字（中文字符 + 英文单词）",
+        "expected": "一般 500—800 字",
+        "advice": "核对识别范围；字数为程序统计，不包含标题与关键词，页数需在终稿中复核。",
+        "source": "附件17 · 四、论文摘要 / 正文",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p10",
+            "location": "摘要 · 段落 10",
+            "text": "本示例展示论文检查与修复的JSON输出。"
+          }
+        ]
+      },
+      {
+        "key": "length.conclusion",
+        "rule_id": "length.conclusion",
+        "label": "结论长度",
+        "status": "issue",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "suggestion",
+        "actual": "识别内容 13 字（中文字符 + 英文单词）",
+        "expected": "一般 400—1000 字",
+        "advice": "核对识别范围；字数为程序统计，不包含标题与关键词，页数需在终稿中复核。",
+        "source": "附件17 · 四、论文摘要 / 正文",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p20",
+            "location": "第2章 结论 · 段落 20",
+            "text": "本示例用于说明命令返回结构。"
+          }
+        ]
+      },
+      {
+        "key": "keywords.abstract_zh",
+        "rule_id": "keywords.abstract_zh",
+        "label": "中文关键词",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "3 个：格式、文档、示例",
+        "expected": "3—5 个，与中英文摘要对应",
+        "advice": "使用独立的“关键词：”或“Key words:”段落，并用逗号分隔。",
+        "source": "附件17 · 四、论文摘要；六、摘要",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p11",
+            "location": "摘要 · 段落 11",
+            "text": "关键词：格式，文档，示例"
+          }
+        ]
+      },
+      {
+        "key": "keywords.abstract_en",
+        "rule_id": "keywords.abstract_en",
+        "label": "英文关键词",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "3 个：format、document、example",
+        "expected": "3—5 个，与中英文摘要对应",
+        "advice": "使用独立的“关键词：”或“Key words:”段落，并用逗号分隔。",
+        "source": "附件17 · 四、论文摘要；六、摘要",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p14",
+            "location": "Abstract · 段落 14",
+            "text": "Key words: format, document, example"
+          }
+        ]
+      },
+      {
+        "key": "length.body",
+        "rule_id": "length.body",
+        "label": "论文篇幅统计",
+        "status": "pending",
+        "category": "unavailable",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "识别正文及结论 37 字",
+        "expected": "8000 字以上",
+        "advice": "核对正文识别范围与本专业的字数口径。未计封面、摘要、目录、参考文献、谢辞和附录。",
+        "source": "附件17 · 三、毕业设计(论文)种类及要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p18",
+            "location": "第1章 绪论 · 段落 18",
+            "text": "这是用于接口示例的合成正文。已有研究提供了相关方法[1]。"
+          }
+        ]
+      },
+      {
+        "key": "page.page_width:1",
+        "rule_id": "page.page_width",
+        "label": "第 1 节纸张宽度",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "21.001 cm",
+        "expected": "21 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p1",
+            "location": "封面与声明 · 段落 1",
+            "text": "本科毕业论文"
+          }
+        ]
+      },
+      {
+        "key": "page.page_height:1",
+        "rule_id": "page.page_height",
+        "label": "第 1 节纸张高度",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "29.7 cm",
+        "expected": "29.7 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p1",
+            "location": "封面与声明 · 段落 1",
+            "text": "本科毕业论文"
+          }
+        ]
+      },
+      {
+        "key": "page.top_margin:1",
+        "rule_id": "page.top_margin",
+        "label": "第 1 节上边距",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "2.499 cm",
+        "expected": "2.5 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p1",
+            "location": "封面与声明 · 段落 1",
+            "text": "本科毕业论文"
+          }
+        ]
+      },
+      {
+        "key": "page.left_margin:1",
+        "rule_id": "page.left_margin",
+        "label": "第 1 节左边距",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "2.499 cm",
+        "expected": "2.5 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p1",
+            "location": "封面与声明 · 段落 1",
+            "text": "本科毕业论文"
+          }
+        ]
+      },
+      {
+        "key": "page.bottom_margin:1",
+        "rule_id": "page.bottom_margin",
+        "label": "第 1 节下边距",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "2 cm",
+        "expected": "2 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p1",
+            "location": "封面与声明 · 段落 1",
+            "text": "本科毕业论文"
+          }
+        ]
+      },
+      {
+        "key": "page.right_margin:1",
+        "rule_id": "page.right_margin",
+        "label": "第 1 节右边距",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "2 cm",
+        "expected": "2 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p1",
+            "location": "封面与声明 · 段落 1",
+            "text": "本科毕业论文"
+          }
+        ]
+      },
+      {
+        "key": "page.header_distance:1",
+        "rule_id": "page.header_distance",
+        "label": "第 1 节页眉距边界",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "1.499 cm",
+        "expected": "1.5 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p1",
+            "location": "封面与声明 · 段落 1",
+            "text": "本科毕业论文"
+          }
+        ]
+      },
+      {
+        "key": "page.footer_distance:1",
+        "rule_id": "page.footer_distance",
+        "label": "第 1 节页脚距边界",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "1.75 cm",
+        "expected": "1.75 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p1",
+            "location": "封面与声明 · 段落 1",
+            "text": "本科毕业论文"
+          }
+        ]
+      },
+      {
+        "key": "page.page_width:2",
+        "rule_id": "page.page_width",
+        "label": "第 2 节纸张宽度",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "21.001 cm",
+        "expected": "21 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p9",
+            "location": "摘要 · 段落 9",
+            "text": "摘要"
+          }
+        ]
+      },
+      {
+        "key": "page.page_height:2",
+        "rule_id": "page.page_height",
+        "label": "第 2 节纸张高度",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "29.7 cm",
+        "expected": "29.7 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p9",
+            "location": "摘要 · 段落 9",
+            "text": "摘要"
+          }
+        ]
+      },
+      {
+        "key": "page.top_margin:2",
+        "rule_id": "page.top_margin",
+        "label": "第 2 节上边距",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "2.499 cm",
+        "expected": "2.5 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p9",
+            "location": "摘要 · 段落 9",
+            "text": "摘要"
+          }
+        ]
+      },
+      {
+        "key": "page.left_margin:2",
+        "rule_id": "page.left_margin",
+        "label": "第 2 节左边距",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "2.499 cm",
+        "expected": "2.5 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p9",
+            "location": "摘要 · 段落 9",
+            "text": "摘要"
+          }
+        ]
+      },
+      {
+        "key": "page.bottom_margin:2",
+        "rule_id": "page.bottom_margin",
+        "label": "第 2 节下边距",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "2 cm",
+        "expected": "2 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p9",
+            "location": "摘要 · 段落 9",
+            "text": "摘要"
+          }
+        ]
+      },
+      {
+        "key": "page.right_margin:2",
+        "rule_id": "page.right_margin",
+        "label": "第 2 节右边距",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "2 cm",
+        "expected": "2 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p9",
+            "location": "摘要 · 段落 9",
+            "text": "摘要"
+          }
+        ]
+      },
+      {
+        "key": "page.header_distance:2",
+        "rule_id": "page.header_distance",
+        "label": "第 2 节页眉距边界",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "1.499 cm",
+        "expected": "1.5 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p9",
+            "location": "摘要 · 段落 9",
+            "text": "摘要"
+          }
+        ]
+      },
+      {
+        "key": "page.footer_distance:2",
+        "rule_id": "page.footer_distance",
+        "label": "第 2 节页脚距边界",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "1.75 cm",
+        "expected": "1.75 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p9",
+            "location": "摘要 · 段落 9",
+            "text": "摘要"
+          }
+        ]
+      },
+      {
+        "key": "page.page_width:3",
+        "rule_id": "page.page_width",
+        "label": "第 3 节纸张宽度",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "21.001 cm",
+        "expected": "21 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p17",
+            "location": "第1章 绪论 · 段落 17",
+            "text": "第1章 绪论"
+          }
+        ]
+      },
+      {
+        "key": "page.page_height:3",
+        "rule_id": "page.page_height",
+        "label": "第 3 节纸张高度",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "29.7 cm",
+        "expected": "29.7 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p17",
+            "location": "第1章 绪论 · 段落 17",
+            "text": "第1章 绪论"
+          }
+        ]
+      },
+      {
+        "key": "page.top_margin:3",
+        "rule_id": "page.top_margin",
+        "label": "第 3 节上边距",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "2.499 cm",
+        "expected": "2.5 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p17",
+            "location": "第1章 绪论 · 段落 17",
+            "text": "第1章 绪论"
+          }
+        ]
+      },
+      {
+        "key": "page.left_margin:3",
+        "rule_id": "page.left_margin",
+        "label": "第 3 节左边距",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "2.499 cm",
+        "expected": "2.5 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p17",
+            "location": "第1章 绪论 · 段落 17",
+            "text": "第1章 绪论"
+          }
+        ]
+      },
+      {
+        "key": "page.bottom_margin:3",
+        "rule_id": "page.bottom_margin",
+        "label": "第 3 节下边距",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "2 cm",
+        "expected": "2 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p17",
+            "location": "第1章 绪论 · 段落 17",
+            "text": "第1章 绪论"
+          }
+        ]
+      },
+      {
+        "key": "page.right_margin:3",
+        "rule_id": "page.right_margin",
+        "label": "第 3 节右边距",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "2 cm",
+        "expected": "2 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p17",
+            "location": "第1章 绪论 · 段落 17",
+            "text": "第1章 绪论"
+          }
+        ]
+      },
+      {
+        "key": "page.header_distance:3",
+        "rule_id": "page.header_distance",
+        "label": "第 3 节页眉距边界",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "1.499 cm",
+        "expected": "1.5 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p17",
+            "location": "第1章 绪论 · 段落 17",
+            "text": "第1章 绪论"
+          }
+        ]
+      },
+      {
+        "key": "page.footer_distance:3",
+        "rule_id": "page.footer_distance",
+        "label": "第 3 节页脚距边界",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "1.75 cm",
+        "expected": "1.75 cm",
+        "advice": "在 Word 的布局 / 页面设置中调整对应节，注意不要只改第一节。",
+        "source": "附件17 · 六、用纸及打印规格",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p17",
+            "location": "第1章 绪论 · 段落 17",
+            "text": "第1章 绪论"
+          }
+        ]
+      },
+      {
+        "key": "body.font",
+        "rule_id": "body.font",
+        "label": "正文中文字体",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "检查 1 段；不符合 0 段，待确认 0 段",
+        "expected": "小四宋体",
+        "advice": "核对所列段落及样式；主题字体、复杂域或未解析的样式需确认。",
+        "source": "附件17 · 六、正文",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "body.size",
+        "rule_id": "body.size",
+        "label": "正文字号",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "检查 1 段；不符合 0 段，待确认 0 段",
+        "expected": "小四（12 pt）",
+        "advice": "核对所列段落及样式；主题字体、复杂域或未解析的样式需确认。",
+        "source": "附件17 · 六、正文",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "body.line",
+        "rule_id": "body.line",
+        "label": "正文行距",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "检查 1 段；不符合 0 段，待确认 0 段",
+        "expected": "固定值 20 磅",
+        "advice": "核对所列段落及样式；主题字体、复杂域或未解析的样式需确认。",
+        "source": "附件17 · 六、正文",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "body.indent",
+        "rule_id": "body.indent",
+        "label": "正文首行缩进",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "检查 1 段；不符合 0 段，待确认 0 段",
+        "expected": "首行缩进 2 字符",
+        "advice": "核对所列段落及样式；主题字体、复杂域或未解析的样式需确认。",
+        "source": "附件17 · 六、正文",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "heading.size:1",
+        "rule_id": "heading.size",
+        "label": "第 1 级标题字号",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "检查 1 段；不符合 0 段，待确认 0 段",
+        "expected": "18 pt",
+        "advice": "核对所列段落及样式；主题字体、复杂域或未解析的样式需确认。",
+        "source": "附件17 · 六、正文标题",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "heading.font:1",
+        "rule_id": "heading.font",
+        "label": "第 1 级标题字体",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "检查 1 段；不符合 0 段，待确认 0 段",
+        "expected": "黑体",
+        "advice": "核对所列段落及样式；主题字体、复杂域或未解析的样式需确认。",
+        "source": "附件17 · 六、正文标题",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "format.封面题目",
+        "rule_id": "format.封面题目",
+        "label": "封面题目格式",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "检查 1 段，不符合 0 段",
+        "expected": "字体、字号、行距、缩进和段间距符合规范",
+        "advice": "核对对应段落的格式。",
+        "source": "附件17 · 六、论文的排版及打印要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "format.封面信息",
+        "rule_id": "format.封面信息",
+        "label": "封面信息格式",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "检查 5 段，不符合 0 段",
+        "expected": "字体、字号、行距、缩进和段间距符合规范",
+        "advice": "核对对应段落的格式。",
+        "source": "附件17 · 六、论文的排版及打印要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "format.摘要标题",
+        "rule_id": "format.摘要标题",
+        "label": "摘要标题格式",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "检查 2 段，不符合 0 段",
+        "expected": "字体、字号、行距、缩进和段间距符合规范",
+        "advice": "核对对应段落的格式。",
+        "source": "附件17 · 六、论文的排版及打印要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "format.中文摘要",
+        "rule_id": "format.中文摘要",
+        "label": "中文摘要格式",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "检查 1 段，不符合 0 段",
+        "expected": "字体、字号、行距、缩进和段间距符合规范",
+        "advice": "核对对应段落的格式。",
+        "source": "附件17 · 六、论文的排版及打印要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "format.关键词",
+        "rule_id": "format.关键词",
+        "label": "关键词格式",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "检查 2 段，不符合 0 段",
+        "expected": "字体、字号、行距、缩进和段间距符合规范",
+        "advice": "核对对应段落的格式。",
+        "source": "附件17 · 六、论文的排版及打印要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "format.英文摘要",
+        "rule_id": "format.英文摘要",
+        "label": "英文摘要格式",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "检查 1 段，不符合 0 段",
+        "expected": "字体、字号、行距、缩进和段间距符合规范",
+        "advice": "核对对应段落的格式。",
+        "source": "附件17 · 六、论文的排版及打印要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "format.目录标题",
+        "rule_id": "format.目录标题",
+        "label": "目录标题格式",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "检查 1 段，不符合 0 段",
+        "expected": "字体、字号、行距、缩进和段间距符合规范",
+        "advice": "核对对应段落的格式。",
+        "source": "附件17 · 六、论文的排版及打印要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "format.目录内容",
+        "rule_id": "format.目录内容",
+        "label": "目录内容格式",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "检查 1 段，不符合 0 段",
+        "expected": "字体、字号、行距、缩进和段间距符合规范",
+        "advice": "核对对应段落的格式。",
+        "source": "附件17 · 六、论文的排版及打印要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "format.1 级标题",
+        "rule_id": "format.1 级标题",
+        "label": "1 级标题格式",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "检查 1 段，不符合 0 段",
+        "expected": "字体、字号、行距、缩进和段间距符合规范",
+        "advice": "核对对应段落的格式。",
+        "source": "附件17 · 六、论文的排版及打印要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "format.正文",
+        "rule_id": "format.正文",
+        "label": "正文格式",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "检查 2 段，不符合 0 段",
+        "expected": "字体、字号、行距、缩进和段间距符合规范",
+        "advice": "核对对应段落的格式。",
+        "source": "附件17 · 六、论文的排版及打印要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "format.结论标题",
+        "rule_id": "format.结论标题",
+        "label": "结论标题格式",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "检查 1 段，不符合 0 段",
+        "expected": "字体、字号、行距、缩进和段间距符合规范",
+        "advice": "核对对应段落的格式。",
+        "source": "附件17 · 六、论文的排版及打印要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "format.参考文献标题",
+        "rule_id": "format.参考文献标题",
+        "label": "参考文献标题格式",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "检查 1 段，不符合 0 段",
+        "expected": "字体、字号、行距、缩进和段间距符合规范",
+        "advice": "核对对应段落的格式。",
+        "source": "附件17 · 六、论文的排版及打印要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "format.参考文献",
+        "rule_id": "format.参考文献",
+        "label": "参考文献格式",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "检查 1 段，不符合 0 段",
+        "expected": "字体、字号、行距、缩进和段间距符合规范",
+        "advice": "核对对应段落的格式。",
+        "source": "附件17 · 六、论文的排版及打印要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "format.谢辞标题",
+        "rule_id": "format.谢辞标题",
+        "label": "谢辞标题格式",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "检查 1 段，不符合 0 段",
+        "expected": "字体、字号、行距、缩进和段间距符合规范",
+        "advice": "核对对应段落的格式。",
+        "source": "附件17 · 六、论文的排版及打印要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "format.谢辞",
+        "rule_id": "format.谢辞",
+        "label": "谢辞格式",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "检查 1 段，不符合 0 段",
+        "expected": "字体、字号、行距、缩进和段间距符合规范",
+        "advice": "核对对应段落的格式。",
+        "source": "附件17 · 六、论文的排版及打印要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "structure.order",
+        "rule_id": "structure.order",
+        "label": "论文内容顺序",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "摘要 → Abstract → 目    录 → 第1章 绪论 → 第2章 结论 → 参考文献 → 谢辞",
+        "expected": "中文摘要、英文摘要、目录、正文、结论、参考文献、谢辞、附录（必要时）",
+        "advice": "按顺序调整章节；缺少部分另列在结构检查中。",
+        "source": "附件17 · 四、论文的内容",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "heading.depth",
+        "rule_id": "heading.depth",
+        "label": "标题层级",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "suggestion",
+        "actual": "识别 1 个标题，超过四级 0 个",
+        "expected": "一般不超过四级标题",
+        "advice": "合并过细的层级，并核对章节编号。",
+        "source": "附件17 · 五、标题层次",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "heading.length",
+        "rule_id": "heading.length",
+        "label": "标题长度",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "suggestion",
+        "actual": "不符合 0 个",
+        "expected": "标题一般在 15 字以内",
+        "advice": "核对标题文字及编号。",
+        "source": "附件17 · 五、标题层次",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "heading.punctuation",
+        "rule_id": "heading.punctuation",
+        "label": "标题末尾标点",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "不符合 0 个",
+        "expected": "标题末尾不加标点",
+        "advice": "核对标题文字及编号。",
+        "source": "附件17 · 五、标题层次",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "heading.spacing",
+        "rule_id": "heading.spacing",
+        "label": "标题序号间隔",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "不符合 0 个",
+        "expected": "序号后空 1 格再写标题",
+        "advice": "核对标题文字及编号。",
+        "source": "附件17 · 五、标题层次",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "conclusion.number",
+        "rule_id": "conclusion.number",
+        "label": "结论章号",
+        "status": "issue",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "结论带有章号",
+        "expected": "结论单独成章，不加章号",
+        "advice": "移除结论章号，并更新目录中的对应标题。",
+        "source": "附件17 · 四、正文",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p19",
+            "location": "第2章 结论 · 段落 19",
+            "text": "第2章 结论"
+          }
+        ]
+      },
+      {
+        "key": "abstract.objects",
+        "rule_id": "abstract.objects",
+        "label": "摘要中的图表、公式及引用",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "发现 0 处图表、公式或引用标记",
+        "expected": "摘要不使用公式、图表，不标注引用文献",
+        "advice": "核对摘要中的这些内容是否应移至正文；中英文摘要内容需一致。",
+        "source": "附件17 · 四、论文摘要",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "typography.keyword_gap:p11",
+        "rule_id": "typography.keyword_gap",
+        "label": "关键词前空一行",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "已有空行或等效段前距",
+        "expected": "关键词前空一行",
+        "advice": "已具备自动修复条件。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p11",
+            "location": "摘要 · 段落 11",
+            "text": "关键词：格式，文档，示例"
+          }
+        ]
+      },
+      {
+        "key": "typography.keyword_gap:p14",
+        "rule_id": "typography.keyword_gap",
+        "label": "关键词前空一行",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "已有空行或等效段前距",
+        "expected": "关键词前空一行",
+        "advice": "已具备自动修复条件。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p14",
+            "location": "Abstract · 段落 14",
+            "text": "Key words: format, document, example"
+          }
+        ]
+      },
+      {
+        "key": "typography.toc:p15",
+        "rule_id": "typography.toc",
+        "label": "目录标题间隔",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "目    录",
+        "expected": "目    录",
+        "advice": "已具备自动修复条件。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p15",
+            "location": "目    录 · 段落 15",
+            "text": "目    录"
+          }
+        ]
+      },
+      {
+        "key": "references.superscript:p18:25",
+        "rule_id": "references.superscript",
+        "label": "引用编号上下标",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "符合",
+        "expected": "引用编号上标",
+        "advice": "已具备自动修复条件。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p18",
+            "location": "第1章 绪论 · 段落 18",
+            "text": "这是用于接口示例的合成正文。已有研究提供了相关方法[1]。"
+          }
+        ]
+      },
+      {
+        "key": "layout.sections",
+        "rule_id": "layout.sections",
+        "label": "前置部分与正文分节",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "缺少 0 处分节",
+        "expected": "封面、摘要目录、正文分别设置页码",
+        "advice": "已具备自动修复条件。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "layout.header:1:default",
+        "rule_id": "layout.header",
+        "label": "第1节页眉（奇数页）",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "空白",
+        "expected": "不显示页眉页码",
+        "advice": "已具备自动修复条件。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p1",
+            "location": "封面与声明 · 段落 1",
+            "text": "本科毕业论文"
+          }
+        ]
+      },
+      {
+        "key": "layout.header:1:even",
+        "rule_id": "layout.header",
+        "label": "第1节页眉（偶数页）",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "空白",
+        "expected": "不显示页眉页码",
+        "advice": "已具备自动修复条件。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p1",
+            "location": "封面与声明 · 段落 1",
+            "text": "本科毕业论文"
+          }
+        ]
+      },
+      {
+        "key": "layout.footer:1:default",
+        "rule_id": "layout.footer",
+        "label": "第1节页脚（奇数页）",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "空白",
+        "expected": "不显示页眉页码",
+        "advice": "已具备自动修复条件。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p1",
+            "location": "封面与声明 · 段落 1",
+            "text": "本科毕业论文"
+          }
+        ]
+      },
+      {
+        "key": "layout.footer:1:even",
+        "rule_id": "layout.footer",
+        "label": "第1节页脚（偶数页）",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "空白",
+        "expected": "不显示页眉页码",
+        "advice": "已具备自动修复条件。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p1",
+            "location": "封面与声明 · 段落 1",
+            "text": "本科毕业论文"
+          }
+        ]
+      },
+      {
+        "key": "layout.page_format:2",
+        "rule_id": "layout.page_format",
+        "label": "页码格式与连续性",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "upperRoman",
+        "expected": "大写罗马数字，从1开始",
+        "advice": "已具备自动修复条件。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p9",
+            "location": "摘要 · 段落 9",
+            "text": "摘要"
+          }
+        ]
+      },
+      {
+        "key": "layout.header:2:default",
+        "rule_id": "layout.header",
+        "label": "第2节页眉（奇数页）",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "空白",
+        "expected": "不显示页眉页码",
+        "advice": "已具备自动修复条件。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p9",
+            "location": "摘要 · 段落 9",
+            "text": "摘要"
+          }
+        ]
+      },
+      {
+        "key": "layout.header:2:even",
+        "rule_id": "layout.header",
+        "label": "第2节页眉（偶数页）",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "空白",
+        "expected": "不显示页眉页码",
+        "advice": "已具备自动修复条件。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p9",
+            "location": "摘要 · 段落 9",
+            "text": "摘要"
+          }
+        ]
+      },
+      {
+        "key": "layout.footer:2:default",
+        "rule_id": "layout.footer",
+        "label": "第2节页脚（奇数页）",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "1",
+        "expected": "底端居中 PAGE 页码域",
+        "advice": "已具备自动修复条件。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p9",
+            "location": "摘要 · 段落 9",
+            "text": "摘要"
+          }
+        ]
+      },
+      {
+        "key": "layout.footer:2:even",
+        "rule_id": "layout.footer",
+        "label": "第2节页脚（偶数页）",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "1",
+        "expected": "底端居中 PAGE 页码域",
+        "advice": "已具备自动修复条件。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p9",
+            "location": "摘要 · 段落 9",
+            "text": "摘要"
+          }
+        ]
+      },
+      {
+        "key": "layout.page_format:3",
+        "rule_id": "layout.page_format",
+        "label": "页码格式与连续性",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "decimal",
+        "expected": "阿拉伯数字，从1开始",
+        "advice": "已具备自动修复条件。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p17",
+            "location": "第1章 绪论 · 段落 17",
+            "text": "第1章 绪论"
+          }
+        ]
+      },
+      {
+        "key": "layout.header:3:default",
+        "rule_id": "layout.header",
+        "label": "第3节页眉（奇数页）",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "论文格式检查示例",
+        "expected": "论文格式检查示例",
+        "advice": "已具备自动修复条件。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p17",
+            "location": "第1章 绪论 · 段落 17",
+            "text": "第1章 绪论"
+          }
+        ]
+      },
+      {
+        "key": "layout.header:3:even",
+        "rule_id": "layout.header",
+        "label": "第3节页眉（偶数页）",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "福州大学至诚学院本科生毕业设计(论文)",
+        "expected": "福州大学至诚学院本科生毕业设计(论文)",
+        "advice": "已具备自动修复条件。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p17",
+            "location": "第1章 绪论 · 段落 17",
+            "text": "第1章 绪论"
+          }
+        ]
+      },
+      {
+        "key": "layout.footer:3:default",
+        "rule_id": "layout.footer",
+        "label": "第3节页脚（奇数页）",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "1",
+        "expected": "底端居中 PAGE 页码域",
+        "advice": "已具备自动修复条件。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p17",
+            "location": "第1章 绪论 · 段落 17",
+            "text": "第1章 绪论"
+          }
+        ]
+      },
+      {
+        "key": "layout.footer:3:even",
+        "rule_id": "layout.footer",
+        "label": "第3节页脚（偶数页）",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": true,
+        "severity": "error",
+        "actual": "1",
+        "expected": "底端居中 PAGE 页码域",
+        "advice": "已具备自动修复条件。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p17",
+            "location": "第1章 绪论 · 段落 17",
+            "text": "第1章 绪论"
+          }
+        ]
+      },
+      {
+        "key": "references.fields:p22",
+        "rule_id": "references.fields",
+        "label": "参考文献著录字段",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "常见著录字段齐全",
+        "expected": "按附件17对应文献类型填写完整字段",
+        "advice": "按定位信息补充或调整对应内容。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p22",
+            "location": "参考文献 · 段落 22",
+            "text": "[1] 示例作者. 文档处理示例[J]. 示例期刊，2026，1(1)：1-5."
+          }
+        ]
+      },
+      {
+        "key": "toc.headings",
+        "rule_id": "toc.headings",
+        "label": "目录标题与正文对应",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "匹配 1/1 条",
+        "expected": "目录标题与正文逐项对应",
+        "advice": "按定位信息补充或调整对应内容。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "layout.rendered",
+        "rule_id": "layout.rendered",
+        "label": "实际分页与目录页码",
+        "status": "pending",
+        "category": "unavailable",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "本次未启用排版组件",
+        "expected": "排版后核对目录页码、另页起章、跨页表格",
+        "advice": "配置可用的排版组件后重新检测。",
+        "source": "附件17 · 五、书写规范；六、排版要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "references.count",
+        "rule_id": "references.count",
+        "label": "参考文献数量",
+        "status": "issue",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "识别 1 篇；无法确定编号的段落 0 个",
+        "expected": "至少 10 篇",
+        "advice": "核对文末条目；当前支持显式的 [1] 编号，自动编号或复杂排版需确认。",
+        "source": "附件9 · 参考文献；附件17 · 三、种类及要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p22",
+            "location": "参考文献 · 段落 22",
+            "text": "[1] 示例作者. 文档处理示例[J]. 示例期刊，2026，1(1)：1-5."
+          }
+        ]
+      },
+      {
+        "key": "references.citations",
+        "rule_id": "references.citations",
+        "label": "文献编号与引用对应",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "未引用条目：无；无对应文献：无；首次引用顺序：[1]",
+        "expected": "按首次引用顺序连续编号，每篇均有正文引用",
+        "advice": "对照正文与文末编号，检查漏引、重复和顺序；上标样式仍需复核。",
+        "source": "附件17 · 五、参考文献；附件9 · 参考文献",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p22",
+            "location": "参考文献 · 段落 22",
+            "text": "[1] 示例作者. 文档处理示例[J]. 示例期刊，2026，1(1)：1-5."
+          }
+        ]
+      },
+      {
+        "key": "references.masters",
+        "rule_id": "references.masters",
+        "label": "硕士学位论文数量",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "明确硕士论文 0 篇，学位层级未明 0 篇",
+        "expected": "硕士学位论文不超过 3 篇",
+        "advice": "补充或核对学位论文类型，不能把所有 [D] 条目都视为硕士论文。",
+        "source": "附件9 · 参考文献",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "references.recent",
+        "rule_id": "references.recent",
+        "label": "近五年期刊占比",
+        "status": "pending",
+        "category": "manual",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "2023—2027 年期刊 1/1 篇（以全部已识别文献为分母，100%）；2022—2026 年期刊 1/1 篇（以全部已识别文献为分母，100%）",
+        "expected": "近五年国内外期刊文章占比不低于 75%",
+        "advice": "核对每条年份与文献类型，并向所在系确认年份窗口和分母口径。",
+        "source": "附件9 · 参考文献",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p22",
+            "location": "参考文献 · 段落 22",
+            "text": "[1] 示例作者. 文档处理示例[J]. 示例期刊，2026，1(1)：1-5."
+          }
+        ]
+      },
+      {
+        "key": "references.foreign",
+        "rule_id": "references.foreign",
+        "label": "外文文献数量",
+        "status": "pending",
+        "category": "manual",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "未自动判定语言与专业例外",
+        "expected": "检查表至少 2 篇，土建类可酌减；经管文类两份依据措辞不同",
+        "advice": "人工核对真实外文文献及本专业要求，不仅按英文标题判定。",
+        "source": "附件9 · 参考文献；附件17 · 三、种类及要求",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": [
+          {
+            "id": "p22",
+            "location": "参考文献 · 段落 22",
+            "text": "[1] 示例作者. 文档处理示例[J]. 示例期刊，2026，1(1)：1-5."
+          }
+        ]
+      },
+      {
+        "key": "captions.duplicates",
+        "rule_id": "captions.duplicates",
+        "label": "图表编号重复",
+        "status": "pending",
+        "category": "unavailable",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "识别 0 个图表题，重复编号：无",
+        "expected": "图、表按章连续编号且不重复",
+        "advice": "调整重复编号；连续性与对象位置见对应检查项。",
+        "source": "附件17 · 五、图、表、公式",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "manual.materials",
+        "rule_id": "manual.materials",
+        "label": "签名与提交材料",
+        "status": "pending",
+        "category": "manual",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "需要人工核对",
+        "expected": "按正式规范复核",
+        "advice": "按学校清单核对声明、任务书、开题报告、文献综述和正式查重报告。",
+        "source": "附件17 · 五、六；附件9 · 规范检查表",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "manual.content",
+        "rule_id": "manual.content",
+        "label": "专业任务与内容质量",
+        "status": "pending",
+        "category": "manual",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "需要人工核对",
+        "expected": "按正式规范复核",
+        "advice": "核对本专业要求的图纸、实验、软件运行结果和工作量，以及论述、术语、单位、数字和标点。",
+        "source": "附件17 · 五、六；附件9 · 规范检查表",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "manual.authenticity",
+        "rule_id": "manual.authenticity",
+        "label": "文献与数据真实性",
+        "status": "pending",
+        "category": "manual",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "需要人工核对",
+        "expected": "按正式规范复核",
+        "advice": "核对文献真实存在、引文准确、数据来源与实验记录；字段格式检查不能替代真实性判断。",
+        "source": "附件17 · 五、六；附件9 · 规范检查表",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "manual.print",
+        "rule_id": "manual.print",
+        "label": "纸张、装订及系级要求",
+        "status": "pending",
+        "category": "manual",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "需要人工核对",
+        "expected": "按正式规范复核",
+        "advice": "核对单面打印、纸张颜色、材料装订顺序及所在系另行发布的要求。",
+        "source": "附件17 · 五、六；附件9 · 规范检查表",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
+        "key": "manual.final_reports",
+        "rule_id": "manual.final_reports",
+        "label": "PDF 终稿与正式检测报告",
+        "status": "pending",
+        "category": "manual",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "需核对正式提交材料",
+        "expected": "PDF 终稿；维普查重与 AIGC 检测合格，全文复制比 R≤20%，所在系可规定更严标准",
+        "advice": "核对答辩前初稿和答辩后终稿的签名检测报告；AIGC 标准按所在系要求，院级推优全文复制比 R≤15%。",
+        "source": "2027届工作通知 · 六、七、八",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      }
+    ],
+    "counts": {
+      "pass": 92,
+      "issue": 7,
+      "pending": 13
+    },
+    "category_counts": {
+      "manual": 9,
+      "automatic": 7,
+      "unavailable": 4
+    },
+    "parser_version": "ooxml-2",
+    "blocks": [
+      {
+        "id": "p1",
+        "text": "本科毕业论文",
+        "location": "封面与声明 · 段落 1",
+        "kind": ""
+      },
+      {
+        "id": "p2",
+        "text": "题目：论文格式检查示例",
+        "location": "封面与声明 · 段落 2",
+        "kind": ""
+      },
+      {
+        "id": "p3",
+        "text": "姓名：示例同学",
+        "location": "封面与声明 · 段落 3",
+        "kind": ""
+      },
+      {
+        "id": "p4",
+        "text": "学号：00000000",
+        "location": "封面与声明 · 段落 4",
+        "kind": ""
+      },
+      {
+        "id": "p5",
+        "text": "专业：软件工程",
+        "location": "封面与声明 · 段落 5",
+        "kind": ""
+      },
+      {
+        "id": "p6",
+        "text": "系别：计算机工程系",
+        "location": "封面与声明 · 段落 6",
+        "kind": ""
+      },
+      {
+        "id": "p7",
+        "text": "指导教师：示例教师",
+        "location": "封面与声明 · 段落 7",
+        "kind": ""
+      },
+      {
+        "id": "p8",
+        "text": "2026年12月10日",
+        "location": "封面与声明 · 段落 8",
+        "kind": ""
+      },
+      {
+        "id": "p9",
+        "text": "摘要",
+        "location": "摘要 · 段落 9",
+        "kind": "abstract_zh"
+      },
+      {
+        "id": "p10",
+        "text": "本示例展示论文检查与修复的JSON输出。",
+        "location": "摘要 · 段落 10",
+        "kind": ""
+      },
+      {
+        "id": "p11",
+        "text": "关键词：格式，文档，示例",
+        "location": "摘要 · 段落 11",
+        "kind": ""
+      },
+      {
+        "id": "p12",
+        "text": "Abstract",
+        "location": "Abstract · 段落 12",
+        "kind": "abstract_en"
+      },
+      {
+        "id": "p13",
+        "text": "This sample demonstrates document checking and correction.",
+        "location": "Abstract · 段落 13",
+        "kind": ""
+      },
+      {
+        "id": "p14",
+        "text": "Key words: format, document, example",
+        "location": "Abstract · 段落 14",
+        "kind": ""
+      },
+      {
+        "id": "p15",
+        "text": "目    录",
+        "location": "目    录 · 段落 15",
+        "kind": "toc"
+      },
+      {
+        "id": "p16",
+        "text": "第1章 绪论\t1",
+        "location": "目    录 · 段落 16",
+        "kind": ""
+      },
+      {
+        "id": "p17",
+        "text": "第1章 绪论",
+        "location": "第1章 绪论 · 段落 17",
+        "kind": "chapter"
+      },
+      {
+        "id": "p18",
+        "text": "这是用于接口示例的合成正文。已有研究提供了相关方法[1]。",
+        "location": "第1章 绪论 · 段落 18",
+        "kind": ""
+      },
+      {
+        "id": "p19",
+        "text": "第2章 结论",
+        "location": "第2章 结论 · 段落 19",
+        "kind": "conclusion"
+      },
+      {
+        "id": "p20",
+        "text": "本示例用于说明命令返回结构。",
+        "location": "第2章 结论 · 段落 20",
+        "kind": ""
+      },
+      {
+        "id": "p21",
+        "text": "参考文献",
+        "location": "参考文献 · 段落 21",
+        "kind": "references"
+      },
+      {
+        "id": "p22",
+        "text": "[1] 示例作者. 文档处理示例[J]. 示例期刊，2026，1(1)：1-5.",
+        "location": "参考文献 · 段落 22",
+        "kind": ""
+      },
+      {
+        "id": "p23",
+        "text": "谢辞",
+        "location": "谢辞 · 段落 23",
+        "kind": "thanks"
+      },
+      {
+        "id": "p24",
+        "text": "感谢参与接口示例验证的同学。",
+        "location": "谢辞 · 段落 24",
+        "kind": ""
+      }
+    ],
+    "coverage": "毕业论文：结构、字数、段落格式、页眉页码、图表公式、注释及参考文献；分页由本机排版组件核验。",
+    "layout": {
+      "available": false,
+      "reason": "本次未启用排版组件"
+    },
+    "fixes": [
+      {
+        "key": "page.page_width:1",
+        "label": "纸张宽度",
+        "location": "第 1 节",
+        "before": "21.59 cm",
+        "after": "21 cm",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "page.page_height:1",
+        "label": "纸张高度",
+        "location": "第 1 节",
+        "before": "27.94 cm",
+        "after": "29.7 cm",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "page.top_margin:1",
+        "label": "上边距",
+        "location": "第 1 节",
+        "before": "2.54 cm",
+        "after": "2.5 cm",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "page.left_margin:1",
+        "label": "左边距",
+        "location": "第 1 节",
+        "before": "3.175 cm",
+        "after": "2.5 cm",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "page.bottom_margin:1",
+        "label": "下边距",
+        "location": "第 1 节",
+        "before": "2.54 cm",
+        "after": "2 cm",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "page.right_margin:1",
+        "label": "右边距",
+        "location": "第 1 节",
+        "before": "3.175 cm",
+        "after": "2 cm",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "page.header_distance:1",
+        "label": "页眉距边界",
+        "location": "第 1 节",
+        "before": "1.27 cm",
+        "after": "1.5 cm",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "page.footer_distance:1",
+        "label": "页脚距边界",
+        "location": "第 1 节",
+        "before": "1.27 cm",
+        "after": "1.75 cm",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p2.font",
+        "label": "封面题目 · 中文字体",
+        "location": "封面与声明 · 段落 2",
+        "anchor": "p2",
+        "before": "宋体",
+        "after": "黑体",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p2.size",
+        "label": "封面题目 · 字号",
+        "location": "封面与声明 · 段落 2",
+        "anchor": "p2",
+        "before": "11.0",
+        "after": "16",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p3.size",
+        "label": "封面信息 · 字号",
+        "location": "封面与声明 · 段落 3",
+        "anchor": "p3",
+        "before": "11.0",
+        "after": "14",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p4.size",
+        "label": "封面信息 · 字号",
+        "location": "封面与声明 · 段落 4",
+        "anchor": "p4",
+        "before": "11.0",
+        "after": "14",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p5.size",
+        "label": "封面信息 · 字号",
+        "location": "封面与声明 · 段落 5",
+        "anchor": "p5",
+        "before": "11.0",
+        "after": "14",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p6.size",
+        "label": "封面信息 · 字号",
+        "location": "封面与声明 · 段落 6",
+        "anchor": "p6",
+        "before": "11.0",
+        "after": "14",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p7.size",
+        "label": "封面信息 · 字号",
+        "location": "封面与声明 · 段落 7",
+        "anchor": "p7",
+        "before": "11.0",
+        "after": "14",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p9.font",
+        "label": "摘要标题 · 中文字体",
+        "location": "摘要 · 段落 9",
+        "anchor": "p9",
+        "before": "宋体",
+        "after": "黑体",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p9.size",
+        "label": "摘要标题 · 字号",
+        "location": "摘要 · 段落 9",
+        "anchor": "p9",
+        "before": "11.0",
+        "after": "14",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p9.line",
+        "label": "摘要标题 · 行距",
+        "location": "摘要 · 段落 9",
+        "anchor": "p9",
+        "before": "多倍或自动行距",
+        "after": "固定 24 磅",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p9.align",
+        "label": "摘要标题 · 对齐",
+        "location": "摘要 · 段落 9",
+        "anchor": "p9",
+        "before": "左对齐",
+        "after": "居中",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p9.gap",
+        "label": "摘要标题 · 段间距",
+        "location": "摘要 · 段落 9",
+        "anchor": "p9",
+        "before": "当前段前段后间距",
+        "after": "段前段后 1 行",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p9.page",
+        "label": "摘要标题 · 分页",
+        "location": "摘要 · 段落 9",
+        "anchor": "p9",
+        "before": "与前文接排",
+        "after": "另起一页",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p10.latin",
+        "label": "中文摘要 · 英文字体",
+        "location": "摘要 · 段落 10",
+        "anchor": "p10",
+        "before": "Cambria",
+        "after": "Times New Roman",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p10.size",
+        "label": "中文摘要 · 字号",
+        "location": "摘要 · 段落 10",
+        "anchor": "p10",
+        "before": "11.0",
+        "after": "12",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p10.line",
+        "label": "中文摘要 · 行距",
+        "location": "摘要 · 段落 10",
+        "anchor": "p10",
+        "before": "多倍或自动行距",
+        "after": "固定 20 磅",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p10.indent",
+        "label": "中文摘要 · 首行缩进",
+        "location": "摘要 · 段落 10",
+        "anchor": "p10",
+        "before": "0.00 字符",
+        "after": "2 字符",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p10.gap",
+        "label": "中文摘要 · 段间距",
+        "location": "摘要 · 段落 10",
+        "anchor": "p10",
+        "before": "当前段前段后间距",
+        "after": "段前段后 0 行",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p11.font",
+        "label": "关键词 · 中文字体",
+        "location": "摘要 · 段落 11",
+        "anchor": "p11",
+        "before": "宋体",
+        "after": "黑体",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p11.size",
+        "label": "关键词 · 字号",
+        "location": "摘要 · 段落 11",
+        "anchor": "p11",
+        "before": "11.0",
+        "after": "12",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p12.latin",
+        "label": "摘要标题 · 英文字体",
+        "location": "Abstract · 段落 12",
+        "anchor": "p12",
+        "before": "Cambria",
+        "after": "Arial Black",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p12.size",
+        "label": "摘要标题 · 字号",
+        "location": "Abstract · 段落 12",
+        "anchor": "p12",
+        "before": "11.0",
+        "after": "14",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p12.line",
+        "label": "摘要标题 · 行距",
+        "location": "Abstract · 段落 12",
+        "anchor": "p12",
+        "before": "多倍或自动行距",
+        "after": "固定 24 磅",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p12.align",
+        "label": "摘要标题 · 对齐",
+        "location": "Abstract · 段落 12",
+        "anchor": "p12",
+        "before": "左对齐",
+        "after": "居中",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p12.gap",
+        "label": "摘要标题 · 段间距",
+        "location": "Abstract · 段落 12",
+        "anchor": "p12",
+        "before": "当前段前段后间距",
+        "after": "段前段后 1 行",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p12.page",
+        "label": "摘要标题 · 分页",
+        "location": "Abstract · 段落 12",
+        "anchor": "p12",
+        "before": "与前文接排",
+        "after": "另起一页",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p13.latin",
+        "label": "英文摘要 · 英文字体",
+        "location": "Abstract · 段落 13",
+        "anchor": "p13",
+        "before": "Cambria",
+        "after": "Times New Roman",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p13.size",
+        "label": "英文摘要 · 字号",
+        "location": "Abstract · 段落 13",
+        "anchor": "p13",
+        "before": "11.0",
+        "after": "12",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p13.line",
+        "label": "英文摘要 · 行距",
+        "location": "Abstract · 段落 13",
+        "anchor": "p13",
+        "before": "多倍或自动行距",
+        "after": "固定 20 磅",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p13.indent",
+        "label": "英文摘要 · 首行缩进",
+        "location": "Abstract · 段落 13",
+        "anchor": "p13",
+        "before": "0.00 字符",
+        "after": "2 字符",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p13.gap",
+        "label": "英文摘要 · 段间距",
+        "location": "Abstract · 段落 13",
+        "anchor": "p13",
+        "before": "当前段前段后间距",
+        "after": "段前段后 0 行",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p14.latin",
+        "label": "关键词 · 英文字体",
+        "location": "Abstract · 段落 14",
+        "anchor": "p14",
+        "before": "Cambria",
+        "after": "Arial Black",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p14.size",
+        "label": "关键词 · 字号",
+        "location": "Abstract · 段落 14",
+        "anchor": "p14",
+        "before": "11.0",
+        "after": "12",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p15.font",
+        "label": "目录标题 · 中文字体",
+        "location": "目录 · 段落 15",
+        "anchor": "p15",
+        "before": "宋体",
+        "after": "黑体",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p15.size",
+        "label": "目录标题 · 字号",
+        "location": "目录 · 段落 15",
+        "anchor": "p15",
+        "before": "11.0",
+        "after": "18",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p15.line",
+        "label": "目录标题 · 行距",
+        "location": "目录 · 段落 15",
+        "anchor": "p15",
+        "before": "多倍或自动行距",
+        "after": "固定 36 磅",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p15.align",
+        "label": "目录标题 · 对齐",
+        "location": "目录 · 段落 15",
+        "anchor": "p15",
+        "before": "左对齐",
+        "after": "居中",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p15.gap",
+        "label": "目录标题 · 段间距",
+        "location": "目录 · 段落 15",
+        "anchor": "p15",
+        "before": "当前段前段后间距",
+        "after": "段前段后 1 行",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p15.page",
+        "label": "目录标题 · 分页",
+        "location": "目录 · 段落 15",
+        "anchor": "p15",
+        "before": "与前文接排",
+        "after": "另起一页",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p16.size",
+        "label": "目录内容 · 字号",
+        "location": "目录 · 段落 16",
+        "anchor": "p16",
+        "before": "11.0",
+        "after": "12",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p16.line",
+        "label": "目录内容 · 行距",
+        "location": "目录 · 段落 16",
+        "anchor": "p16",
+        "before": "多倍或自动行距",
+        "after": "固定 20 磅",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p17.font",
+        "label": "1 级标题 · 中文字体",
+        "location": "第1章 绪论 · 段落 17",
+        "anchor": "p17",
+        "before": "宋体",
+        "after": "黑体",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p17.size",
+        "label": "1 级标题 · 字号",
+        "location": "第1章 绪论 · 段落 17",
+        "anchor": "p17",
+        "before": "11.0",
+        "after": "18",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p17.line",
+        "label": "1 级标题 · 行距",
+        "location": "第1章 绪论 · 段落 17",
+        "anchor": "p17",
+        "before": "多倍或自动行距",
+        "after": "固定 36 磅",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p17.align",
+        "label": "1 级标题 · 对齐",
+        "location": "第1章 绪论 · 段落 17",
+        "anchor": "p17",
+        "before": "左对齐",
+        "after": "居中",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p17.gap",
+        "label": "1 级标题 · 段间距",
+        "location": "第1章 绪论 · 段落 17",
+        "anchor": "p17",
+        "before": "当前段前段后间距",
+        "after": "段前段后 1 行",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p17.page",
+        "label": "1 级标题 · 分页",
+        "location": "第1章 绪论 · 段落 17",
+        "anchor": "p17",
+        "before": "与前文接排",
+        "after": "另起一页",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p18.size",
+        "label": "正文 · 字号",
+        "location": "第1章 绪论 · 段落 18",
+        "anchor": "p18",
+        "before": "11.0",
+        "after": "12",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p18.line",
+        "label": "正文 · 行距",
+        "location": "第1章 绪论 · 段落 18",
+        "anchor": "p18",
+        "before": "多倍或自动行距",
+        "after": "固定 20 磅",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p18.indent",
+        "label": "正文 · 首行缩进",
+        "location": "第1章 绪论 · 段落 18",
+        "anchor": "p18",
+        "before": "0.00 字符",
+        "after": "2 字符",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p18.gap",
+        "label": "正文 · 段间距",
+        "location": "第1章 绪论 · 段落 18",
+        "anchor": "p18",
+        "before": "当前段前段后间距",
+        "after": "段前段后 0 行",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p19.font",
+        "label": "结论标题 · 中文字体",
+        "location": "第2章 结论 · 段落 19",
+        "anchor": "p19",
+        "before": "宋体",
+        "after": "黑体",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p19.size",
+        "label": "结论标题 · 字号",
+        "location": "第2章 结论 · 段落 19",
+        "anchor": "p19",
+        "before": "11.0",
+        "after": "18",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p19.line",
+        "label": "结论标题 · 行距",
+        "location": "第2章 结论 · 段落 19",
+        "anchor": "p19",
+        "before": "多倍或自动行距",
+        "after": "固定 36 磅",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p19.align",
+        "label": "结论标题 · 对齐",
+        "location": "第2章 结论 · 段落 19",
+        "anchor": "p19",
+        "before": "左对齐",
+        "after": "居中",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p19.gap",
+        "label": "结论标题 · 段间距",
+        "location": "第2章 结论 · 段落 19",
+        "anchor": "p19",
+        "before": "当前段前段后间距",
+        "after": "段前段后 1 行",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p19.page",
+        "label": "结论标题 · 分页",
+        "location": "第2章 结论 · 段落 19",
+        "anchor": "p19",
+        "before": "与前文接排",
+        "after": "另起一页",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p20.size",
+        "label": "正文 · 字号",
+        "location": "第2章 结论 · 段落 20",
+        "anchor": "p20",
+        "before": "11.0",
+        "after": "12",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p20.line",
+        "label": "正文 · 行距",
+        "location": "第2章 结论 · 段落 20",
+        "anchor": "p20",
+        "before": "多倍或自动行距",
+        "after": "固定 20 磅",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p20.indent",
+        "label": "正文 · 首行缩进",
+        "location": "第2章 结论 · 段落 20",
+        "anchor": "p20",
+        "before": "0.00 字符",
+        "after": "2 字符",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p20.gap",
+        "label": "正文 · 段间距",
+        "location": "第2章 结论 · 段落 20",
+        "anchor": "p20",
+        "before": "当前段前段后间距",
+        "after": "段前段后 0 行",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p21.font",
+        "label": "参考文献标题 · 中文字体",
+        "location": "参考文献 · 段落 21",
+        "anchor": "p21",
+        "before": "宋体",
+        "after": "黑体",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p21.size",
+        "label": "参考文献标题 · 字号",
+        "location": "参考文献 · 段落 21",
+        "anchor": "p21",
+        "before": "11.0",
+        "after": "18",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p21.line",
+        "label": "参考文献标题 · 行距",
+        "location": "参考文献 · 段落 21",
+        "anchor": "p21",
+        "before": "多倍或自动行距",
+        "after": "固定 36 磅",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p21.align",
+        "label": "参考文献标题 · 对齐",
+        "location": "参考文献 · 段落 21",
+        "anchor": "p21",
+        "before": "左对齐",
+        "after": "居中",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p21.gap",
+        "label": "参考文献标题 · 段间距",
+        "location": "参考文献 · 段落 21",
+        "anchor": "p21",
+        "before": "当前段前段后间距",
+        "after": "段前段后 1 行",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p21.page",
+        "label": "参考文献标题 · 分页",
+        "location": "参考文献 · 段落 21",
+        "anchor": "p21",
+        "before": "与前文接排",
+        "after": "另起一页",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p22.latin",
+        "label": "参考文献 · 英文字体",
+        "location": "参考文献 · 段落 22",
+        "anchor": "p22",
+        "before": "Cambria",
+        "after": "Times New Roman",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p22.size",
+        "label": "参考文献 · 字号",
+        "location": "参考文献 · 段落 22",
+        "anchor": "p22",
+        "before": "11.0",
+        "after": "10.5",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p22.line",
+        "label": "参考文献 · 行距",
+        "location": "参考文献 · 段落 22",
+        "anchor": "p22",
+        "before": "多倍或自动行距",
+        "after": "固定 17 磅",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p22.before",
+        "label": "参考文献 · 段前",
+        "location": "参考文献 · 段落 22",
+        "anchor": "p22",
+        "before": "0.0",
+        "after": "3 磅",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p22.after",
+        "label": "参考文献 · 段后",
+        "location": "参考文献 · 段落 22",
+        "anchor": "p22",
+        "before": "10.0",
+        "after": "0 磅",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p23.font",
+        "label": "谢辞标题 · 中文字体",
+        "location": "谢辞 · 段落 23",
+        "anchor": "p23",
+        "before": "宋体",
+        "after": "黑体",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p23.size",
+        "label": "谢辞标题 · 字号",
+        "location": "谢辞 · 段落 23",
+        "anchor": "p23",
+        "before": "11.0",
+        "after": "18",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p23.line",
+        "label": "谢辞标题 · 行距",
+        "location": "谢辞 · 段落 23",
+        "anchor": "p23",
+        "before": "多倍或自动行距",
+        "after": "固定 36 磅",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p23.align",
+        "label": "谢辞标题 · 对齐",
+        "location": "谢辞 · 段落 23",
+        "anchor": "p23",
+        "before": "左对齐",
+        "after": "居中",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p23.gap",
+        "label": "谢辞标题 · 段间距",
+        "location": "谢辞 · 段落 23",
+        "anchor": "p23",
+        "before": "当前段前段后间距",
+        "after": "段前段后 1 行",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p23.page",
+        "label": "谢辞标题 · 分页",
+        "location": "谢辞 · 段落 23",
+        "anchor": "p23",
+        "before": "与前文接排",
+        "after": "另起一页",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p24.size",
+        "label": "谢辞 · 字号",
+        "location": "谢辞 · 段落 24",
+        "anchor": "p24",
+        "before": "11.0",
+        "after": "12",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p24.line",
+        "label": "谢辞 · 行距",
+        "location": "谢辞 · 段落 24",
+        "anchor": "p24",
+        "before": "多倍或自动行距",
+        "after": "固定 20 磅",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "format.p24.gap",
+        "label": "谢辞 · 段间距",
+        "location": "谢辞 · 段落 24",
+        "anchor": "p24",
+        "before": "当前段前段后间距",
+        "after": "段前段后 0 行",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
+        "key": "typography.keyword_gap:p11",
+        "label": "关键词前空一行",
+        "location": "摘要 · 段落 11",
+        "anchor": "p11",
+        "before": "紧接摘要",
+        "after": "关键词前空一行",
+        "source": "附件17 · 五、书写规范；六、排版要求"
+      },
+      {
+        "key": "typography.keyword_gap:p14",
+        "label": "关键词前空一行",
+        "location": "Abstract · 段落 14",
+        "anchor": "p14",
+        "before": "紧接摘要",
+        "after": "关键词前空一行",
+        "source": "附件17 · 五、书写规范；六、排版要求"
+      },
+      {
+        "key": "typography.toc:p15",
+        "label": "目录标题间隔",
+        "location": "目录 · 段落 15",
+        "anchor": "p15",
+        "before": "目录",
+        "after": "目    录",
+        "source": "附件17 · 五、书写规范；六、排版要求"
+      },
+      {
+        "key": "references.superscript:p18:25",
+        "label": "引用编号上下标",
+        "location": "第1章 绪论 · 段落 18",
+        "anchor": "p18",
+        "before": "这是用于接口示例的合成正文。已有研究提供了相关方法[1]。",
+        "after": "引用编号上标",
+        "source": "附件17 · 五、书写规范；六、排版要求"
+      },
+      {
+        "key": "layout.sections",
+        "label": "前置部分与正文分节",
+        "location": "全文",
+        "anchor": null,
+        "before": "缺少 2 处分节",
+        "after": "封面、摘要目录、正文分别设置页码",
+        "source": "附件17 · 五、书写规范；六、排版要求"
+      },
+      {
+        "key": "layout.page_format:2",
+        "label": "页码格式与连续性",
+        "location": "摘要 · 段落 9",
+        "anchor": "p9",
+        "before": "decimal",
+        "after": "大写罗马数字，从1开始",
+        "source": "附件17 · 五、书写规范；六、排版要求"
+      },
+      {
+        "key": "layout.footer:2:default",
+        "label": "第2节页脚（奇数页）",
+        "location": "摘要 · 段落 9",
+        "anchor": "p9",
+        "before": "空白",
+        "after": "底端居中 PAGE 页码域",
+        "source": "附件17 · 五、书写规范；六、排版要求"
+      },
+      {
+        "key": "layout.footer:2:even",
+        "label": "第2节页脚（偶数页）",
+        "location": "摘要 · 段落 9",
+        "anchor": "p9",
+        "before": "空白",
+        "after": "底端居中 PAGE 页码域",
+        "source": "附件17 · 五、书写规范；六、排版要求"
+      },
+      {
+        "key": "layout.page_format:3",
+        "label": "页码格式与连续性",
+        "location": "第1章 绪论 · 段落 17",
+        "anchor": "p17",
+        "before": "decimal",
+        "after": "阿拉伯数字，从1开始",
+        "source": "附件17 · 五、书写规范；六、排版要求"
+      },
+      {
+        "key": "layout.header:3:default",
+        "label": "第3节页眉（奇数页）",
+        "location": "第1章 绪论 · 段落 17",
+        "anchor": "p17",
+        "before": "空白",
+        "after": "论文格式检查示例",
+        "source": "附件17 · 五、书写规范；六、排版要求"
+      },
+      {
+        "key": "layout.header:3:even",
+        "label": "第3节页眉（偶数页）",
+        "location": "第1章 绪论 · 段落 17",
+        "anchor": "p17",
+        "before": "空白",
+        "after": "福州大学至诚学院本科生毕业设计(论文)",
+        "source": "附件17 · 五、书写规范；六、排版要求"
+      },
+      {
+        "key": "layout.footer:3:default",
+        "label": "第3节页脚（奇数页）",
+        "location": "第1章 绪论 · 段落 17",
+        "anchor": "p17",
+        "before": "空白",
+        "after": "底端居中 PAGE 页码域",
+        "source": "附件17 · 五、书写规范；六、排版要求"
+      },
+      {
+        "key": "layout.footer:3:even",
+        "label": "第3节页脚（偶数页）",
+        "location": "第1章 绪论 · 段落 17",
+        "anchor": "p17",
+        "before": "空白",
+        "after": "底端居中 PAGE 页码域",
+        "source": "附件17 · 五、书写规范；六、排版要求"
+      }
+    ],
+    "original_counts": {
+      "pass": 29,
+      "issue": 40,
+      "pending": 14
+    },
+    "correction_skipped": false
+  }
+}
