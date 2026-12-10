@@ -27,7 +27,7 @@
   "requirements.txt": "85312a3d78d98c33d083fe14c824c33c619f573a6ec70923bb0b732879872fc0",
   "scripts/build_docs.py": "aa7eb7ccc390a70c829bbfb9c4d986faae84e2faafdf50b2d8311339f39c5107",
   "scripts/build_macos.py": "0ad695bba92f22bb2eff754684172b59faa0b442ff3d4df2e567265127b85d9c",
-  "scripts/build_windows.ps1": "c630ad474baf3cfc0003bafcc2d99ff43866951b4c5f41c76354077e3e629030",
+  "scripts/build_windows.ps1": "fcd6202c275c910ef4685bd2d4b2934f8cf286ea500dc5c2bf66f98b6c64a07e",
   "scripts/bundle.py": "814a828ed26c5dcc7fe11850729d8cda2ce9bd0d6cb3ad18a9346f267d29d1d2",
   "scripts/stage_licenses.py": "1c8d0e13ce9c641b4b0c30413594b9cdf17ea078033aee793d3ce6a5ca1203b5",
   "scripts/verify_bundle.py": "08d89f699e1980b2f2e0644d31b728a0e1173d773255fe3407dd8f9251161e55",

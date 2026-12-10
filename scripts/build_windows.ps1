@@ -2,8 +2,8 @@ param([Parameter(Mandatory)][string]$EngineWheel)
 $ErrorActionPreference = 'Stop'
 
 function Invoke-Checked {
-    param([string]$Program, [Parameter(ValueFromRemainingArguments)][string[]]$Arguments)
-    & $Program @Arguments
+    param([string]$Program)
+    & $Program @args
     if ($LASTEXITCODE -ne 0) { throw "$Program exited with code $LASTEXITCODE" }
 }
 
