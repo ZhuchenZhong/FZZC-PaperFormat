@@ -16,7 +16,7 @@
 
 ```sh
 uv venv --python 3.11
-uv pip install ./fzzc_paperformat_engine-0.1.1-cp311-cp311-win_amd64.whl
+uv pip install ./fzzc_paperformat_engine-0.2.0-cp311-cp311-win_amd64.whl
 ```
 
 macOS 将文件名的平台部分替换为 `macosx_11_0_arm64` 或 `macosx_11_0_x86_64`。安装 wheel 会同时安装所需的 `lxml` 与 `python-docx`。

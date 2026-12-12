@@ -1,6 +1,8 @@
 :root {
   --motion-ease: cubic-bezier(0.2, 0, 0, 1);
   --motion-quick: 150ms;
+  --motion-control: 300ms;
+  --motion-select: 320ms;
   --motion-panel: 380ms;
   --motion-exit: 180ms;
 }
@@ -14,9 +16,9 @@
 .record-grid {
   animation: soft-appear 130ms ease-out both;
 }
-:where(button, .button-link, .record-open, .site-header nav a):not(
-  [data-motion="static"]
-) {
+:where(button, .button-link, .record-open, .record-download, .site-header nav a,
+  input, select, summary, .search-field, .avatar, .record-card, .download-card
+):not(.ui-buttonc) {
   transition:
     background-color var(--motion-quick) ease-out,
     color var(--motion-quick) ease-out,
@@ -24,26 +26,73 @@
     box-shadow var(--motion-quick) ease-out,
     scale var(--motion-quick) ease-out;
 }
-:where(
-    .button-link,
-    .site-settings,
-    .panel-close,
-    .diff-navigation button,
-    .issue-panel-toggle,
-    .text-button
-  ):not(:disabled):not([aria-disabled="true"]):not(
-    [data-motion="static"]
-  ):active {
-  scale: 0.96;
+.drop-outline {
+  transition: stroke var(--motion-quick) ease-out;
 }
-.record-card,
-.download-card,
-.metric,
-.dropzone {
-  transition:
-    background-color var(--motion-quick) ease-out,
-    border-color var(--motion-quick) ease-out,
-    box-shadow var(--motion-quick) ease-out;
+
+/* The checkbox keeps its native label, keyboard handling and disabled state. */
+input[role="switch"] {
+  flex-shrink: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+@media (forced-colors: none) {
+  input[role="switch"] {
+    --travel: 0px;
+    appearance: none;
+    position: relative;
+    width: 38px;
+    height: 22px;
+    border: 0;
+    border-radius: 20px;
+    background-color: #7d8ba0;
+  }
+  input[role="switch"]:checked {
+    --travel: 16px;
+    background-color: var(--accent);
+  }
+  input[role="switch"]::before,
+  input[role="switch"]::after {
+    content: "";
+    position: absolute;
+    inset: 3px auto auto 3px;
+    width: 16px;
+    height: 16px;
+    translate: var(--travel) 0;
+  }
+  input[role="switch"]::before {
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px white, 0 1px 3px #122b5233;
+  }
+  input[role="switch"]:checked::before {
+    background-color: white;
+  }
+  input[role="switch"]::after {
+    background: var(--accent);
+    clip-path: polygon(18% 51%, 26% 43%, 42% 59%, 74% 27%, 82% 35%, 42% 75%);
+    opacity: 0;
+  }
+  input[role="switch"]:checked::after {
+    opacity: 1;
+  }
+  input[role="switch"]:disabled {
+    cursor: wait;
+    opacity: 0.55;
+  }
+  @media (hover: hover) {
+    label:hover > input[role="switch"]:enabled {
+      box-shadow: 0 0 0 4px #265fba13;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .search-field:focus-within,
+  .site-header nav a[aria-current],
+  :is(.filter-pills, .motion-tabs, .student-switcher) button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }
 
 /* Keep dialogs mounted through their native display/overlay exit. */
@@ -106,7 +155,40 @@
   pointer-events: auto;
 }
 
-/* A shared indicator moves; the controls and labels stay put. */
+/* Variable-width and wrapping options keep a static selection in older browsers. */
+@supports (anchor-scope: --selection) and (inset-inline-start: anchor(self-start)) {
+  .site-header nav,
+  .filter-pills {
+    position: relative;
+    isolation: isolate;
+    anchor-scope: --selection;
+  }
+  .site-header nav a[aria-current],
+  .filter-pills button[aria-pressed="true"] {
+    anchor-name: --selection;
+    background: transparent;
+  }
+  .site-header nav::after,
+  .filter-pills::after {
+    content: "";
+    position: absolute;
+    position-anchor: --selection;
+    inset-block-start: anchor(self-start);
+    inset-block-end: anchor(self-end);
+    inset-inline-start: anchor(self-start);
+    inset-inline-end: anchor(self-end);
+    z-index: -1;
+    pointer-events: none;
+    background: var(--accent-soft);
+    border-radius: 9px;
+  }
+  .filter-pills::after {
+    background: #e5edf9;
+    border-radius: 18px;
+  }
+}
+
+/* Equal-width controls can move the indicator with a transform alone. */
 .motion-tabs {
   --tab-count: 2;
   --active-tab: 0;
@@ -199,21 +281,15 @@
   opacity: 0;
 }
 
-.finding-item > summary > svg,
-.version-history summary > svg,
-.paper-options summary svg,
-.passed-section > summary > svg,
-.passed-list summary > svg,
-.upload-options summary::after {
-  transform: rotate(0);
-}
-.finding-item[open] > summary > svg,
-.version-history[open] summary > svg,
-.paper-options[open] summary svg,
-.passed-section[open] > summary > svg,
-.passed-list details[open] > summary > svg,
-.upload-options[open] summary::after {
+details[open] > summary .icon-chevron {
   transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The bundled button otherwise still scales on press. */
+  .ui-buttonc:active {
+    scale: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -221,23 +297,75 @@
     scroll-behavior: smooth;
   }
   .page-enter {
-    animation: page-arrive 300ms var(--motion-ease) both;
+    animation: page-arrive var(--motion-control) var(--motion-ease) backwards;
   }
-  .upload-page.page-enter {
-    animation: none;
+  :where(a.button-link, .site-settings, .panel-close, .diff-navigation button,
+    .issue-panel-toggle, .diff-expand, .settings-secret button, .text-button, .locate-document,
+    .diff-loading button
+  ):not(:disabled, [aria-disabled="true"]):active,
+  .dropzone:active .button-link {
+    scale: 0.96;
   }
-  .upload-page > h1,
-  .upload-page > .intro,
-  .upload-page > .dropzone,
-  .upload-page > .identity-form {
-    animation: upload-arrive 300ms ease-out both;
+  :where(.student-chip, .metric, .download-card):not(:disabled):active {
+    scale: 0.985;
   }
-  .upload-page > .intro {
-    animation-delay: 100ms;
+  input[role="switch"]::before,
+  input[role="switch"]::after {
+    transition:
+      translate var(--motion-control) var(--motion-ease),
+      scale var(--motion-quick) var(--motion-ease),
+      background-color var(--motion-quick) ease-out,
+      opacity var(--motion-quick) ease-out;
   }
-  .upload-page > .dropzone,
-  .upload-page > .identity-form {
-    animation-delay: 200ms;
+  input[role="switch"]::before {
+    transform-origin: left;
+  }
+  input[role="switch"]:checked::before {
+    transform-origin: right;
+  }
+  label:active > input[role="switch"]:enabled::before {
+    scale: 1.22 0.93;
+  }
+  input[role="switch"]:not(:checked)::after {
+    scale: 0.5;
+  }
+  .folder-sheet,
+  .folder-paper,
+  .folder-cover {
+    transition: transform var(--motion-control) var(--motion-ease);
+  }
+  .dropzone:focus-visible,
+  .dropzone[data-drag="ready"] {
+    --folder-open: 1;
+  }
+  @media (hover: hover) {
+    .dropzone:not([data-drag]):hover {
+      --folder-open: 1;
+    }
+  }
+  .folder-sheet {
+    transform: rotate(calc(-6deg - 7deg * var(--folder-open, 0)))
+      translateY(calc(-4px * var(--folder-open, 0)));
+  }
+  .folder-paper {
+    transform: rotate(calc(4deg + 5deg * var(--folder-open, 0)))
+      translateY(calc(-7px * var(--folder-open, 0)));
+  }
+  .folder-cover {
+    transform: scaleY(calc(1 - 0.13 * var(--folder-open, 0)));
+  }
+  .dropzone[data-drag="ready"] .folder-paper {
+    transform: translateY(-11px) rotate(1deg);
+  }
+  .dropzone[data-drag="ready"] .folder-cover,
+  .dropzone:active .folder-cover {
+    transform: scaleY(0.75);
+  }
+  .dropzone:active .folder-paper {
+    transform: translateY(2px);
+  }
+  .dropzone[data-drag="ready"] .drop-outline rect {
+    animation: drag-guide 500ms linear infinite;
   }
   .processing-document {
     animation: document-arrive 380ms var(--motion-ease) both;
@@ -245,23 +373,17 @@
   .scan-line {
     animation: document-scan 1600ms linear 3;
   }
-  .complete-label svg {
-    animation: completion-mark 380ms var(--motion-ease) both;
+  :is(.complete-label, .settings-notice, .done .step-check) .icon-check path {
+    stroke-dasharray: 1;
+    animation: completion-mark var(--motion-control) var(--motion-ease) both;
   }
   .chart-track > div {
     animation: chart-arrive 400ms var(--motion-ease) both;
   }
-  .dropzone > svg {
-    transition:
-      transform 240ms var(--motion-ease),
-      background-color 150ms ease-out;
-  }
-  .dropzone.dragging > svg {
-    transform: translateY(-6px) rotate(-4deg);
-  }
-  .record-open > svg,
-  .download-card > svg:last-child {
-    transition: transform 180ms var(--motion-ease);
+  .transfer-arrow,
+  .icon-arrow,
+  summary .icon-chevron {
+    transition: transform var(--motion-control) var(--motion-ease);
   }
   .animated-dialog {
     transition-duration: var(--motion-exit);
@@ -308,7 +430,11 @@
     transition-duration: var(--motion-panel);
   }
   .motion-tabs::before {
-    transition: transform 320ms var(--motion-ease);
+    transition: transform var(--motion-select) var(--motion-ease);
+  }
+  .site-header nav::after,
+  .filter-pills::after {
+    transition: inset var(--motion-select) var(--motion-ease);
   }
   .process-steps li::before {
     transition:
@@ -319,28 +445,16 @@
   .step-check {
     transition:
       opacity 180ms ease-out,
-      transform 300ms var(--motion-ease),
-      filter 300ms var(--motion-ease);
+      transform var(--motion-control) var(--motion-ease);
   }
   .step-check {
     transform: scale(0.25);
-    filter: blur(4px);
   }
   .done .step-check {
     transform: scale(1);
-    filter: blur(0);
   }
   .done .step-number {
     transform: scale(0.25);
-    filter: blur(4px);
-  }
-  .finding-item > summary > svg,
-  .version-history summary > svg,
-  .paper-options summary svg,
-  .passed-section > summary > svg,
-  .passed-list summary > svg,
-  .upload-options summary::after {
-    transition: transform 220ms var(--motion-ease);
   }
   @supports (interpolate-size: allow-keywords) {
     details {
@@ -362,17 +476,14 @@
     }
   }
   @media (hover: hover) {
-    .dropzone:hover > svg {
-      transform: translateY(-3px);
-    }
-    .dropzone.dragging > svg {
-      transform: translateY(-6px) rotate(-4deg);
-    }
-    .record-open:hover > svg {
+    :is(a, button:enabled):hover .icon-arrow {
       transform: translateX(3px);
     }
-    .download-card:hover > svg:last-child {
+    a:hover .icon-download .transfer-arrow {
       transform: translateY(2px);
+    }
+    a:hover .icon-upload .transfer-arrow {
+      transform: translateY(-2px);
     }
   }
 }
@@ -395,16 +506,9 @@
     transform: translateY(0);
   }
 }
-@keyframes upload-arrive {
-  from {
-    opacity: 0;
-    filter: blur(4px);
-    transform: translateY(12px);
-  }
+@keyframes drag-guide {
   to {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
+    stroke-dashoffset: -22;
   }
 }
 @keyframes document-arrive {
@@ -430,12 +534,10 @@
 }
 @keyframes completion-mark {
   from {
-    opacity: 0;
-    transform: scale(0.6);
+    stroke-dashoffset: 1;
   }
   to {
-    opacity: 1;
-    transform: scale(1);
+    stroke-dashoffset: 0;
   }
 }
 @keyframes chart-arrive {

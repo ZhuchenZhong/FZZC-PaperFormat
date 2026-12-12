@@ -24,10 +24,11 @@ export function Icon({
     ),
     upload: (
       <>
-        <path d="M12 16V3m-5 5 5-5 5 5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" />
+        <path className="transfer-arrow" d="M12 16V3m-5 5 5-5 5 5" />
+        <path d="M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" />
       </>
     ),
-    check: <path d="m5 12 4 4L19 6" />,
+    check: <path pathLength="1" d="m5 12 4 4L19 6" />,
     clock: (
       <>
         <circle cx="12" cy="12" r="9" />
@@ -44,7 +45,8 @@ export function Icon({
     ),
     download: (
       <>
-        <path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4" />
+        <path className="transfer-arrow" d="M12 3v13m-5-5 5 5 5-5" />
+        <path d="M4 17v4h16v-4" />
       </>
     ),
     fix: (
@@ -61,6 +63,7 @@ export function Icon({
   };
   return (
     <svg
+      className={`icon-${name}`}
       width={size}
       height={size}
       viewBox="0 0 24 24"

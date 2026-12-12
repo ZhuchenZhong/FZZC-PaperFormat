@@ -54,11 +54,6 @@
   font-size: 13px;
   cursor: pointer;
 }
-.diff-sync input {
-  accent-color: var(--accent);
-  width: 15px;
-  height: 15px;
-}
 .diff-tools select {
   padding: 5px 8px;
   background: white;
@@ -67,6 +62,7 @@
   font-size: 12px;
 }
 .diff-expand {
+  min-inline-size: 4em;
   border: 0;
   padding: 5px 0;
   background: none;
@@ -80,12 +76,17 @@
   border-block: 1px solid var(--line);
 }
 .diff-navigation button {
+  display: grid;
+  place-items: center;
   background: white;
   border: 1px solid var(--line);
   border-radius: 6px;
   width: 34px;
   height: 32px;
   flex-shrink: 0;
+}
+.diff-navigation button:first-child .icon-arrow {
+  rotate: 180deg;
 }
 .diff-navigation button:disabled {
   cursor: default;
@@ -211,6 +212,7 @@
   font-weight: 650;
 }
 .issue-panel-toggle {
+  min-inline-size: calc(5em + 22px);
   border: 1px solid var(--line);
   border-radius: 7px;
   padding: 6px 10px;
@@ -362,9 +364,6 @@
   color: var(--ink);
   border-radius: 4px;
 }
-.inspector-list button:hover {
-  background: #f3f7fd;
-}
 .inspector-list button > span:nth-child(2) {
   flex: 1;
   min-inline-size: 0;
@@ -492,8 +491,8 @@
   font-size: 13px;
   padding: 8px 0;
 }
-.all-changes[open] > summary {
-  margin-bottom: 10px;
+.all-changes > .change-table-wrap {
+  margin-top: 10px;
 }
 .locate-document {
   display: block;
@@ -538,5 +537,15 @@
   }
   .diff-document iframe {
     block-size: 55vh;
+  }
+}
+@media (max-width: 450px) {
+  .diff-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .diff-sync {
+    justify-content: center;
+    min-height: 35px;
   }
 }

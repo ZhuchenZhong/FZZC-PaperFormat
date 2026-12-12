@@ -90,8 +90,8 @@ def main():
         (contents / "Info.plist").write_bytes(plistlib.dumps({
             "CFBundleName": "FZZC-PaperFormat", "CFBundleDisplayName": "至诚论文格式助手",
             "CFBundleIdentifier": "com.zhuchenzhong.fzzc-paperformat", "CFBundlePackageType": "APPL",
-            "CFBundleExecutable": "FZZC-PaperFormat", "CFBundleShortVersionString": "0.1.1",
-            "CFBundleVersion": "2", "LSMinimumSystemVersion": "13.0", "NSHighResolutionCapable": True,
+            "CFBundleExecutable": "FZZC-PaperFormat", "CFBundleShortVersionString": "0.2.0",
+            "CFBundleVersion": "3", "LSMinimumSystemVersion": "13.0", "NSHighResolutionCapable": True,
             "NSAppTransportSecurity": {"NSAllowsLocalNetworking": True},
         }))
         run("codesign", "--force", "--deep", "--sign", "-", "--timestamp=none", app)

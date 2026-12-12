@@ -358,7 +358,9 @@ export function ReportPage({
         )}
         {fixes.length > 0 && (
           <details className="all-changes">
-            <summary>全部修改清单 · {fixes.length} 项</summary>
+            <summary>
+              全部修改清单 · {fixes.length} 项 <Icon name="chevron" size={16} />
+            </summary>
             <ChangeTable fixes={fixes} />
           </details>
         )}
@@ -405,7 +407,9 @@ export function ReportPage({
         </section>
       )}
       <details className="report-statistics">
-        <summary>字数与版本统计</summary>
+        <summary>
+          字数与版本统计 <Icon name="chevron" size={16} />
+        </summary>
         <div className="report-statistics-body">
           {counts.length > 0 && (
             <section className="stats-panel">
@@ -441,7 +445,9 @@ export function ReportPage({
               </p>
               {result.comparison.resolved.length > 0 && (
                 <details>
-                  <summary>查看已解决问题</summary>
+                  <summary>
+                    查看已解决问题 <Icon name="chevron" size={16} />
+                  </summary>
                   <ul>
                     {result.comparison.resolved.map((s, i) => (
                       <li key={i}>{s}</li>

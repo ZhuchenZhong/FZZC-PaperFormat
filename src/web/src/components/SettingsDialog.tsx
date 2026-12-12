@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { message, request, ROOT } from "../client";
 import { Button } from "./ui/button-clean";
+import { Icon } from "./Icon";
 import { AnimatedDialog } from "./AnimatedDialog";
 import "./settings-dialog.css";
 
@@ -98,7 +99,7 @@ export function SettingsDialog({
         setKey("");
         setClearKey(false);
         setShowKey(false);
-        setNotice("设置已保存，立即生效");
+        setNotice("已保存");
       } else setNotice(result.message || "连接正常");
     } catch (e) {
       if (alive.current) {
@@ -124,10 +125,7 @@ export function SettingsDialog({
       }}
     >
       <header className="settings-heading">
-        <div>
-          <span className="muted">至诚论文格式助手</span>
-          <h2 id="settings-title">复核设置</h2>
-        </div>
+        <h2 id="settings-title">复核设置</h2>
         <button
           type="button"
           className="panel-close"
@@ -164,6 +162,7 @@ export function SettingsDialog({
               <label className="settings-toggle">
                 <input
                   type="checkbox"
+                  role="switch"
                   name="references"
                   checked={config.references}
                   onChange={(e) => edit({ references: e.target.checked })}
@@ -179,6 +178,7 @@ export function SettingsDialog({
               <label className="settings-toggle">
                 <input
                   type="checkbox"
+                  role="switch"
                   name="model_enabled"
                   checked={config.model_enabled}
                   onChange={(e) => edit({ model_enabled: e.target.checked })}
@@ -286,13 +286,12 @@ export function SettingsDialog({
                 {error}
               </p>
             )}
-            {notice && (
-              <p className="settings-notice" role="status">
-                {notice}
-              </p>
-            )}
           </div>
           <footer className="settings-actions">
+            <p className="settings-notice" role="status">
+              {notice && <Icon name="check" size={17} />}
+              {notice}
+            </p>
             <Button
               variant="secondary"
               loading={busy === "test"}
