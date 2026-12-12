@@ -3,7 +3,7 @@
   ".github/workflows/docs.yml": "271c487c49cb5d2c180ed7323751026a57a60bf9701dc56a75ee3de5472de88e",
   ".gitignore": "2c447b2c436d1fdac974c20a7a3e053caf4f901b892a5236ec60508d7221090d",
   "AGENTS.md": "7b68cd63178c7d604fadb00e499ed0fb24f1f5117113cf0eabbff2b7ba2edacb",
-  "CHANGELOG": "44d89788ff8f17a516342ee7e87bfc3cebf991d5504f77870f49c0356d01e599",
+  "CHANGELOG": "1a2a01815fd7514a73dff3ecc42fa268c44a79e1ad2a0955c252dff6a962f559",
   "docs/automation.md": "b14c49e9940160b328fcf56d3f41af307ffb90d07f48ac967bc30ffa390cec91",
   "docs/cli.md": "e66492d5a5db96f3fc2653cba20d83e1684d84e57277585360a1f14e1a16aa12",
   "docs/coverage.md": "f692199e2139b85fb93c553b4a330436bbdbc85c46bf70c2178ee9b02bda0d84",
