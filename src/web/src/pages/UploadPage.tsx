@@ -1,8 +1,55 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../components/ui/button-clean";
+import { Icon } from "../components/Icon";
 import { go, message, request } from "../client";
 import type { Inspection, Standard, Version } from "../types";
 import { Processing } from "../components/Processing";
+
+const multipleFiles = "请一次上传一份文档";
+
+function UploadFolder() {
+  return (
+    <svg
+      className="upload-folder"
+      width="88"
+      height="72"
+      viewBox="0 0 88 72"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        fill="#80a7e5"
+        d="M10 22a6 6 0 0 1 6-6h17l7 6h32a6 6 0 0 1 6 6v29a7 7 0 0 1-7 7H17a7 7 0 0 1-7-7Z"
+      />
+      <rect
+        className="folder-sheet"
+        x="20" y="14" width="46" height="44" rx="4"
+        fill="#e5efff" stroke="#aac4eb"
+      />
+      <g className="folder-paper">
+        <path
+          d="M26 55V13a4 4 0 0 1 4-4h27l10 10v36Z"
+          fill="white" stroke="#adc6ed"
+        />
+        <path d="M57 9v7a3 3 0 0 0 3 3h7" fill="#e7effe" stroke="#adc6ed" />
+        <path
+          d="M33 20h15m-15 6h25m-25 6h19"
+          stroke="#afc8ef" strokeWidth="2" strokeLinecap="round"
+        />
+      </g>
+      <g className="folder-cover">
+        <path
+          d="M7 36a5 5 0 0 1 5-6h23l6 5h35a5 5 0 0 1 5 6l-3 17a8 8 0 0 1-8 7H18a8 8 0 0 1-8-7Z"
+          fill="currentColor"
+        />
+        <path
+          d="M44 57V42m-6 6 6-6 6 6"
+          stroke="white" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"
+        />
+      </g>
+    </svg>
+  );
+}
 
 export function UploadPage({ standard }: { standard: Standard }) {
   const input = useRef<HTMLInputElement>(null);
@@ -15,7 +62,8 @@ export function UploadPage({ standard }: { standard: Standard }) {
     };
   }, []);
   const [busy, setBusy] = useState(false);
-  const [dragging, setDragging] = useState(false);
+  const [draggedFiles, setDraggedFiles] = useState(0);
+  const drag = draggedFiles > 1 ? "multiple" : draggedFiles ? "ready" : undefined;
   const [error, setError] = useState("");
   const [inspection, setInspection] = useState<Inspection>();
   const [filename, setFilename] = useState("");
@@ -82,23 +130,18 @@ export function UploadPage({ standard }: { standard: Standard }) {
     }
   }
   if (busy && !inspection) return <Processing filename={filename} />;
+  const alert = error && !drag && (
+    <p role="alert" className="error">
+      {error}
+    </p>
+  );
   return (
     <div className="upload-page page-enter">
-      <h1>
-        {inspection ? "确认文档信息" : busy ? "正在读取文档" : "上传文档"}
-      </h1>
+      <h1>{inspection ? "确认文档信息" : "上传文档"}</h1>
       <p className="intro">
-        {inspection
-          ? inspection.filename
-          : busy
-            ? filename
-            : "自动识别材料，按至诚规范检查并修改"}
+        {inspection ? inspection.filename : "自动识别材料，按至诚规范检查并修改"}
       </p>
-      {error && (
-        <p role="alert" className="error">
-          {error}
-        </p>
-      )}
+      {inspection && alert}
       {inspection ? (
         <form className="identity-form" onSubmit={confirm}>
           {inspection.identity.warnings.length > 0 && (
@@ -183,45 +226,49 @@ export function UploadPage({ standard }: { standard: Standard }) {
             </Button>
           </div>
         </form>
-      ) : busy ? (
-        <div className="processing" role="status">
-          <span className="spinner" aria-hidden="true" />
-          正在解析文档信息…
-        </div>
       ) : (
-        <div
-          className={`dropzone ${dragging ? "dragging" : ""}`}
-          onDragOver={(e) => {
-            e.preventDefault();
-            setDragging(true);
-          }}
-          onDragLeave={() => setDragging(false)}
-          onDrop={(e) => {
-            e.preventDefault();
-            setDragging(false);
-            if (e.dataTransfer.files.length > 1) setError("请一次上传一份文档");
-            else void upload(e.dataTransfer.files[0]);
-          }}
-        >
-          <svg
-            width="36"
-            height="42"
-            viewBox="0 0 36 42"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            aria-hidden="true"
+        <>
+          <button
+            type="button"
+            className="dropzone"
+            data-drag={drag}
+            aria-labelledby="upload-action"
+            aria-describedby="upload-hint upload-limit"
+            onClick={() => input.current?.click()}
+            onDragOver={(e) => {
+              e.preventDefault();
+              const { types, items } = e.dataTransfer;
+              // File names stay protected until drop. Some browsers expose only the type.
+              const count = types.includes("Files")
+                ? Array.from(items).filter((item) => item.kind === "file").length || 1
+                : 0;
+              e.dataTransfer.dropEffect = count === 1 ? "copy" : "none";
+              setDraggedFiles(count);
+            }}
+            onDragLeave={() => setDraggedFiles(0)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setDraggedFiles(0);
+              if (e.dataTransfer.files.length > 1) setError(multipleFiles);
+              else void upload(e.dataTransfer.files[0]);
+            }}
           >
-            <path
-              d="M9 3h13l8 8v27H6V3h3M22 3v9h8M18 31V19m-6 6 6-6 6 6"
-              strokeLinejoin="round"
-              strokeLinecap="round"
-            />
-          </svg>
-          <p>将文档拖到这里</p>
-          <Button size="lg" onClick={() => input.current?.click()}>
-            选择文档
-          </Button>
+            <svg className="drop-outline" aria-hidden="true">
+              <rect width="100%" height="100%" rx="19" />
+            </svg>
+            <UploadFolder />
+            <span id="upload-hint">
+              {drag === "multiple"
+                ? multipleFiles
+                : drag === "ready"
+                  ? "松开即可上传"
+                  : "将文档拖到这里"}
+            </span>
+            <span className="button-link primary" id="upload-action">
+              选择文档
+            </span>
+            <small id="upload-limit">DOC / DOCX · 最大 40 MB</small>
+          </button>
           <input
             ref={input}
             type="file"
@@ -230,8 +277,8 @@ export function UploadPage({ standard }: { standard: Standard }) {
             hidden
             onChange={(e) => void upload(e.target.files?.[0])}
           />
-          <small>DOC / DOCX · 最大 40 MB</small>
-        </div>
+          {alert}
+        </>
       )}
       {!inspection && (
         <details className="upload-options">
@@ -240,6 +287,7 @@ export function UploadPage({ standard }: { standard: Standard }) {
             {selectedMaterial
               ? standard.material_types[selectedMaterial]
               : "自动识别"}
+            <Icon name="chevron" size={16} />
           </summary>
           <label>
             应用规范
