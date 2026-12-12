@@ -15,14 +15,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 22px 26px 18px;
+  padding: 15px 26px;
   border-bottom: 1px solid var(--line);
-}
-.settings-heading .muted {
-  font-size: 12px;
-}
-.settings-heading h2 {
-  margin-top: 3px;
 }
 .panel-close {
   border: 0;
@@ -34,28 +28,27 @@
   line-height: 1;
   color: var(--muted);
 }
-.panel-close:hover {
-  background: #eef2f7;
-  color: #253449;
-}
 .settings-dialog form {
   display: flex;
   flex-direction: column;
 }
 .settings-body {
-  padding: 22px 26px;
+  padding: 18px 26px;
 }
 .settings-body fieldset {
   border: 0;
   padding: 0;
-  margin: 0 0 24px;
+  margin: 0;
   min-inline-size: 0;
+}
+.settings-body fieldset + fieldset {
+  margin-top: 18px;
 }
 .settings-body legend {
   padding: 0;
   font-weight: 650;
   font-size: 15px;
-  margin-bottom: 12px;
+  margin-bottom: 6px;
 }
 .settings-toggle {
   display: flex;
@@ -64,7 +57,7 @@
   cursor: pointer;
   min-block-size: 30px;
 }
-.settings-toggle input {
+.settings-clear input {
   width: 16px;
   height: 16px;
   accent-color: var(--accent);
@@ -80,7 +73,7 @@
 .settings-field {
   display: grid;
   gap: 7px;
-  margin-top: 18px;
+  margin-top: 14px;
 }
 .settings-field > label {
   font-size: 13px;
@@ -120,6 +113,11 @@
   flex-shrink: 0;
   font-size: 12px;
 }
+.settings-secret button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: #b5ccef;
+}
 .settings-clear {
   font-size: 12px;
   color: var(--muted);
@@ -133,45 +131,29 @@
 .settings-actions {
   position: sticky;
   inset-block-end: 0;
-  display: flex;
-  justify-content: flex-end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
   gap: 12px;
-  padding: 16px 26px;
+  padding: 14px 26px;
   background: #fff;
   border-top: 1px solid var(--line);
 }
 .settings-notice {
+  display: flex;
+  align-items: center;
+  gap: 5px;
   color: #27734e;
-  margin-top: 12px;
+  margin-inline-end: auto;
+  overflow-wrap: anywhere;
   font-size: 13px;
 }
 .settings-loading {
   padding: 36px 26px;
 }
-.site-header nav button {
-  background: none;
-  border: 0;
-  color: var(--muted);
-  padding: 8px 12px;
-  min-height: 40px;
-  border-radius: 8px;
-  font-size: 14px;
-}
-.site-header nav button:hover {
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-@media (max-width: 420px) {
-  .site-header {
-    flex-wrap: wrap;
-    height: auto;
-    min-height: 78px;
-    gap: 5px;
-    padding-block: 10px;
-  }
-  .site-header nav {
-    margin-inline-start: auto;
-  }
+.settings-actions .ui-buttonc[data-size="md"] {
+  --h: 38px;
+  --px: 15px;
 }
 @media (max-width: 600px) {
   .settings-dialog {
@@ -183,13 +165,16 @@
     padding: 18px;
   }
   .settings-actions {
-    padding: 14px 18px;
+    padding: 12px 14px;
+    gap: 8px;
+  }
+  .settings-actions .ui-buttonc[data-size="md"] {
+    --px: 9px;
+  }
+  .settings-notice {
+    font-size: 12px;
   }
   .settings-field input:not([type="checkbox"]) {
     font-size: 16px;
-  }
-  .site-header nav button {
-    font-size: 12px;
-    padding: 8px;
   }
 }

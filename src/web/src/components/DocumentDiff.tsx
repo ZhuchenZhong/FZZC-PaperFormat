@@ -7,6 +7,7 @@ import {
   type PanelTab,
 } from "./IssuePanel";
 import { AnimatedDialog } from "./AnimatedDialog";
+import { Icon } from "./Icon";
 import { useContentFade } from "./useContentFade";
 import {
   FRAME_HTML,
@@ -440,6 +441,7 @@ export function DocumentDiff({
           <label className="diff-sync">
             <input
               type="checkbox"
+              role="switch"
               checked={synced}
               onChange={(e) => {
                 const value = e.target.checked;
@@ -489,7 +491,7 @@ export function DocumentDiff({
           disabled={!ready || index === 0}
           onClick={() => pick(entries[index - 1])}
         >
-          ←
+          <Icon name="arrow" size={16} />
         </button>
         <select
           aria-label="选择文档中的位置"
@@ -524,7 +526,7 @@ export function DocumentDiff({
           disabled={!ready || index >= entries.length - 1}
           onClick={() => pick(entries[index + 1])}
         >
-          →
+          <Icon name="arrow" size={16} />
         </button>
       </div>
       <div

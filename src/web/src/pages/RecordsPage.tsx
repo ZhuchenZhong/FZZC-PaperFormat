@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { message, request, stamp, ROOT } from "../client";
 import { Icon } from "../components/Icon";
+import { useContentFade } from "../components/useContentFade";
 import type { Standard, Student, Version } from "../types";
 
 export function RecordsPage({ standard }: { standard: Standard }) {
@@ -12,6 +13,8 @@ export function RecordsPage({ standard }: { standard: Standard }) {
   const [query, setQuery] = useState("");
   const [material, setMaterial] = useState("");
   const [attempt, setAttempt] = useState(0);
+  const grid = useRef<HTMLDivElement>(null);
+  useContentFade(grid, material);
   useEffect(() => {
     const controller = new AbortController();
     setError("");
@@ -177,7 +180,7 @@ export function RecordsPage({ standard }: { standard: Standard }) {
           <div />
         </div>
       ) : visible.length ? (
-        <div className="record-grid" key={selected}>
+        <div className="record-grid" ref={grid} key={selected}>
           {visible.map((items) => {
             const v = items[0],
               summary = v.summary;
