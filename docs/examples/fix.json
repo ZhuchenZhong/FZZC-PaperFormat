@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "command": "fix",
-  "rule_version": "zhicheng-2027.8",
+  "rule_version": "zhicheng-2027.14",
   "source": "C:/Examples/论文.docx",
-  "source_sha256": "cfd760715bfb1919aed7b12aab0b6a3667fafdeeab8bd239c8cce33e4471fc07",
+  "source_sha256": "96386cd4a56634614b44a49afe431add3ab60c6285bd2efac352715dadd088bd",
   "output": "C:/Examples/论文-修改.docx",
-  "output_sha256": "6cae5a783c2246065a66f945342c3942efec4b356846e8fc6947994fa0c69ade",
+  "output_sha256": "624e72bb832c12a58fcbf0327884bf759415bd5ebb494c6cf70ecd335c89b1dd",
   "result": {
-    "rule_version": "zhicheng-2027.8",
+    "rule_version": "zhicheng-2027.14",
     "paper_type": "software",
     "material_type": "thesis",
     "findings": [
@@ -499,7 +499,7 @@
         "category": "unavailable",
         "can_fix": false,
         "severity": "error",
-        "actual": "识别正文及结论 37 字",
+        "actual": "识别正文及结论 38 字",
         "expected": "8000 字以上",
         "advice": "核对正文识别范围与本专业的字数口径。未计封面、摘要、目录、参考文献、谢辞和附录。",
         "source": "附件17 · 三、毕业设计(论文)种类及要求",
@@ -508,7 +508,7 @@
           {
             "id": "p18",
             "location": "第1章 绪论 · 段落 18",
-            "text": "这是用于接口示例的合成正文。已有研究提供了相关方法[1]。"
+            "text": "用数组 Values 存储结果。取 Values[1] 作为输入，已有研究提供了相关方法[1]。"
           }
         ]
       },
@@ -518,7 +518,7 @@
         "label": "第 1 节纸张宽度",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "21.001 cm",
         "expected": "21 cm",
@@ -539,7 +539,7 @@
         "label": "第 1 节纸张高度",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "29.7 cm",
         "expected": "29.7 cm",
@@ -560,7 +560,7 @@
         "label": "第 1 节上边距",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "2.499 cm",
         "expected": "2.5 cm",
@@ -581,7 +581,7 @@
         "label": "第 1 节左边距",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "2.499 cm",
         "expected": "2.5 cm",
@@ -602,7 +602,7 @@
         "label": "第 1 节下边距",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "2 cm",
         "expected": "2 cm",
@@ -623,7 +623,7 @@
         "label": "第 1 节右边距",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "2 cm",
         "expected": "2 cm",
@@ -644,7 +644,7 @@
         "label": "第 1 节页眉距边界",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "1.499 cm",
         "expected": "1.5 cm",
@@ -665,7 +665,7 @@
         "label": "第 1 节页脚距边界",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "1.75 cm",
         "expected": "1.75 cm",
@@ -686,7 +686,7 @@
         "label": "第 2 节纸张宽度",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "21.001 cm",
         "expected": "21 cm",
@@ -707,7 +707,7 @@
         "label": "第 2 节纸张高度",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "29.7 cm",
         "expected": "29.7 cm",
@@ -728,7 +728,7 @@
         "label": "第 2 节上边距",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "2.499 cm",
         "expected": "2.5 cm",
@@ -749,7 +749,7 @@
         "label": "第 2 节左边距",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "2.499 cm",
         "expected": "2.5 cm",
@@ -770,7 +770,7 @@
         "label": "第 2 节下边距",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "2 cm",
         "expected": "2 cm",
@@ -791,7 +791,7 @@
         "label": "第 2 节右边距",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "2 cm",
         "expected": "2 cm",
@@ -812,7 +812,7 @@
         "label": "第 2 节页眉距边界",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "1.499 cm",
         "expected": "1.5 cm",
@@ -833,7 +833,7 @@
         "label": "第 2 节页脚距边界",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "1.75 cm",
         "expected": "1.75 cm",
@@ -854,7 +854,7 @@
         "label": "第 3 节纸张宽度",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "21.001 cm",
         "expected": "21 cm",
@@ -875,7 +875,7 @@
         "label": "第 3 节纸张高度",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "29.7 cm",
         "expected": "29.7 cm",
@@ -896,7 +896,7 @@
         "label": "第 3 节上边距",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "2.499 cm",
         "expected": "2.5 cm",
@@ -917,7 +917,7 @@
         "label": "第 3 节左边距",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "2.499 cm",
         "expected": "2.5 cm",
@@ -938,7 +938,7 @@
         "label": "第 3 节下边距",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "2 cm",
         "expected": "2 cm",
@@ -959,7 +959,7 @@
         "label": "第 3 节右边距",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "2 cm",
         "expected": "2 cm",
@@ -980,7 +980,7 @@
         "label": "第 3 节页眉距边界",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "1.499 cm",
         "expected": "1.5 cm",
@@ -1001,7 +1001,7 @@
         "label": "第 3 节页脚距边界",
         "status": "pass",
         "category": "automatic",
-        "can_fix": false,
+        "can_fix": true,
         "severity": "error",
         "actual": "1.75 cm",
         "expected": "1.75 cm",
@@ -1024,7 +1024,7 @@
         "category": "automatic",
         "can_fix": false,
         "severity": "error",
-        "actual": "检查 1 段；不符合 0 段，待确认 0 段",
+        "actual": "检查 2 段；不符合 0 段，待确认 0 段",
         "expected": "小四宋体",
         "advice": "核对所列段落及样式；主题字体、复杂域或未解析的样式需确认。",
         "source": "附件17 · 六、正文",
@@ -1039,7 +1039,7 @@
         "category": "automatic",
         "can_fix": false,
         "severity": "error",
-        "actual": "检查 1 段；不符合 0 段，待确认 0 段",
+        "actual": "检查 2 段；不符合 0 段，待确认 0 段",
         "expected": "小四（12 pt）",
         "advice": "核对所列段落及样式；主题字体、复杂域或未解析的样式需确认。",
         "source": "附件17 · 六、正文",
@@ -1054,7 +1054,7 @@
         "category": "automatic",
         "can_fix": false,
         "severity": "error",
-        "actual": "检查 1 段；不符合 0 段，待确认 0 段",
+        "actual": "检查 2 段；不符合 0 段，待确认 0 段",
         "expected": "固定值 20 磅",
         "advice": "核对所列段落及样式；主题字体、复杂域或未解析的样式需确认。",
         "source": "附件17 · 六、正文",
@@ -1069,7 +1069,7 @@
         "category": "automatic",
         "can_fix": false,
         "severity": "error",
-        "actual": "检查 1 段；不符合 0 段，待确认 0 段",
+        "actual": "检查 2 段；不符合 0 段，待确认 0 段",
         "expected": "首行缩进 2 字符",
         "advice": "核对所列段落及样式；主题字体、复杂域或未解析的样式需确认。",
         "source": "附件17 · 六、正文",
@@ -1362,6 +1362,21 @@
         "locations": []
       },
       {
+        "key": "heading.sequence",
+        "rule_id": "heading.sequence",
+        "label": "章节编号连续性",
+        "status": "pass",
+        "category": "automatic",
+        "can_fix": false,
+        "severity": "error",
+        "actual": "重复、跳号或上级缺失 0 处",
+        "expected": "同级编号从 1 开始，连续且不重复",
+        "advice": "核对正文编号及父级标题。",
+        "source": "附件17 · 五、标题层次",
+        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
+        "locations": []
+      },
+      {
         "key": "heading.length",
         "rule_id": "heading.length",
         "label": "标题长度",
@@ -1506,7 +1521,7 @@
         ]
       },
       {
-        "key": "references.superscript:p18:25",
+        "key": "references.superscript:p18:44",
         "rule_id": "references.superscript",
         "label": "引用编号上下标",
         "status": "pass",
@@ -1522,7 +1537,7 @@
           {
             "id": "p18",
             "location": "第1章 绪论 · 段落 18",
-            "text": "这是用于接口示例的合成正文。已有研究提供了相关方法[1]。"
+            "text": "用数组 Values 存储结果。取 Values[1] 作为输入，已有研究提供了相关方法[1]。"
           }
         ]
       },
@@ -1563,27 +1578,6 @@
         ]
       },
       {
-        "key": "layout.header:1:even",
-        "rule_id": "layout.header",
-        "label": "第1节页眉（偶数页）",
-        "status": "pass",
-        "category": "automatic",
-        "can_fix": true,
-        "severity": "error",
-        "actual": "空白",
-        "expected": "不显示页眉页码",
-        "advice": "已具备自动修复条件。",
-        "source": "附件17 · 五、书写规范；六、排版要求",
-        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
-        "locations": [
-          {
-            "id": "p1",
-            "location": "封面与声明 · 段落 1",
-            "text": "本科毕业论文"
-          }
-        ]
-      },
-      {
         "key": "layout.footer:1:default",
         "rule_id": "layout.footer",
         "label": "第1节页脚（奇数页）",
@@ -1605,72 +1599,9 @@
         ]
       },
       {
-        "key": "layout.footer:1:even",
-        "rule_id": "layout.footer",
-        "label": "第1节页脚（偶数页）",
-        "status": "pass",
-        "category": "automatic",
-        "can_fix": true,
-        "severity": "error",
-        "actual": "空白",
-        "expected": "不显示页眉页码",
-        "advice": "已具备自动修复条件。",
-        "source": "附件17 · 五、书写规范；六、排版要求",
-        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
-        "locations": [
-          {
-            "id": "p1",
-            "location": "封面与声明 · 段落 1",
-            "text": "本科毕业论文"
-          }
-        ]
-      },
-      {
-        "key": "layout.page_format:2",
-        "rule_id": "layout.page_format",
-        "label": "页码格式与连续性",
-        "status": "pass",
-        "category": "automatic",
-        "can_fix": true,
-        "severity": "error",
-        "actual": "upperRoman",
-        "expected": "大写罗马数字，从1开始",
-        "advice": "已具备自动修复条件。",
-        "source": "附件17 · 五、书写规范；六、排版要求",
-        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
-        "locations": [
-          {
-            "id": "p9",
-            "location": "摘要 · 段落 9",
-            "text": "摘要"
-          }
-        ]
-      },
-      {
         "key": "layout.header:2:default",
         "rule_id": "layout.header",
         "label": "第2节页眉（奇数页）",
-        "status": "pass",
-        "category": "automatic",
-        "can_fix": true,
-        "severity": "error",
-        "actual": "空白",
-        "expected": "不显示页眉页码",
-        "advice": "已具备自动修复条件。",
-        "source": "附件17 · 五、书写规范；六、排版要求",
-        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
-        "locations": [
-          {
-            "id": "p9",
-            "location": "摘要 · 段落 9",
-            "text": "摘要"
-          }
-        ]
-      },
-      {
-        "key": "layout.header:2:even",
-        "rule_id": "layout.header",
-        "label": "第2节页眉（偶数页）",
         "status": "pass",
         "category": "automatic",
         "can_fix": true,
@@ -1697,7 +1628,7 @@
         "can_fix": true,
         "severity": "error",
         "actual": "1",
-        "expected": "底端居中 PAGE 页码域",
+        "expected": "底端居中 PAGE 页码域，大写罗马数字",
         "advice": "已具备自动修复条件。",
         "source": "附件17 · 五、书写规范；六、排版要求",
         "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
@@ -1710,44 +1641,23 @@
         ]
       },
       {
-        "key": "layout.footer:2:even",
-        "rule_id": "layout.footer",
-        "label": "第2节页脚（偶数页）",
-        "status": "pass",
-        "category": "automatic",
-        "can_fix": true,
-        "severity": "error",
-        "actual": "1",
-        "expected": "底端居中 PAGE 页码域",
-        "advice": "已具备自动修复条件。",
-        "source": "附件17 · 五、书写规范；六、排版要求",
-        "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
-        "locations": [
-          {
-            "id": "p9",
-            "location": "摘要 · 段落 9",
-            "text": "摘要"
-          }
-        ]
-      },
-      {
-        "key": "layout.page_format:3",
+        "key": "layout.page_format:2",
         "rule_id": "layout.page_format",
         "label": "页码格式与连续性",
         "status": "pass",
         "category": "automatic",
-        "can_fix": true,
+        "can_fix": false,
         "severity": "error",
-        "actual": "decimal",
-        "expected": "阿拉伯数字，从1开始",
-        "advice": "已具备自动修复条件。",
+        "actual": "upperRoman",
+        "expected": "大写罗马数字，从1开始",
+        "advice": "按定位信息补充或调整对应内容。",
         "source": "附件17 · 五、书写规范；六、排版要求",
         "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
         "locations": [
           {
-            "id": "p17",
-            "location": "第1章 绪论 · 段落 17",
-            "text": "第1章 绪论"
+            "id": "p9",
+            "location": "摘要 · 段落 9",
+            "text": "摘要"
           }
         ]
       },
@@ -1778,11 +1688,11 @@
         "label": "第3节页眉（偶数页）",
         "status": "pass",
         "category": "automatic",
-        "can_fix": true,
+        "can_fix": false,
         "severity": "error",
         "actual": "福州大学至诚学院本科生毕业设计(论文)",
         "expected": "福州大学至诚学院本科生毕业设计(论文)",
-        "advice": "已具备自动修复条件。",
+        "advice": "按定位信息补充或调整对应内容。",
         "source": "附件17 · 五、书写规范；六、排版要求",
         "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
         "locations": [
@@ -1802,7 +1712,7 @@
         "can_fix": true,
         "severity": "error",
         "actual": "1",
-        "expected": "底端居中 PAGE 页码域",
+        "expected": "底端居中 PAGE 页码域，阿拉伯数字",
         "advice": "已具备自动修复条件。",
         "source": "附件17 · 五、书写规范；六、排版要求",
         "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
@@ -1815,16 +1725,16 @@
         ]
       },
       {
-        "key": "layout.footer:3:even",
-        "rule_id": "layout.footer",
-        "label": "第3节页脚（偶数页）",
+        "key": "layout.page_format:3",
+        "rule_id": "layout.page_format",
+        "label": "页码格式与连续性",
         "status": "pass",
         "category": "automatic",
-        "can_fix": true,
+        "can_fix": false,
         "severity": "error",
-        "actual": "1",
-        "expected": "底端居中 PAGE 页码域",
-        "advice": "已具备自动修复条件。",
+        "actual": "decimal",
+        "expected": "阿拉伯数字，从1开始",
+        "advice": "按定位信息补充或调整对应内容。",
         "source": "附件17 · 五、书写规范；六、排版要求",
         "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
         "locations": [
@@ -1860,16 +1770,32 @@
         "key": "toc.headings",
         "rule_id": "toc.headings",
         "label": "目录标题与正文对应",
-        "status": "pass",
+        "status": "issue",
         "category": "automatic",
         "can_fix": false,
         "severity": "error",
-        "actual": "匹配 1/1 条",
-        "expected": "目录标题与正文逐项对应",
+        "actual": "按顺序匹配 1 条，目录 1 条，正文应列 4 条",
+        "expected": "逐项核对目录层级、编号、标题和顺序",
         "advice": "按定位信息补充或调整对应内容。",
         "source": "附件17 · 五、书写规范；六、排版要求",
         "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
-        "locations": []
+        "locations": [
+          {
+            "id": "p19",
+            "location": "第2章 结论 · 段落 19",
+            "text": "第2章 结论"
+          },
+          {
+            "id": "p21",
+            "location": "参考文献 · 段落 21",
+            "text": "参考文献"
+          },
+          {
+            "id": "p23",
+            "location": "谢辞 · 段落 23",
+            "text": "谢辞"
+          }
+        ]
       },
       {
         "key": "layout.rendered",
@@ -1879,9 +1805,9 @@
         "category": "unavailable",
         "can_fix": false,
         "severity": "error",
-        "actual": "本次未启用排版组件",
+        "actual": "尚未运行排版核验",
         "expected": "排版后核对目录页码、另页起章、跨页表格",
-        "advice": "配置可用的排版组件后重新检测。",
+        "advice": "按定位信息补充或调整对应内容。",
         "source": "附件17 · 五、书写规范；六、排版要求",
         "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
         "locations": []
@@ -1894,9 +1820,9 @@
         "category": "automatic",
         "can_fix": false,
         "severity": "error",
-        "actual": "识别 1 篇；无法确定编号的段落 0 个",
+        "actual": "识别 1 篇，空条目 0 条，编号待核对 0 条",
         "expected": "至少 10 篇",
-        "advice": "核对文末条目；当前支持显式的 [1] 编号，自动编号或复杂排版需确认。",
+        "advice": "补齐文末条目并核对编号。空条目与重复编号不增加篇数。",
         "source": "附件9 · 参考文献；附件17 · 三、种类及要求",
         "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
         "locations": [
@@ -1917,7 +1843,7 @@
         "severity": "error",
         "actual": "未引用条目：无；无对应文献：无；首次引用顺序：[1]",
         "expected": "按首次引用顺序连续编号，每篇均有正文引用",
-        "advice": "对照正文与文末编号，检查漏引、重复和顺序；上标样式仍需复核。",
+        "advice": "对照正文与文末编号，核对漏引、重复和顺序。",
         "source": "附件17 · 五、参考文献；附件9 · 参考文献",
         "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
         "locations": [
@@ -2077,167 +2003,298 @@
       }
     ],
     "counts": {
-      "pass": 92,
-      "issue": 7,
+      "pass": 87,
+      "issue": 8,
       "pending": 13
     },
     "category_counts": {
       "manual": 9,
-      "automatic": 7,
+      "automatic": 8,
       "unavailable": 4
     },
-    "parser_version": "ooxml-2",
+    "parser_version": "ooxml-8",
     "blocks": [
       {
         "id": "p1",
         "text": "本科毕业论文",
         "location": "封面与声明 · 段落 1",
-        "kind": ""
+        "kind": "",
+        "area": "front",
+        "level": 0,
+        "role": "text",
+        "word_count": 6
       },
       {
         "id": "p2",
         "text": "题目：论文格式检查示例",
         "location": "封面与声明 · 段落 2",
-        "kind": ""
+        "kind": "",
+        "area": "front",
+        "level": 0,
+        "role": "text",
+        "word_count": 10
       },
       {
         "id": "p3",
         "text": "姓名：示例同学",
         "location": "封面与声明 · 段落 3",
-        "kind": ""
+        "kind": "",
+        "area": "front",
+        "level": 0,
+        "role": "text",
+        "word_count": 6
       },
       {
         "id": "p4",
         "text": "学号：00000000",
         "location": "封面与声明 · 段落 4",
-        "kind": ""
+        "kind": "",
+        "area": "front",
+        "level": 0,
+        "role": "text",
+        "word_count": 2
       },
       {
         "id": "p5",
         "text": "专业：软件工程",
         "location": "封面与声明 · 段落 5",
-        "kind": ""
+        "kind": "",
+        "area": "front",
+        "level": 0,
+        "role": "text",
+        "word_count": 6
       },
       {
         "id": "p6",
         "text": "系别：计算机工程系",
         "location": "封面与声明 · 段落 6",
-        "kind": ""
+        "kind": "",
+        "area": "front",
+        "level": 0,
+        "role": "text",
+        "word_count": 8
       },
       {
         "id": "p7",
         "text": "指导教师：示例教师",
         "location": "封面与声明 · 段落 7",
-        "kind": ""
+        "kind": "",
+        "area": "front",
+        "level": 0,
+        "role": "text",
+        "word_count": 8
       },
       {
         "id": "p8",
         "text": "2026年12月10日",
         "location": "封面与声明 · 段落 8",
-        "kind": ""
+        "kind": "",
+        "area": "front",
+        "level": 0,
+        "role": "text",
+        "word_count": 3
       },
       {
         "id": "p9",
         "text": "摘要",
         "location": "摘要 · 段落 9",
-        "kind": "abstract_zh"
+        "kind": "abstract_zh",
+        "area": "abstract_zh",
+        "level": 1,
+        "role": "abstract_zh",
+        "word_count": 0
       },
       {
         "id": "p10",
         "text": "本示例展示论文检查与修复的JSON输出。",
         "location": "摘要 · 段落 10",
-        "kind": ""
+        "kind": "",
+        "area": "abstract_zh",
+        "level": 0,
+        "parent_id": "p9",
+        "role": "text",
+        "word_count": 16
       },
       {
         "id": "p11",
         "text": "关键词：格式，文档，示例",
         "location": "摘要 · 段落 11",
-        "kind": ""
+        "kind": "",
+        "area": "abstract_zh",
+        "level": 0,
+        "parent_id": "p9",
+        "role": "keywords",
+        "word_count": 0
       },
       {
         "id": "p12",
         "text": "Abstract",
         "location": "Abstract · 段落 12",
-        "kind": "abstract_en"
+        "kind": "abstract_en",
+        "area": "abstract_en",
+        "level": 1,
+        "role": "abstract_en",
+        "word_count": 0
       },
       {
         "id": "p13",
         "text": "This sample demonstrates document checking and correction.",
         "location": "Abstract · 段落 13",
-        "kind": ""
+        "kind": "",
+        "area": "abstract_en",
+        "level": 0,
+        "parent_id": "p12",
+        "role": "text",
+        "word_count": 7
       },
       {
         "id": "p14",
         "text": "Key words: format, document, example",
         "location": "Abstract · 段落 14",
-        "kind": ""
+        "kind": "",
+        "area": "abstract_en",
+        "level": 0,
+        "parent_id": "p12",
+        "role": "keywords",
+        "word_count": 0
       },
       {
         "id": "p15",
         "text": "目    录",
         "location": "目    录 · 段落 15",
-        "kind": "toc"
+        "kind": "toc",
+        "area": "toc",
+        "level": 1,
+        "role": "toc",
+        "word_count": 0
       },
       {
         "id": "p16",
         "text": "第1章 绪论\t1",
         "location": "目    录 · 段落 16",
-        "kind": ""
+        "kind": "",
+        "area": "toc",
+        "level": 0,
+        "parent_id": "p15",
+        "role": "text",
+        "word_count": 4
       },
       {
         "id": "p17",
         "text": "第1章 绪论",
         "location": "第1章 绪论 · 段落 17",
-        "kind": "chapter"
+        "kind": "chapter",
+        "area": "chapter",
+        "level": 1,
+        "role": "chapter",
+        "word_count": 0,
+        "heading_path": [
+          1
+        ],
+        "outline_evidence": [
+          "toc",
+          "number",
+          "chapter",
+          "layout"
+        ]
       },
       {
         "id": "p18",
-        "text": "这是用于接口示例的合成正文。已有研究提供了相关方法[1]。",
+        "text": "用数组 Values 存储结果。取 Values[1] 作为输入，已有研究提供了相关方法[1]。",
         "location": "第1章 绪论 · 段落 18",
-        "kind": ""
+        "kind": "",
+        "area": "chapter",
+        "level": 0,
+        "parent_id": "p17",
+        "role": "text",
+        "word_count": 25,
+        "marks": [
+          {
+            "start": 24,
+            "end": 27,
+            "kind": "index",
+            "basis": "symbol",
+            "source_id": "p18"
+          },
+          {
+            "start": 44,
+            "end": 47,
+            "kind": "citation",
+            "basis": "numeric",
+            "numbers": [
+              1
+            ],
+            "vertical": "superscript"
+          }
+        ]
       },
       {
         "id": "p19",
         "text": "第2章 结论",
         "location": "第2章 结论 · 段落 19",
-        "kind": "conclusion"
+        "kind": "conclusion",
+        "area": "conclusion",
+        "level": 1,
+        "role": "conclusion",
+        "word_count": 0
       },
       {
         "id": "p20",
         "text": "本示例用于说明命令返回结构。",
         "location": "第2章 结论 · 段落 20",
-        "kind": ""
+        "kind": "",
+        "area": "conclusion",
+        "level": 0,
+        "parent_id": "p19",
+        "role": "text",
+        "word_count": 13
       },
       {
         "id": "p21",
         "text": "参考文献",
         "location": "参考文献 · 段落 21",
-        "kind": "references"
+        "kind": "references",
+        "area": "references",
+        "level": 1,
+        "role": "references",
+        "word_count": 0
       },
       {
         "id": "p22",
         "text": "[1] 示例作者. 文档处理示例[J]. 示例期刊，2026，1(1)：1-5.",
         "location": "参考文献 · 段落 22",
-        "kind": ""
+        "kind": "",
+        "area": "references",
+        "level": 0,
+        "parent_id": "p21",
+        "role": "text",
+        "word_count": 15,
+        "reference_number": 1,
+        "reference_placeholder": false
       },
       {
         "id": "p23",
         "text": "谢辞",
         "location": "谢辞 · 段落 23",
-        "kind": "thanks"
+        "kind": "thanks",
+        "area": "thanks",
+        "level": 1,
+        "role": "thanks",
+        "word_count": 0
       },
       {
         "id": "p24",
         "text": "感谢参与接口示例验证的同学。",
         "location": "谢辞 · 段落 24",
-        "kind": ""
+        "kind": "",
+        "area": "thanks",
+        "level": 0,
+        "parent_id": "p23",
+        "role": "text",
+        "word_count": 13
       }
     ],
     "coverage": "毕业论文：结构、字数、段落格式、页眉页码、图表公式、注释及参考文献；分页由本机排版组件核验。",
-    "layout": {
-      "available": false,
-      "reason": "本次未启用排版组件"
-    },
     "fixes": [
       {
         "key": "page.page_width:1",
@@ -2727,6 +2784,15 @@
         "source": "附件17 · 六、论文的排版及打印要求"
       },
       {
+        "key": "format.p18.latin",
+        "label": "正文 · 英文字体",
+        "location": "第1章 绪论 · 段落 18",
+        "anchor": "p18",
+        "before": "Cambria",
+        "after": "Times New Roman",
+        "source": "附件17 · 六、论文的排版及打印要求"
+      },
+      {
         "key": "format.p18.size",
         "label": "正文 · 字号",
         "location": "第1章 绪论 · 段落 18",
@@ -3060,11 +3126,11 @@
         "source": "附件17 · 五、书写规范；六、排版要求"
       },
       {
-        "key": "references.superscript:p18:25",
+        "key": "references.superscript:p18:44",
         "label": "引用编号上下标",
         "location": "第1章 绪论 · 段落 18",
         "anchor": "p18",
-        "before": "这是用于接口示例的合成正文。已有研究提供了相关方法[1]。",
+        "before": "用数组 Values 存储结果。取 Values[1] 作为输入，已有研究提供了相关方法[1]。",
         "after": "引用编号上标",
         "source": "附件17 · 五、书写规范；六、排版要求"
       },
@@ -3078,39 +3144,21 @@
         "source": "附件17 · 五、书写规范；六、排版要求"
       },
       {
+        "key": "layout.footer:2:default",
+        "label": "第2节页脚（奇数页）",
+        "location": "摘要 · 段落 9",
+        "anchor": "p9",
+        "before": "空白",
+        "after": "底端居中 PAGE 页码域，大写罗马数字",
+        "source": "附件17 · 五、书写规范；六、排版要求"
+      },
+      {
         "key": "layout.page_format:2",
         "label": "页码格式与连续性",
         "location": "摘要 · 段落 9",
         "anchor": "p9",
         "before": "decimal",
         "after": "大写罗马数字，从1开始",
-        "source": "附件17 · 五、书写规范；六、排版要求"
-      },
-      {
-        "key": "layout.footer:2:default",
-        "label": "第2节页脚（奇数页）",
-        "location": "摘要 · 段落 9",
-        "anchor": "p9",
-        "before": "空白",
-        "after": "底端居中 PAGE 页码域",
-        "source": "附件17 · 五、书写规范；六、排版要求"
-      },
-      {
-        "key": "layout.footer:2:even",
-        "label": "第2节页脚（偶数页）",
-        "location": "摘要 · 段落 9",
-        "anchor": "p9",
-        "before": "空白",
-        "after": "底端居中 PAGE 页码域",
-        "source": "附件17 · 五、书写规范；六、排版要求"
-      },
-      {
-        "key": "layout.page_format:3",
-        "label": "页码格式与连续性",
-        "location": "第1章 绪论 · 段落 17",
-        "anchor": "p17",
-        "before": "decimal",
-        "after": "阿拉伯数字，从1开始",
         "source": "附件17 · 五、书写规范；六、排版要求"
       },
       {
@@ -3123,36 +3171,18 @@
         "source": "附件17 · 五、书写规范；六、排版要求"
       },
       {
-        "key": "layout.header:3:even",
-        "label": "第3节页眉（偶数页）",
+        "key": "layout.page_format:3",
+        "label": "页码格式与连续性",
         "location": "第1章 绪论 · 段落 17",
         "anchor": "p17",
-        "before": "空白",
-        "after": "福州大学至诚学院本科生毕业设计(论文)",
-        "source": "附件17 · 五、书写规范；六、排版要求"
-      },
-      {
-        "key": "layout.footer:3:default",
-        "label": "第3节页脚（奇数页）",
-        "location": "第1章 绪论 · 段落 17",
-        "anchor": "p17",
-        "before": "空白",
-        "after": "底端居中 PAGE 页码域",
-        "source": "附件17 · 五、书写规范；六、排版要求"
-      },
-      {
-        "key": "layout.footer:3:even",
-        "label": "第3节页脚（偶数页）",
-        "location": "第1章 绪论 · 段落 17",
-        "anchor": "p17",
-        "before": "空白",
-        "after": "底端居中 PAGE 页码域",
+        "before": "decimal",
+        "after": "阿拉伯数字，从1开始",
         "source": "附件17 · 五、书写规范；六、排版要求"
       }
     ],
     "original_counts": {
       "pass": 29,
-      "issue": 40,
+      "issue": 41,
       "pending": 14
     },
     "correction_skipped": false

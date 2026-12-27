@@ -212,8 +212,9 @@ def process(
             values["name"],
             values["title"],
             inspected["paper_type"],
-            bool(material_type),
+            False,
             inspected["material_type"],
+            material_selected=bool(material_type),
         )
         background.add_task(service.run_check, version_id)
         return {**inspected, "version": service.get_version(version_id)}
@@ -272,27 +273,17 @@ def recheck(
     material = material_type or item["material_type"]
     if material not in MATERIAL_TYPES:
         raise HTTPException(400, "请选择材料类型")
-    selected = paper_type or (
-        item["paper_type"] if item["paper_type"] in PAPER_TYPES else "unclassified"
-    )
-    if material == "thesis" and selected not in PAPER_TYPES:
+    if material == "thesis" and paper_type and paper_type not in PAPER_TYPES:
         raise HTTPException(400, "请选择论文类型")
-    # Re-check is a new version, preserving the original record and report.
-    from starlette.datastructures import UploadFile as StoredUpload
-
-    with service.original_path(version_id, student_id).open("rb") as handle:
-        inspected = service.inspect_upload(
-            StoredUpload(file=handle, filename=item["filename"])
-        )
-    new_id = service.create_version(
-        inspected["upload_id"],
-        item["student_no"],
-        item["name"],
-        item["title"],
-        selected,
-        True,
-        material,
-    )
+    path = service.original_path(version_id, student_id)
+    if not path or not path.is_file():
+        raise HTTPException(404, "原稿文件缺失")
+    try:
+        new_id = service.recheck_submission(item, path, material_type, paper_type)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    if isinstance(new_id, dict):
+        return new_id
     background.add_task(service.run_check, new_id)
     return service.get_version(new_id)
 
@@ -314,7 +305,7 @@ def original(student_id: str, version_id: str):
         raise HTTPException(404, "原稿文件缺失")
     return FileResponse(
         path,
-        filename=item["filename"],
+        filename=service.original_name(item["filename"], path.suffix.lower()),
         media_type="application/msword"
         if path.suffix.lower() == ".doc"
         else "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -349,7 +340,8 @@ def preview(
     if not path or not path.is_file():
         raise HTTPException(404, "这份文档无法预览，请重新检测")
     try:
-        payload = preview_document(path)
+        layout = (item.get("result") or {}).get("layout") or {}
+        payload = preview_document(path, paragraph_map=layout.get("paragraph_map") if variant == "original" else None)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
     return Response(

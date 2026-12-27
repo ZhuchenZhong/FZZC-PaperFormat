@@ -116,7 +116,7 @@ PROGRAM fix FILE --output NEW.docx
 
 成功完成处理后，按 `--fail-on` 策略返回 `0`、`1` 或 `4`，三种情况均已生成修改稿。输出文件须使用新路径，不能覆盖原稿或已有文件。
 
-文档存在未接受的修订时，`result.correction_skipped=true`，自动格式修复跳过；先在 Word 中处理修订，再重新运行。完整输出见[修复示例](examples/fix.json)。
+发现未处理的文字、格式、移动或分节修订时，`result.correction_skipped=true`，`result.fixes` 为空。程序保留修订并跳过自动修改。请先在 Word 中处理修订，再重新运行。完整输出见[修复示例](examples/fix.json)。
 
 ## 参数参考
 
@@ -139,8 +139,8 @@ PROGRAM fix FILE --output NEW.docx
 | --- | --- | --- |
 | `--material TYPE` | 自动识别 | [材料类型 ID](coverage.md#materials)，如 `thesis`、`proposal`、`task_book`；也可查询 `capabilities.materials` |
 | `--paper-type TYPE` | 根据专业识别 | 论文类别 ID，见下表；无法识别时为 `unclassified` |
-| `--title TEXT` | 识别题目，其次为文件名 | 报告使用的题名，不改写正文题目 |
-| `--render` | 关闭 | 调用 Windows Microsoft Word 检查实际分页并更新自动目录 |
+| `--title TEXT` | 识别到的题目 | 指定检查题目长度所用的文字。题目缺失或有歧义时，`title.length` 返回 `pending` |
+| `--render` | 关闭 | 使用 Windows 版 Word 实际分页。仅 `fix` 可更新自动目录 |
 | `--fail-on MODE` | `issue` | 根据结果设置退出码，见[退出码](#exit-codes) |
 
 以上选项仅适用于 `check`、`fix`。
@@ -156,7 +156,13 @@ PROGRAM fix FILE --output NEW.docx
 | `foreign` | 外语专业 |
 | `music` | 音乐专业 |
 
-`--render` 仅对 `thesis` 生效。`check` 在工作副本上排版，原稿目录过期时报告 `toc.stale`；`fix` 将通过内容校验的目录更新保存到修改稿。Word 不可用或排版未完成时，原因写入 `result.layout.reason`，相应检查归入 `unavailable`。
+`--render` 仅对 `thesis` 生效。Word 核对封面、摘要、章节起始页、目录页码和跨页表格，分别测量公式中心与编号右端。疑似空白页见 `result.layout.empty_pages`。
+
+- `check --render` 核对原稿的目录和实际页码。编号、标题、跳转目标和页码分别报告。自动目录过期时返回 `toc.stale`。
+- `fix --render` 先修复格式，再更新可定位的自动目录。`result.layout.published` 表示是否写入了目录更新。
+- 单格内表误用整张外表的列宽时，Word 对照两次排版。边线收回纸面且文字位置和分页保持不变时，`check` 给出修复建议，`fix` 恢复列宽。结果见 `result.layout.table_widths`。
+
+静态目录只核对可匹配的页码。排版未完成时，原因写入 `result.layout.reason`，相应检查归入 `unavailable`。详见[段落层级与引文定位](interface.md#block-evidence)和[排版结果](interface.md#resultlayout)。
 
 ## 标准输出与退出码
 

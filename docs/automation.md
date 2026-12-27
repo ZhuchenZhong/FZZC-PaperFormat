@@ -4,15 +4,15 @@
 
 ## 调用顺序
 
-1. `capabilities`：确认接口版本、材料类型与平台能力。
-2. `schema`：取得本版本的 JSON Schema。
-3. `inspect`：识别材料、论文类别和身份字段。
-4. `check`：取得原稿问题；需要修改稿时调用 `fix` 并指定新文件。
+1. 用 `capabilities` 确认接口版本、材料类型与平台能力。
+2. 用 `schema` 取得本版本的 JSON Schema。
+3. 用 `inspect` 识别材料、论文类别和身份字段。
+4. 用 `check` 检查原稿。需要修改稿时调用 `fix` 并指定新文件。
 5. 读取修改后报告，将剩余问题、人工项和未完成检查分别交给后续流程。
 
 ## Python 调用示例
 
-以下示例完成识别、检查、修复和结果分类。修改可执行文件与文档路径后运行；`output` 须使用新文件名。
+以下示例完成识别、检查、修复和结果分类。运行前修改程序与文档路径，为 `output` 指定新文件名。
 
 ```sh
 uv venv --python 3.11
@@ -36,7 +36,7 @@ def invoke(arguments):
         [str(executable), *arguments],
         capture_output=True,
         encoding="utf-8",
-        timeout=180,
+        timeout=None if "--render" in arguments else 180,
         check=False,
     )
     return completed.returncode, json.loads(completed.stdout)
@@ -95,7 +95,70 @@ print(json.dumps({
 
 macOS 将 `executable` 改为 `.app/Contents/MacOS/FZZC-PaperFormat`。已知论文类别时，在 `check` 和 `fix` 中传入 `--paper-type`；使用 Windows Word 实际排版时增加 `--render`。
 
-`check=False` 使退出码 `1`、`4` 的正常报告仍可解析。`timeout=180` 是调用方的等待时间，可按文档大小调整；超时由 `subprocess.TimeoutExpired` 报告。CLI 没有 `--timeout` 参数。
+`check=False` 使退出码 `1`、`4` 的正常报告仍可解析。示例为结构检查预留 180 秒，调用方超时会抛出 `subprocess.TimeoutExpired`。Word 有时需要多次分页，示例让带 `--render` 的调用等待程序返回。CLI 没有 `--timeout` 参数。
+
+## 定位引文与下标
+
+以下代码读取上例的原稿报告，按位置提取标记，并用 `source_id` 找到相关段落。字段定义见[段落层级与引文定位](interface.md#block-evidence)。
+
+```python
+blocks = {b["id"]: b for b in before["result"]["blocks"]}
+for block in blocks.values():
+    for mark in block.get("marks", []):
+        value = block["text"][mark["start"]:mark["end"]]
+        source_block = blocks.get(mark.get("source_id"))
+        print(block["id"], value, mark["kind"], mark["basis"],
+              source_block["location"] if source_block else "")
+
+for item in before["result"]["findings"]:
+    if item["rule_id"] == "fields.missing_bookmark":
+        print(item["key"], item["actual"], item["locations"])
+```
+
+`kind=uncertain` 时保留原标记。对同一段中的其余标记逐项处理，漏引、无效编号和文末空条目见 `findings`。标题的 `outline_review` 提供层级冲突或待核对的原因。
+
+## 核对目录和页码
+
+原稿和修改稿的段落 ID 可能不同。分别读取两份报告中的 `blocks`，按 `toc_link.status` 定位错误链接。`toc.page_fields` 标出页码域前的多余数字。给 `check` 和 `fix` 都加上 `--render` 后，可用 `toc.page_numbers` 核对实排页码。
+
+```python
+for report in (before, corrected):
+    result = report["result"]
+    for block in result["blocks"]:
+        link = block.get("toc_link")
+        if link and link["status"] != "matched":
+            print(report["command"], block["id"], link["status"],
+                  link.get("target_id"), link.get("expected_id"))
+            if link.get("before_page_break"):
+                print("书签位于标题前的分页符上方")
+    layout = result.get("layout")
+    if not layout:
+        continue
+    if not layout["available"]:
+        print(layout["reason"])
+    elif layout.get("published"):
+        print("已更新目录")
+        if "toc_page_updates" in layout:
+            print("新增或改动的页码数", layout["toc_page_updates"])
+        for paragraph, level in layout.get("toc_outline_updates", {}).items():
+            print("补全大纲", paragraph, level)
+    elif layout.get("toc_preserved_reason"):
+        print(layout["toc_preserved_reason"])
+```
+
+## 核对内表宽度
+
+当单格内表的表宽和列宽都等于整张外表的宽度，而内外单元格指定的宽度一致时，程序用 Word 试排。确认边线越出纸面、恢复列宽后边线收回，且文字位置、分页均未改变，才记录 `table_widths`。同一份文档中的目录和表格分别核对。
+
+```python
+for report in (before, corrected):
+    layout = report["result"].get("layout") or {}
+    for pid, widths in layout.get("table_widths", {}).items():
+        old_cm = widths["before_twips"] * 2.54 / 1440
+        new_cm = widths["after_twips"] * 2.54 / 1440
+        action = "已恢复" if widths["applied"] else "可恢复"
+        print(pid, action, f"{old_cm:.2f} cm → {new_cm:.2f} cm")
+```
 
 ## 批量检查
 
