@@ -6,7 +6,8 @@ import { ChangeTable } from "../components/ChangeTable";
 import { DocumentDiff, type DiffLocation } from "../components/DocumentDiff";
 import { ReviewPanel } from "../components/ReviewPanel";
 import { go, message, request, ROOT, stamp, versionPath } from "../client";
-import type { Finding, Standard, Version } from "../types";
+import type { Finding, Inspection, Standard, Version } from "../types";
+import { UploadPage } from "./UploadPage";
 import { FindingFilter, findingCategory, findingLabel, matchesFilter } from "../components/FindingFilter";
 
 function FindingItem({
@@ -83,6 +84,7 @@ export function ReportPage({
   settingsRevision: number;
 }) {
   const [item, setItem] = useState<Version>();
+  const [inspection, setInspection] = useState<Inspection>();
   const [error, setError] = useState("");
   const [actionError, setActionError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -132,15 +134,19 @@ export function ReportPage({
     setBusy(true);
     setActionError("");
     try {
-      const params = new URLSearchParams({
-        material_type: material,
-        paper_type: standard.paper_types[type] ? type : "unclassified",
-      });
-      const next = await request<Version>(
+      const params = new URLSearchParams();
+      if (material !== item.material_type) params.set("material_type", material);
+      if (type !== item.paper_type && standard.paper_types[type])
+        params.set("paper_type", type);
+      const next = await request<Version | Inspection>(
         versionPath(item) + `/recheck?${params}`,
         { method: "POST", signal: controller.signal },
       );
       if (controller.signal.aborted) return;
+      if ("version" in next) {
+        setInspection(next);
+        return;
+      }
       go(`/work/${next.student_id}/${next.id}`);
     } catch (e) {
       if (!controller.signal.aborted) setActionError(message(e));
@@ -166,6 +172,14 @@ export function ReportPage({
       </div>
     );
   if (busy) return <Processing filename={item.filename} status="reading" />;
+  if (inspection)
+    return (
+      <UploadPage
+        standard={standard}
+        recheck={inspection}
+        onCancel={() => setInspection(undefined)}
+      />
+    );
   if (item.status === "failed")
     return (
       <div className="page processing-page">

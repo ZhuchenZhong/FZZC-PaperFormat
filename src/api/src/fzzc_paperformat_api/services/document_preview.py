@@ -10,9 +10,10 @@ from lxml import etree
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
 
-def preview_document(path: Path) -> bytes:
+def preview_document(path: Path, *, paragraph_map: dict[str, str | None] | None = None) -> bytes:
     # DOC uploads use the same normalized source as the checker/corrector.
     source = normalize_word(path)
+    paragraph_map = paragraph_map or {}
     output = BytesIO()
     parser = etree.XMLParser(resolve_entities=False, no_network=True)
     with ZipFile(source) as original, ZipFile(output, "w", ZIP_DEFLATED) as preview:
@@ -33,7 +34,10 @@ def preview_document(path: Path) -> bytes:
                 section = 1
                 section_start = True
                 for index, paragraph in enumerate(body.iter(W + "p"), 1):
-                    anchors = [f"zc_diff_p{index}"]
+                    # The comparison view uses the corrected paragraph IDs.
+                    # A deleted TOC entry has no counterpart on the right.
+                    pid = paragraph_map.get(f"p{index}", f"p{index}")
+                    anchors = [f"zc_diff_{pid}"] if pid else []
                     if section_start:
                         anchors.append(f"zc_diff_s{section}")
                         section_start = False

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "product": "FZZC-PaperFormat",
   "institution": "福州大学至诚学院",
-  "rule_version": "zhicheng-2027.8",
+  "rule_version": "zhicheng-2027.14",
   "source_url": "https://jwc.fdzcxy.edu.cn/news/news_view.asp?news_id=179636894298494&class_id=1",
   "formats": [
     "docx",

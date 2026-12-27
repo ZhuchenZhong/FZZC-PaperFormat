@@ -16,7 +16,7 @@
 
 ```sh
 uv venv --python 3.11
-uv pip install ./fzzc_paperformat_engine-0.2.0-cp311-cp311-win_amd64.whl
+uv pip install ./fzzc_paperformat_engine-0.3.0-cp311-cp311-win_amd64.whl
 ```
 
 macOS 将文件名的平台部分替换为 `macosx_11_0_arm64` 或 `macosx_11_0_x86_64`。安装 wheel 会同时安装所需的 `lxml` 与 `python-docx`。
@@ -73,8 +73,8 @@ process_file(
 | `output` | `None` | `fix` 必填，接受字符串或 `Path`，须为新 DOCX |
 | `material_type` | `None` | 自动识别或指定材料类型 |
 | `paper_type` | `None` | 依据专业识别或指定类别 |
-| `title` | `None` | 报告题名；省略时使用识别题目，其次为文件名 |
-| `render` | `False` | 对 `thesis` 调用 Windows Word 核验分页与更新目录 |
+| `title` | `None` | 用于检查题目长度。省略时使用文档中识别到的题目，无法确定时 `title.length` 返回 `pending` |
+| `render` | `False` | 对 `thesis` 调用 Windows 版 Word。`check` 核对原稿分页，`fix` 更新自动目录、核验内表列宽并复测修改稿 |
 | `work_dir` | `None` | 任务目录，接受字符串或 `Path`；解析规则见下文 |
 
 `material_type`、`paper_type`、`title`、`render` 用于 `check` 和 `fix`，不改变 `inspect` 的识别结果。可用类型见 [材料类型](coverage.md#materials)及 `capabilities()`。
