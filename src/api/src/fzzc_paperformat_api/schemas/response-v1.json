@@ -85,6 +85,109 @@
       ],
       "additionalProperties": true
     },
+    "reference_field": {
+      "type": "object",
+      "properties": {
+        "start": {"type": "integer", "minimum": 0},
+        "end": {"type": "integer", "minimum": 1},
+        "basis": {"enum": ["bookmark", "mismatch", "missing_bookmark", "unnumbered_target", "result_mismatch", "field"]},
+        "refresh_issue": {"enum": ["unnumbered_target", "result_mismatch"]},
+        "source_id": {"type": "string", "minLength": 1}
+      },
+      "required": ["start", "end", "basis"],
+      "additionalProperties": true
+    },
+    "mark": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "citation",
+            "index",
+            "interval",
+            "code",
+            "invalid",
+            "uncertain"
+          ]
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "numeric",
+            "direct",
+            "field",
+            "bookmark",
+            "missing_bookmark",
+            "unnumbered_target",
+            "result_mismatch",
+            "author",
+            "attribution",
+            "symbol",
+            "operand",
+            "subscript",
+            "repeated",
+            "interval",
+            "literal",
+            "grammar",
+            "conflict",
+            "mismatch"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fields": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/reference_field"},
+          "minItems": 1
+        },
+        "numbers": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1
+        },
+        "vertical": {
+          "type": "string",
+          "enum": [
+            "baseline",
+            "superscript"
+          ]
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "kind",
+        "basis"
+      ],
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "citation"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "numbers",
+          "vertical"
+        ]
+      },
+      "additionalProperties": true
+    },
     "block": {
       "type": "object",
       "properties": {
@@ -100,6 +203,82 @@
         },
         "kind": {
           "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "word_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "area": {
+          "type": "string"
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9
+        },
+        "parent_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "heading_path": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 1
+        },
+        "reference_number": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reference_placeholder": {
+          "type": "boolean"
+        },
+        "reference_parent_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outline_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "outline",
+              "toc",
+              "number",
+              "chapter",
+              "style",
+              "layout",
+              "sequence",
+              "pattern",
+              "parallel"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "outline_review": {
+          "type": "string"
+        },
+        "toc_link": {
+          "type": "object",
+          "properties": {
+            "status": {"enum": ["matched", "missing", "mismatch", "conflict", "unresolved"]},
+            "before_page_break": {"const": true},
+            "target_id": {"type": "string", "minLength": 1},
+            "expected_id": {"type": "string", "minLength": 1}
+          },
+          "required": ["status"],
+          "additionalProperties": true
+        },
+        "marks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mark"
+          }
         }
       },
       "required": [
@@ -436,6 +615,14 @@
               "type": "integer",
               "minimum": 1
             },
+            "empty_pages": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "uniqueItems": true
+            },
             "paragraphs": {
               "type": "object",
               "additionalProperties": {
@@ -447,6 +634,28 @@
                   },
                   "adjusted": {
                     "type": "integer"
+                  },
+                  "page_label": {
+                    "type": ["string", "null"]
+                  },
+                  "center_offset_cm": {
+                    "type": "number"
+                  },
+                  "image_clip_cm": {
+                    "type": "object",
+                    "properties": {
+                      "left": {"type": "number", "minimum": 0},
+                      "right": {"type": "number", "minimum": 0}
+                    },
+                    "required": ["left", "right"],
+                    "additionalProperties": false
+                  },
+                  "right_gap_cm": {
+                    "type": "number"
+                  },
+                  "last_physical": {
+                    "type": "integer",
+                    "minimum": 1
                   }
                 },
                 "required": [
@@ -481,8 +690,63 @@
               "type": "integer",
               "minimum": 0
             },
+            "toc_last_page": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "toc_preserved": {
+              "type": "boolean"
+            },
+            "toc_preserved_reason": {
+              "type": "string",
+              "minLength": 1
+            },
             "toc_updated": {
               "type": "boolean"
+            },
+            "toc_stale": {
+              "type": "boolean"
+            },
+            "toc_page_updates": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cached_pictures": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "unverified_tables": {
+              "type": "array",
+              "items": {"type": "string", "pattern": "^p[1-9][0-9]*$"},
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "table_widths": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {"pattern": "^p[1-9][0-9]*$"},
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "before_twips": {"type": "integer", "minimum": 1},
+                  "after_twips": {"type": "integer", "minimum": 1},
+                  "applied": {"type": "boolean"}
+                },
+                "required": ["before_twips", "after_twips", "applied"],
+                "additionalProperties": false
+              }
+            },
+            "paragraph_map": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {"pattern": "^p[1-9][0-9]*$"},
+              "additionalProperties": {"type": ["string", "null"], "pattern": "^p[1-9][0-9]*$"}
+            },
+            "toc_outline_updates": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {"pattern": "^p[1-9][0-9]*$"},
+              "additionalProperties": {"type": "integer", "minimum": 1, "maximum": 9}
             },
             "published": {
               "type": "boolean"

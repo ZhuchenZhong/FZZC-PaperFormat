@@ -19,7 +19,7 @@ from fzzc_paperformat_engine.selfcheck.corrector import correct_document
 from fzzc_paperformat_engine.selfcheck.document import compact, read_document
 from fzzc_paperformat_engine.selfcheck.formatting import infer_paper_type
 from fzzc_paperformat_engine.selfcheck.materials import MATERIAL_TYPES, material_evidence
-from fzzc_paperformat_engine.selfcheck.rendering import apply_layout_report, refresh_layout
+from fzzc_paperformat_engine.selfcheck.rendering import apply_layout_report, layout_changed, layout_fixes, refresh_layout
 from fzzc_paperformat_engine.selfcheck.consistency import compare_materials
 
 logger = logging.getLogger(__name__)
@@ -118,6 +118,13 @@ def now():
     return datetime.now(UTC).isoformat()
 
 
+def original_name(filename, suffix):
+    """Keep the stored file's type even for names truncated by older releases."""
+    name = (filename or "论文").replace("\\", "/").rsplit("/", 1)[-1]
+    stem = Path(name).stem if Path(name).suffix.lower() in {".doc", ".docx"} else name
+    return stem[:200 - len(suffix)] + suffix
+
+
 def inspect_upload(upload):
     suffix = Path(upload.filename or "").suffix.lower()
     if suffix not in {".doc", ".docx"}:
@@ -136,53 +143,107 @@ def inspect_upload(upload):
                     raise ValueError("文件超过 40 MB，请压缩文档图片后重试")
                 digest.update(chunk)
                 handle.write(chunk)
-        document = read_document(normalize_word(path))
-        identity = document["identity"]
-        evidence = material_evidence(document)
-        material_type = evidence["type"]
-        identity["warnings"].extend(evidence["warnings"])
-        identity["suggested_material"] = evidence["suggested"]
-        identity["detected_material"] = material_type
-        identity["detected_paper_type"] = infer_paper_type(document)
-        with database() as db:
-            conflicts = db.execute(
-                "SELECT student_no,name FROM students WHERE student_no=? AND name<>?",
-                (identity["values"]["student_no"], identity["values"]["name"]),
-            ).fetchall()
-            if conflicts:
-                identity["warnings"].append(
-                    "该学号已有其他姓名的记录，请核对姓名和学号"
-                )
-            filename = (
-                (upload.filename or "论文.docx")
-                .replace("\\", "/")
-                .rsplit("/", 1)[-1][:200]
-            )
-            db.execute(
-                "INSERT INTO uploads VALUES (?,?,?,?,?,?)",
-                (
-                    upload_id,
-                    filename,
-                    str(path.relative_to(root())),
-                    digest.hexdigest(),
-                    json.dumps(identity, ensure_ascii=False),
-                    now(),
-                ),
-            )
-        return {
-            "upload_id": upload_id,
-            "filename": filename,
-            "identity": identity,
-            "material_type": material_type,
-            "paper_type": identity["detected_paper_type"],
-        }
+        return _register_upload(upload_id, path, upload.filename, digest.hexdigest())
     except Exception:
         shutil.rmtree(directory)
         raise
 
 
+def _register_upload(upload_id, path, filename, sha256):
+    document = read_document(normalize_word(path))
+    identity = document["identity"]
+    evidence = material_evidence(document)
+    material_type = evidence["type"]
+    identity["warnings"].extend(evidence["warnings"])
+    identity["suggested_material"] = evidence["suggested"]
+    identity["detected_material"] = material_type
+    identity["detected_paper_type"] = infer_paper_type(document)
+    with database() as db:
+        conflicts = db.execute(
+            "SELECT student_no,name FROM students WHERE student_no=? AND name<>?",
+            (identity["values"]["student_no"], identity["values"]["name"]),
+        ).fetchall()
+        if conflicts:
+            identity["warnings"].append(
+                "该学号已有其他姓名的记录，请核对姓名和学号"
+            )
+        filename = original_name(filename, path.suffix.lower())
+        db.execute(
+            "INSERT INTO uploads VALUES (?,?,?,?,?,?)",
+            (
+                upload_id,
+                filename,
+                path.resolve().relative_to(root().resolve()).as_posix(),
+                sha256,
+                json.dumps(identity, ensure_ascii=False),
+                now(),
+            ),
+        )
+    return {
+        "upload_id": upload_id,
+        "filename": filename,
+        "identity": identity,
+        "material_type": material_type,
+        "paper_type": identity["detected_paper_type"],
+    }
+
+
+def recheck_submission(item, path, material_type, paper_type):
+    """Keep explicit decisions. Reconcile old automatic values before allocating a version."""
+    with path.open("rb") as stream:
+        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    if digest != item["sha256"]:
+        raise ValueError("原稿内容与归档记录不同，请重新上传")
+    # Versions share the immutable original. Each has its own inspection, report and output.
+    inspected = _register_upload(uuid4().hex, path, item["filename"], digest)
+    old = item["identity"]
+    fresh = inspected["identity"]
+    labels = {"name": "姓名", "student_no": "学号", "title": "题目"}
+    # Legacy rechecks and material selections also set identity_confirmed.
+    # Keep previous edits in the form but ask once if their origin is unclear.
+    confirmed = bool(old.get("confirmed_by_user"))
+    values, changed = {}, []
+    for key, label in labels.items():
+        detected = fresh["values"][key]
+        edited = item["identity_confirmed"] and old.get("values", {}).get(key) != item[key]
+        values[key] = item[key] if confirmed or edited else detected
+        if not confirmed and item[key] != detected:
+            changed.append(f"{label}（识别为“{detected}”）" if edited and detected else label)
+    selected = bool(old.get("material_selected") or material_type and material_type != item["material_type"])
+    material = material_type if selected else None
+    if not material:
+        material = item["material_type"] if confirmed or selected else inspected["material_type"]
+    if material and material != item["material_type"] and not selected:
+        changed.append("材料类型")
+    if changed:
+        fresh["warnings"].append("本次识别的" + "、".join(changed) + "与原记录不同，请核对")
+    paper = paper_type or (
+        item["paper_type"] if confirmed or item["paper_type"] != old.get("detected_paper_type")
+        else inspected["paper_type"]
+    )
+    if paper not in PAPER_TYPES:
+        paper = inspected["paper_type"] or "unclassified"
+    new_warnings = set(fresh["warnings"]) - set(old.get("warnings", ()))
+    if material not in MATERIAL_TYPES or (new_warnings if confirmed else fresh["warnings"]):
+        # Persist the gate as well as displaying it. An API client may submit this
+        # upload later through /versions without going through the form.
+        with database() as db:
+            db.execute("UPDATE uploads SET identity_json=? WHERE id=?",
+                       (json.dumps(fresh, ensure_ascii=False), inspected["upload_id"]))
+        fresh["values"].update(values)
+        if material in MATERIAL_TYPES:
+            fresh["suggested_material"] = material
+        inspected.update(material_type=material, paper_type=paper, version=None)
+        return inspected
+    return create_version(
+        inspected["upload_id"], **values, paper_type=paper, confirmed=confirmed,
+        material_type=material, material_selected=selected,
+    )
+
+
 def create_version(
-    upload_id, student_no, name, title, paper_type, confirmed, material_type=None
+    upload_id, student_no, name, title, paper_type, confirmed, material_type=None,
+    *, material_selected=False,
 ):
     student_no, name, title = compact(student_no), compact(name), title.strip()
     if not re.fullmatch(r"[A-Za-z0-9-]{4,32}", student_no) or not re.search(
@@ -209,7 +270,7 @@ def create_version(
         material_type = material_type or detected
         if material_type not in MATERIAL_TYPES:
             raise ValueError("未能确定材料类型，请选择对应规范")
-        if detected and detected != material_type and not confirmed:
+        if detected and detected != material_type and not (confirmed or material_selected):
             raise ValueError("所选材料类型与文档标题不同，请核对后确认")
         if material_type == "thesis" and paper_type not in PAPER_TYPES:
             raise ValueError("请选择论文类型")
@@ -234,7 +295,7 @@ def create_version(
             )
         title_key = compact(title)
         paper = db.execute(
-            "SELECT id FROM papers WHERE student_id=? AND title_key=? AND material_type=?",
+            "SELECT id,title FROM papers WHERE student_id=? AND title_key=? AND material_type=?",
             (student_id, title_key, material_type),
         ).fetchone()
         paper_id = paper["id"] if paper else uuid4().hex
@@ -242,6 +303,16 @@ def create_version(
             db.execute(
                 "INSERT INTO papers (id,student_id,title,title_key,material_type) VALUES (?,?,?,?,?)",
                 (paper_id, student_id, title, title_key, material_type),
+            )
+        elif paper["title"] != title:
+            # Versions share a space-insensitive grouping key, not a display title.
+            identity["filed_title"] = title
+        if confirmed or material_selected or "filed_title" in identity:
+            identity["confirmed_by_user"] = bool(confirmed)
+            identity["material_selected"] = bool(material_selected)
+            db.execute(
+                "UPDATE uploads SET identity_json=? WHERE id=?",
+                (json.dumps(identity, ensure_ascii=False), upload_id),
             )
         number = db.execute(
             "SELECT COALESCE(MAX(number),0)+1 FROM versions WHERE paper_id=?",
@@ -280,6 +351,7 @@ def get_version(version_id, student_id=None):
     result = item.pop("result_json")
     item["result"] = json.loads(result) if result else None
     item["identity"] = json.loads(item.pop("identity_json"))
+    item["title"] = item["identity"].get("filed_title", item["title"])
     item.pop("relative_path")
     return item
 
@@ -293,7 +365,7 @@ def original_path(version_id, student_id):
         ).fetchone()
     if not row:
         return None
-    path = (root() / row["relative_path"]).resolve()
+    path = (root() / row["relative_path"].replace("\\", "/")).resolve()
     if not path.is_relative_to(root().resolve()):
         raise ValueError("文件记录路径异常")
     return path
@@ -311,7 +383,7 @@ def list_students():
 def list_versions(student_id):
     with database() as db:
         rows = db.execute(
-            """SELECT v.id,v.paper_id,v.number,v.paper_type,v.material_type,v.status,v.created_at,p.title,u.filename,v.result_json
+            """SELECT v.id,v.paper_id,v.number,v.paper_type,v.material_type,v.status,v.created_at,p.title,u.filename,u.identity_json,v.result_json
                             FROM versions v JOIN papers p ON p.id=v.paper_id JOIN uploads u ON u.id=v.upload_id
                             WHERE p.student_id=? ORDER BY v.created_at DESC,v.number DESC""",
             (student_id,),
@@ -319,6 +391,7 @@ def list_versions(student_id):
     items = []
     for row in rows:
         item = dict(row)
+        item["title"] = json.loads(item.pop("identity_json")).get("filed_title", item["title"])
         result = json.loads(item.pop("result_json") or "null")
         item["summary"] = (
             None
@@ -348,7 +421,8 @@ def run_check(version_id):
         item = get_version(version_id)
         source = original_path(version_id, item["student_id"])
         source = normalize_word(source)
-        document = read_document(source)
+        confirmed_title = item["title"] if item["identity_confirmed"] else None
+        document = read_document(source, confirmed_title=confirmed_title)
         before = check_document(
             document, item["paper_type"], item["title"], item["material_type"]
         )
@@ -356,11 +430,11 @@ def run_check(version_id):
         destination = root() / "corrected" / version_id / "corrected.docx"
         fixes = correct_document(source, destination, document, item["material_type"])
         set_status(version_id, "rechecking")
-        corrected = read_document(destination)
+        corrected = read_document(destination, confirmed_title=confirmed_title)
         layout = refresh_layout(destination, corrected) if item["material_type"] == "thesis" else None
-        if layout and layout.get("published"):
-            corrected = read_document(destination)
-            fixes.append({"key": "toc.update", "label": "更新自动目录及页码", "location": "目录", "before": "原目录缓存", "after": "Word重新排版后的目录", "source": "附件17 · 目录与页码"})
+        if layout_changed(layout):
+            corrected = read_document(destination, confirmed_title=confirmed_title)
+            fixes = list(layout_fixes(layout, corrected, fixes))
         result = check_document(
             corrected, item["paper_type"], item["title"], item["material_type"]
         )

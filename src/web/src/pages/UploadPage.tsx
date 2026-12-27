@@ -51,7 +51,15 @@ function UploadFolder() {
   );
 }
 
-export function UploadPage({ standard }: { standard: Standard }) {
+export function UploadPage({
+  standard,
+  recheck,
+  onCancel,
+}: {
+  standard: Standard;
+  recheck?: Inspection;
+  onCancel?: () => void;
+}) {
   const input = useRef<HTMLInputElement>(null);
   const busyRef = useRef(false);
   const active = useRef(true);
@@ -65,7 +73,7 @@ export function UploadPage({ standard }: { standard: Standard }) {
   const [draggedFiles, setDraggedFiles] = useState(0);
   const drag = draggedFiles > 1 ? "multiple" : draggedFiles ? "ready" : undefined;
   const [error, setError] = useState("");
-  const [inspection, setInspection] = useState<Inspection>();
+  const [inspection, setInspection] = useState<Inspection | undefined>(recheck);
   const [filename, setFilename] = useState("");
   const [selectedMaterial, setSelectedMaterial] = useState("");
   async function upload(file?: File) {
@@ -146,7 +154,7 @@ export function UploadPage({ standard }: { standard: Standard }) {
         <form className="identity-form" onSubmit={confirm}>
           {inspection.identity.warnings.length > 0 && (
             <p className="form-note">
-              {inspection.identity.warnings.join("；")}
+              {inspection.identity.warnings.map((warning) => warning.replace(/。$/, "")).join("；")}
             </p>
           )}
           <div className="form-pair">
@@ -218,11 +226,12 @@ export function UploadPage({ standard }: { standard: Standard }) {
               type="button"
               disabled={busy}
               onClick={() => {
+                if (onCancel) return onCancel();
                 setInspection(undefined);
                 setError("");
               }}
             >
-              换一份文档
+              {recheck ? "返回原记录" : "换一份文档"}
             </Button>
           </div>
         </form>

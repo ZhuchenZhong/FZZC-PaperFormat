@@ -111,11 +111,13 @@ def word_counts(blocks, material_type):
         elif (
             current
             and current["kind"] in {"abstract_zh", "abstract_en"}
-            and re.match(r"^(关键词|key\s*words)\s*[:：]", text, re.IGNORECASE)
+            and (block.get("role") == "keywords" or (
+                "role" not in block and re.match(r"^(关键词|key\s*words)\s*[:：]", text, re.IGNORECASE)
+            ))
         ):
             current = None
         elif current:
-            current["count"] += count_words(text)
+            current["count"] += block["word_count"] if "word_count" in block else count_words(text)
     return counts
 
 
